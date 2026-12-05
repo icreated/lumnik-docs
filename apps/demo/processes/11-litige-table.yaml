@@ -1,0 +1,19 @@
+# 11-litige-table.yaml — the same rule on the raw table, to show what a table without a key costs.
+#
+# connector.t_acme_desk_orders is a CSV's table: it declares no key, so each changed version of an order is a new
+# row for the process, which may decide again. The apply says so (a warning, never a refusal). 10-litige.yaml watches the DeskOrder Entity
+# instead, whose match key keeps one order one order.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: litige-table
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.t_acme_desk_orders
+  when:
+    - status=EN LITIGE
+  emit:
+    type: decision.litige-table
+    message: "Commande {order_no} du client {code} en litige — {amount} €"

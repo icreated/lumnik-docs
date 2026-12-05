@@ -1,0 +1,19 @@
+# 95-loadings.yaml — the loadings a warehouse ERP exports every morning, one file.
+#
+# Lands connector.t_acme_desk_loadings. One local file is a full refresh: a loading that comes back to a status it
+# already had is a new row, so a Workflow entry sees it (docs/apps/workflows.md § Entries).
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-loadings
+  connector_type: csv-file
+  scopes: [logistics]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/loadings.csv      # in your tenant's folder of the hub's local root — see the demo page
+  parser:
+    has_header: true
+  after_process: none

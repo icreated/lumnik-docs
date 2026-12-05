@@ -1,0 +1,5728 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Defrost the enterprise — deploy the hub, connect a legacy source, ask your data.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.lumnik.io/apps/processes/">
+      
+      
+        <link rel="prev" href="../metrics-over-time/">
+      
+      
+        <link rel="next" href="../workflows/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Processes — react - lumnik</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Archivo:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Archivo";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lumnik.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  <!-- Umami (cloud, EU) — cookieless, no personal data, so no consent banner is
+       needed. data-domains pins tracking to the production host: local
+       `make docs-serve` and preview builds never pollute the stats. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="9873b20a-dda6-4f45-8692-eff3bf16fbee"
+          data-domains="docs.lumnik.io"></script>
+
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kind-process-react" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="lumnik" class="md-header__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            lumnik
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Processes — react
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="lumnik" class="md-nav__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    lumnik
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guided path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy lumnik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/other-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other first sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The WOW
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understand
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The two editions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik breathes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connectors
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connectors
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSV & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files (SFTP/S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/csv-quick-look/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One file, one command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JDBC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/demo-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/graphql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/soap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kafka
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/when-the-topic-misbehaves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When the topic misbehaves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/demo-broker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repair the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/transformers-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kotlin-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kotlin hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ingestion-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-metric-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join a metric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/search-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Declare an index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/querying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI & TUI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI & TUI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/lm-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/tui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The TUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask your data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ask your data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ask-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When Ask refuses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ask-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The rules, in detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models & providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apps (the ladder)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apps (the ladder)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Views — see
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — count
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics-across/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — position among peers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics-over-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a measure over time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — react
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — react
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The manifest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#watch-the-table-the-connector-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch the table the connector fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-an-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch an Entity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Watch an Entity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-change-in-a-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A change in a lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-columns-of-the-same-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two columns of the same row
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message-templating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Message templating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#firing-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firing it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decided-on-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decided on entry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decided on entry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#processes-on-rest-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processes on REST tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-the-decision-by-the-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key the decision by the document
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch a metric
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Watch a metric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-decision-cites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a decision cites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-detail-of-one-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The detail of one decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-models-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model's explanation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-process-on-a-metric-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a process on a metric needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-metric-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the metric changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-is-opt-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery is opt-in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to…
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to…">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-told-when-an-order-lands-in-dispute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get told when an order lands in dispute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-a-second-condition-on-the-same-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch a second condition on the same orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#turn-a-process-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn a process off
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows — declare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal-dossier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal dossiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inbox — decide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — managed runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PWA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-desk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo desk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs — the roads out
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../choosing-what-your-hub-offers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing what your hub offers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/role-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles & permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/identity-admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tenants, users & scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/rls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RLS & database roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/byo-idp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bring your own IdP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/scim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SCIM deprovisioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/offboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offboarding the integrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/echoed-credentials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credentials a source writes back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/outbound-addresses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where the hub connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/gdpr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GDPR & personal data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting, by symptom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/diagnose-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnosing a failed run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading the logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/oncall-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On-call runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/dead-letters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event dead letters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/rate-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sizing & load tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/test-the-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test the API (Postman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/analyze-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze the database directly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../admin-console-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/writing-a-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a JDBC provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../where-lumnik-stands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where lumnik stands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture — the why
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reversibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reversibility & exit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The manifest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#watch-the-table-the-connector-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch the table the connector fills
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-an-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch an Entity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Watch an Entity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-change-in-a-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A change in a lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-columns-of-the-same-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two columns of the same row
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message-templating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Message templating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#firing-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firing it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decided-on-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decided on entry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decided on entry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#processes-on-rest-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processes on REST tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-the-decision-by-the-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key the decision by the document
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch a metric
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Watch a metric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-decision-cites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a decision cites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-detail-of-one-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The detail of one decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-models-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model's explanation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-process-on-a-metric-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a process on a metric needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-metric-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the metric changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-is-opt-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery is opt-in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to…
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to…">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-told-when-an-order-lands-in-dispute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get told when an order lands in dispute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-a-second-condition-on-the-same-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch a second condition on the same orders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#turn-a-process-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn a process off
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kind-process-react">kind: Process — react</h1>
+<blockquote>
+<p>A <strong>declarative watcher</strong> on ingested rows, or on a metric's results. When a row enters your
+conditions, or a group of a metric enters them, the process emits a <code>decision.*</code>
+event. It always lands in the <a href="../inbox/">inbox</a>. A webhook subscription carries it on to n8n,
+Make, Zapier or your own endpoint.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td><code>Process</code> — <code>apps.lumnik.io/v1</code></td>
+</tr>
+<tr>
+<td><strong>Trigger</strong></td>
+<td><code>data.row.changed</code> on a raw <code>connector.t_*</code> table, or on a REST connector's <code>ext.*</code> table; <code>metric.published</code> on a <a href="#watch-a-metric">materialised metric</a></td>
+</tr>
+<tr>
+<td><strong>Conditions</strong></td>
+<td>the <a href="../views/#filter-grammar">view filter grammar</a>, ANDed, over the table's own columns, or the metric's row</td>
+</tr>
+<tr>
+<td><strong>Emits</strong></td>
+<td>one <code>decision.&lt;name&gt;</code> event per row that <a href="#decided-on-entry">enters</a> the conditions, or per group that enters, <code>{col}</code>-templated, fields included</td>
+</tr>
+<tr>
+<td><strong>Commands</strong></td>
+<td><code>lm process apply</code> · <code>list</code> · <code>disable</code> · <code>enable</code> · <code>rm</code> — all need <code>lm_admin</code></td>
+</tr>
+<tr>
+<td><strong>Edition</strong></td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+<p>A process changes nothing and calls no one: it says, once, that a row worth a human's attention
+just entered a condition, or that a group of a metric just did, in the data's own words. The complete event flow is in <a href="../../respiration/">How lumnik breathes</a>.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong><a href="#decided-on-entry">Decides when a row enters.</a></strong> An order that comes into dispute decides
+  once. One that stays in dispute, or is read again, decides nothing. The orders already in dispute
+  when you apply it are the starting point.</li>
+<li><strong><a href="#watch-a-metric">Decides when a group enters, on a metric.</a></strong> A product that enters class A
+  decides once, with the numbers that made it true. One already there decides nothing.</li>
+<li><strong><a href="#the-manifest">Conditions in the view grammar.</a></strong> <code>status=EN LITIGE</code>, <code>amount&gt;1000</code>,
+  <code>city~lyon</code> — validated at apply against the trigger table.</li>
+<li><strong><a href="#message-templating">The row's own words.</a></strong> <code>{col}</code> placeholders are validated at apply;
+  every referenced column also rides in the event as data.</li>
+<li><strong><a href="#refusals">Refused at apply, never silent at fire time.</a></strong> Each refusal is a <code>400</code> that
+  names the fix.</li>
+<li><strong><a href="#turn-a-process-off">Reversible, and removable.</a></strong> <code>lm process disable</code> stops it firing and
+  keeps the manifest; <code>lm process rm</code> removes it.</li>
+<li><strong>One broken process stops alone.</strong> A process whose table vanished is skipped; the others keep
+  firing.</li>
+<li><strong><a href="#delivery-is-opt-in">Delivery is a subscription.</a></strong> The inbox always has the decision;
+  a webhook has it once one is registered.</li>
+</ul>
+<h2 id="quickstart">Quickstart</h2>
+<div class="admonition note">
+<p class="admonition-title">Every screen on this page reads the demo desk that ships with the repo</p>
+<p>An order book whose export arrives every morning, under <code>docs/apps/demo/</code>. Land it first —
+<a href="../demo-desk/#landing-the-sources">The demo desk</a> has the commands.</p>
+</div>
+<p>The process watches the desk's orders through the <code>DeskOrder</code> <a href="../../entities/">Entity</a>, matched on
+the order number: the export is a CSV, which declares no key, so the Entity is what keeps one order
+one order from one export to the next. Land the typed orders and apply the Entity first:</p>
+<div class="highlight"><pre><span></span><code>$ lm apply -f docs/apps/demo/sources/31-orders-typed.yaml
+Applied connector "acme-desk-orders-typed" — 1 endpoint
+$ lm connector run acme-desk-orders-typed
+run scheduled: 06a808c5-609c-4cee-a25e-e0ffcaef8518
+$ lm entity apply -f docs/apps/demo/entities/56-order.yaml
+Applied entity "DeskOrder" → connector."v_deskorder"
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># 10-litige.yaml — when an order lands in dispute, say so.</span>
+<span class="c1">#</span>
+<span class="c1"># A process fires on data.row.changed, and decides when a row ENTERS its condition. It watches</span>
+<span class="c1"># the DeskOrder Entity (entities/56-order.yaml), matched on the order number: the export is a CSV,</span>
+<span class="c1"># which declares no key, so the Entity is what keeps one order one order across its versions. The</span>
+<span class="c1"># effect IS the event: decision.litige lands in the outbox and in `lm inbox`; reaching n8n or a</span>
+<span class="c1"># webhook needs a subscription.</span>
+<span class="c1">#</span>
+<span class="c1"># Expect: nothing on apply (the orders already in dispute are the starting point), then one</span>
+<span class="c1">#         decision per order that enters EN LITIGE on a later run, keyed by its number.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">litige-ouvert</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connector.v_deskorder</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status=EN LITIGE</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.litige-ouvert</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"Commande</span><span class="nv"> </span><span class="s">{order_no}</span><span class="nv"> </span><span class="s">du</span><span class="nv"> </span><span class="s">client</span><span class="nv"> </span><span class="s">{code}</span><span class="nv"> </span><span class="s">en</span><span class="nv"> </span><span class="s">litige</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">{amount}</span><span class="nv"> </span><span class="s">€"</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">order_no</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/10-litige.yaml
+Applied process "litige-ouvert" → table connector.v_deskorder, emits decision.litige-ouvert
+warning: managed index on connector.t_acme_desk_orders_typed is pending; Entity Process reads may be slower until it is ready
+$ lm process list
+NAME           ON                     EMIT                    ENABLED  STATE
+litige-ouvert  connector.v_deskorder  decision.litige-ouvert  true     observing
+$ lm inbox
+ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY
+</code></pre></div>
+<p>Nothing fired: the two orders already in <code>EN LITIGE</code> were there before the process. The apply read
+every order once, silently, before it answered: what is in dispute then is its starting point
+(<a href="#decided-on-entry">Decided on entry</a>). Now load <strong>day 2</strong> — the next morning's export, with one
+new order in dispute:</p>
+<div class="highlight"><pre><span></span><code>$ docker compose -f docker-compose.selfhost.yml cp docs/apps/demo/data/acme-orders-day2.csv hub:/tmp/drop/1/acme-desk/acme-orders.csv
+$ lm connector run acme-desk-orders-typed
+run scheduled: 46824174-ef4a-4f45-a93f-3b7875620c54
+$ lm run list --connector acme-desk-orders-typed
+ID        CONNECTOR               ENDPOINT  STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED             COVERAGE          EVALUATED
+46824174  acme-desk-orders-typed  default   Completed  13  13   0        0             2026-12-05 00:17  2026-12-05 00:17  2026-12-05 00:17  yes
+aff167f5  acme-desk-orders-typed  default   Completed  12  12   0        0             2026-12-05 00:16  2026-12-05 00:16  2026-12-05 00:16  —
+</code></pre></div>
+<p>(<code>hub</code> is the hub's service in the self-host stack; the file goes on the hub's disk.)
+Thirteen rows read, one of them new. A few seconds later:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox --process litige-ouvert
+ID  WHEN      PROCESS        MESSAGE                                                ENTITY_KEY
+12  just now  litige-ouvert  Commande SO-000013 du client P-1007 en litige — 860 €  SO-000013
+</code></pre></div>
+<p>One decision for the one order that entered. <code>ENTITY_KEY</code> is its number (<code>key: order_no</code>).</p>
+<p><strong>The run's decisions, without guessing when.</strong> A run ends a few seconds before its rows are
+evaluated. <code>lm run get --wait-evaluated</code> waits until every enabled process has read them:</p>
+<div class="highlight"><pre><span></span><code>$ lm run get 46824174 --wait-evaluated
+ID        CONNECTOR               ENDPOINT  STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED             COVERAGE          EVALUATED
+46824174  acme-desk-orders-typed  default   Completed  13  13   0        0             2026-12-05 00:17  2026-12-05 00:17  2026-12-05 00:17  yes
+</code></pre></div>
+<p>Once <code>EVALUATED</code> reads <code>yes</code>, an empty inbox means no decision, not "not yet". <code>--wait-evaluated</code>
+exits <code>1</code> when the hub cannot tell (a process changed during the run): run it again.</p>
+<p><strong>What a webhook receives.</strong> The same decision, as JSON. <code>fields</code> carries the columns the message
+names, as data: an automation reads values, not a sentence. Add <code>fields:</code> for a value the
+automation needs and the reader does not:</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.litige-ouvert</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"Commande</span><span class="nv"> </span><span class="s">{order_no}</span><span class="nv"> </span><span class="s">du</span><span class="nv"> </span><span class="s">client</span><span class="nv"> </span><span class="s">{code}</span><span class="nv"> </span><span class="s">en</span><span class="nv"> </span><span class="s">litige</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">{amount}</span><span class="nv"> </span><span class="s">€"</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">order_no</span>
+<span class="w">    </span><span class="nt">fields</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ordered_on</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>[fake-n8n] POST /hook received:
+{
+  "entity": "connector.v_deskorder",
+  "entity_key": "SO-000013",
+  "fields": {
+    "amount": 860,
+    "code": "P-1007",
+    "order_no": "SO-000013",
+    "ordered_on": "2026-08-14"
+  },
+  "message": "Commande SO-000013 du client P-1007 en litige — 860 €",
+  "process": "litige-ouvert"
+}
+</code></pre></div>
+<p><code>ordered_on</code> is in the payload, not in the inbox sentence. Wiring the webhook:
+<a href="../../outputs/#wire-a-webhook">Outputs</a>.</p>
+<h2 id="the-manifest">The manifest</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metadata.name</code></td>
+<td>yes</td>
+<td>kebab-case (<code>[a-z0-9-]+</code>), at most 112 characters; becomes the event's <code>process</code></td>
+</tr>
+<tr>
+<td><code>spec.scope</code></td>
+<td>yes</td>
+<td>the scope whose <a href="../../rag/http-api/#schema-admin">schema card</a> declares <code>on.table</code>; on a metric, the metric's own scope</td>
+</tr>
+<tr>
+<td><code>spec.on.event</code></td>
+<td>yes</td>
+<td><code>data.row.changed</code> for rows, or <code>metric.published</code> for a metric's results (<a href="#watch-a-metric">Watch a metric</a>)</td>
+</tr>
+<tr>
+<td><code>spec.on.table</code></td>
+<td>with <code>data.row.changed</code></td>
+<td>the table the connector fills (<code>connector.t_&lt;name&gt;</code>) — see <a href="#watch-the-table-the-connector-fills">Watch the table the connector fills</a></td>
+</tr>
+<tr>
+<td><code>spec.on.metric</code></td>
+<td>with <code>metric.published</code></td>
+<td>the <a href="../metrics/#be-told-when-a-new-result-is-published">materialised metric</a> whose results the process watches</td>
+</tr>
+<tr>
+<td><code>spec.when[]</code></td>
+<td>yes (≥ 1)</td>
+<td>conditions in the <a href="../views/#filter-grammar">view filter grammar</a>, ANDed. The right-hand side may name another column of the row: <a href="#compare-two-columns-of-the-same-row"><code>{column}</code></a></td>
+</tr>
+<tr>
+<td><code>spec.emit.type</code></td>
+<td>yes</td>
+<td><strong>must start with <code>decision.</code></strong></td>
+</tr>
+<tr>
+<td><code>spec.emit.message</code></td>
+<td>yes</td>
+<td>the human sentence, <code>{col}</code>-templated</td>
+</tr>
+<tr>
+<td><code>spec.emit.fields</code></td>
+<td>no</td>
+<td>columns the payload's <code>fields</code> carries besides those the message names — what an automation needs but a reader should not see; each must be a column of <code>on.table</code></td>
+</tr>
+<tr>
+<td><code>spec.emit.key</code></td>
+<td>no</td>
+<td>the column whose value is the decision's <code>ENTITY_KEY</code> (<code>key: sample</code>): the document a reader recognises; a column of <code>on.table</code>. Absent, or empty on the row: the row hash — <a href="#key-the-decision-by-the-document">below</a>. Refused on a metric: there the key is the metric's group</td>
+</tr>
+</tbody>
+</table>
+<p><code>apply</code> refuses a key it does not know and names it — a misspelled <code>mesage:</code> is a <code>400</code>, not a
+decision with no text.</p>
+<p>A stored process is <code>enabled</code> by default (the <code>ENABLED</code> column of <code>lm process list</code>); only
+enabled processes fire. See <a href="#turn-a-process-off">Turn a process off</a>.</p>
+<h3 id="watch-the-table-the-connector-fills">Watch the table the connector fills</h3>
+<p><code>on.table</code> is the table a connector fills, and <code>when</code> columns are that table's own. A table the
+scope's card does not carry yet is refused. So is a table no connector writes rows into: the process
+could never fire.</p>
+<p>A row is one document only when the table keeps it by a key: a <code>jdbc-generic</code> connector's
+<code>pk_columns</code>, or a REST endpoint's <code>unique_key</code>. A changed row is then updated in place, and stays
+one row (<a href="#decided-on-entry">Decided on entry</a>). A CSV declares no key: each changed version of a
+line is a new row, which may decide again. The apply says so, and does not refuse:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 11-litige-table.yaml — the same rule on the raw table, to show what a table without a key costs.</span>
+<span class="c1">#</span>
+<span class="c1"># connector.t_acme_desk_orders is a CSV's table: it declares no key, so each changed version of an order is a new</span>
+<span class="c1"># row for the process, which may decide again. The apply says so (a warning, never a refusal). 10-litige.yaml watches the DeskOrder Entity</span>
+<span class="c1"># instead, whose match key keeps one order one order.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">litige-table</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connector.t_acme_desk_orders</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status=EN LITIGE</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.litige-table</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"Commande</span><span class="nv"> </span><span class="s">{order_no}</span><span class="nv"> </span><span class="s">du</span><span class="nv"> </span><span class="s">client</span><span class="nv"> </span><span class="s">{code}</span><span class="nv"> </span><span class="s">en</span><span class="nv"> </span><span class="s">litige</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">{amount}</span><span class="nv"> </span><span class="s">€"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/11-litige-table.yaml
+Applied process "litige-table" → table connector.t_acme_desk_orders, emits decision.litige-table
+warning: This table has no declared key. Each changed version is observed as a new row and may decide again. Watch an Entity matched on the document's key, or declare pk_columns on a jdbc-generic connector, for stable entry semantics.
+</code></pre></div>
+<p><code>10-litige.yaml</code> watches the <code>DeskOrder</code> Entity for that reason.</p>
+<h3 id="watch-an-entity">Watch an Entity</h3>
+<p><code>on.table</code> can be the view of a <code>match:</code> Entity: <code>connector.v_&lt;entity&gt;</code>. A change in any of the
+Entity's source tables re-evaluates the <strong>fused row</strong> it belongs to. So <code>when</code> may read columns that no
+single source holds: a credit limit from the ERP and a segment from the CRM.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> event</span><span class="p">:</span><span class="w"> </span><span class="nv">data.row.changed</span><span class="p p-Indicator">,</span><span class="nt"> table</span><span class="p">:</span><span class="w"> </span><span class="nv">connector.v_acmecustomer</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">city=Lyon</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">decision.lyon</span><span class="p p-Indicator">,</span><span class="nt"> message</span><span class="p">:</span><span class="w"> </span><span class="s">"Client</span><span class="nv"> </span><span class="s">{name}</span><span class="nv"> </span><span class="s">à</span><span class="nv"> </span><span class="s">Lyon"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>The full file is <code>docs/apps/demo/processes/30-lyon-customer.yaml</code>.</p>
+<ul>
+<li><strong>A fused row decides when it enters the rule</strong>, keyed by its match key. A change that keeps it
+  inside decides nothing; a replay of the same event decides nothing twice.</li>
+<li><strong>Columns:</strong> <code>when</code>, <code>{col}</code> in the message, <code>emit.fields</code> and <code>emit.key</code> are columns of the
+  Entity. Without <code>emit.key</code>, the decision's key is the Entity's canonical key.</li>
+<li><strong>Isolation:</strong> another tenant's rows with the same key are never fused in.</li>
+<li><strong>Refused at apply:</strong> an Entity with <code>resolution:</code> (not supported yet), an Entity one of whose
+  sources or lookups no connector fills, and a match or join key the hub cannot serve (below).</li>
+<li><strong>Speed:</strong> the hub prepares an index on each source table by itself, in the background. You
+  declare nothing. Until it is ready the process works, more slowly, and the apply warns:
+  <code>managed index on connector.t_results is pending; Entity Process reads may be slower until it is ready</code>.
+  The warning disappears once the index exists.</li>
+<li><strong>Match keys it can serve:</strong> text, whole numbers, and timestamps with a time zone. A decimal key,
+  or a date matched with a timestamp, is refused. The refusal comes at the process apply, and at an
+  Entity re-apply while a process listens on it. Make the key a text or a whole number in the Entity.
+  A process applied on such a key by an older hub keeps running, slowly: change the key, then apply the process again.</li>
+<li><strong>A change in a lookup:</strong> see <a href="#a-change-in-a-lookup">below</a>.</li>
+<li><strong>The rows already there when the process is applied</strong> are its starting point, read once, silently
+  (<a href="#decided-on-entry">Decided on entry</a>).</li>
+<li><strong>Not covered:</strong> an Entity re-applied with another match key. The process does not read its rows
+  again: an order already inside under its new key decides at its next change. Turn the process
+  off and on (<code>lm process disable</code>, then <code>enable</code>) to start from what is there.</li>
+</ul>
+<p>The first apply warns on stderr, one line per source table:</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/30-lyon-customer.yaml
+Applied process "lyon-customer" → table connector.v_acmecustomer, emits decision.lyon
+warning: managed index on connector.t_acme_desk_erp is pending; Entity Process reads may be slower until it is ready
+warning: managed index on connector.t_acme_desk_crm is pending; Entity Process reads may be slower until it is ready
+</code></pre></div>
+<p>A few seconds later, the same command says only the first line:</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/30-lyon-customer.yaml
+Applied process "lyon-customer" → table connector.v_acmecustomer, emits decision.lyon
+</code></pre></div>
+<p>An Entity that matches on a decimal applies. A process on it does not
+(<code>docs/apps/demo/entities/66-partner-by-amount.yaml</code>, <code>docs/apps/demo/processes/63-refused-decimal-key.yaml</code>):</p>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f docs/apps/demo/entities/66-partner-by-amount.yaml
+Applied entity "PartnerByAmount" → connector."v_partnerbyamount"
+$ lm process apply -f docs/apps/demo/processes/63-refused-decimal-key.yaml
+Error: API error 400: an index on connector.t_due_partner cannot serve this key: it is read through trim_scale, and under row-level security PostgreSQL does not let an index serve a call to it — use a text, a whole-number or a timestamptz match key
+</code></pre></div>
+<h4 id="a-change-in-a-lookup">A change in a lookup</h4>
+<p>An Entity can enrich its rows from a lookup table (<code>joins:</code>): a register of instruments beside the
+results, for instance. A change in the lookup re-evaluates <strong>every fused row it reaches</strong>, and each
+that enters the rule decides. A recalibration in the register re-evaluates every result of that
+instrument: those measured after it ran out decide, those already decided before stay silent.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> event</span><span class="p">:</span><span class="w"> </span><span class="nv">data.row.changed</span><span class="p p-Indicator">,</span><span class="nt"> table</span><span class="p">:</span><span class="w"> </span><span class="nv">connector.v_labresult</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="s">"measured_at&gt;{calib_valid_until}"</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># the date is the register's, the result is the other table's</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">decision.out-of-calibration</span><span class="p p-Indicator">,</span><span class="nt"> message</span><span class="p">:</span><span class="w"> </span><span class="s">"{result_id}</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">measured</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">calibration"</span><span class="p p-Indicator">,</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">result_id</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ul>
+<li><strong>How many rows:</strong> as many as the lookup row reaches. Nothing caps it.</li>
+<li><strong>When the decisions come:</strong> not at once. They appear in <code>lm inbox</code> as the background work
+  progresses. The hub log says when it is over:
+  <code>process fan-out done: process 'out-of-calibration', … 42317 keys reached</code>.</li>
+<li><strong>If the database is down</strong> when the lookup row changes, the hub log says the change was not
+  queued (<code>could not be queued — its fused rows are NOT re-evaluated</code>). Save the lookup row again.</li>
+<li><strong>A restart is safe.</strong> The work resumes. A row is never decided twice for the same change.</li>
+<li><strong>The lookup key:</strong> a lookup row without a key, or deleted, reaches nothing. A lookup row whose key
+  changed reaches the rows of its new key only.</li>
+<li><strong>Speed:</strong> the hub builds an index by itself first. Until it is ready the work waits. Nothing is lost.</li>
+<li><strong>Join keys it can serve:</strong> text, numbers, and two dates or two timestamps. A date or a timestamp
+  joined to a <strong>text</strong> column is refused at apply:
+  <code>an index on connector.t_results cannot serve this key: … — join the two columns as text, as numbers, or as two dates or two timestamps</code>.
+  Give both columns the same kind.</li>
+<li><strong>A process switched off</strong> does not decide. Its work waits until you turn it on again.</li>
+</ul>
+<h3 id="compare-two-columns-of-the-same-row">Compare two columns of the same row</h3>
+<p>A condition can compare a column with another column of the same row. Write the other column in
+braces: <code>{column}</code>. The braces tell it from a literal, so <code>operator=reviewer</code> still compares
+<code>operator</code> with the text <code>reviewer</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> event</span><span class="p">:</span><span class="w"> </span><span class="nv">data.row.changed</span><span class="p p-Indicator">,</span><span class="nt"> table</span><span class="p">:</span><span class="w"> </span><span class="nv">ext.lab_results</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"measured_at&gt;{calib_valid_until}"</span><span class="w">   </span><span class="c1"># measured after the instrument's calibration ran out</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">decision.out-of-calibration</span><span class="p p-Indicator">,</span><span class="nt"> message</span><span class="p">:</span><span class="w"> </span><span class="s">"{sample}</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">measured</span><span class="nv"> </span><span class="s">out</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">calibration"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>Quote the entry: in a YAML list, a bare <code>{</code> opens a map.</p>
+<ul>
+<li><strong>Operators:</strong> <code>=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>. <code>~</code> takes a text, not a column.</li>
+<li><strong>Kinds:</strong> both columns are numbers, both are dates, or both are texts. A number against a date is
+  refused at apply. A type the hub cannot order (an interval, a boolean) takes <code>=</code> against its own type.</li>
+<li><strong>Texts:</strong> <code>=</code> on two texts is exact: <code>01</code> is not <code>1</code>. <code>&lt;</code> and <code>&gt;</code> read a text holding a number or a date as one.</li>
+<li><strong>Names:</strong> the name in braces must be a column of the table. <code>{limit-value}</code> works for a column called <code>limit-value</code>.</li>
+<li><strong>Nulls:</strong> a null on either side never matches, as for a literal.</li>
+<li><strong>Dates:</strong> a date and a timestamp compare as instants. A date is read as midnight UTC.</li>
+<li><strong>Two bounds:</strong> conditions are ANDed. For "before the start <strong>or</strong> after the end", declare two processes.</li>
+<li><strong>Views:</strong> a view filter stays literal-only. This is for processes.</li>
+</ul>
+<h2 id="message-templating">Message templating</h2>
+<p><code>{col}</code> inserts the row's value — <code>"Commande {order_no} du client {code} en litige — {amount} €"</code>.</p>
+<ul>
+<li>A <code>NULL</code> renders as an empty string.</li>
+<li>A timestamp column renders as its UTC instant, <code>2026-07-01T00:00:00Z</code>, whatever zone the hub
+  runs in. A date column renders as its day, <code>2026-07-01</code>. A text column renders as stored: a CSV
+  date stays as the file wrote it until a
+  <a href="../../connectors/transformers/#parse-date-dates-are-31122019"><code>parse-date</code></a> types the column.</li>
+<li>Every <code>{col}</code> is checked at <strong>apply</strong> against the trigger table:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/61-refused-placeholder.yaml
+Error: API error 400: message references {customer_name} — not a column of connector.t_acme_desk_orders
+</code></pre></div>
+<h2 id="firing-it">Firing it</h2>
+<p>A decision appears a few seconds after the run that landed the row.</p>
+<p><strong>Only entries decide.</strong> Re-running the unchanged day-2 file leaves the inbox as it was:</p>
+<div class="highlight"><pre><span></span><code>$ lm connector run acme-desk-orders-typed
+run scheduled: 2742a499-3ed2-4701-9a0d-96de090fc288
+$ lm inbox
+ID  WHEN      PROCESS        MESSAGE                                                ENTITY_KEY
+12  just now  litige-ouvert  Commande SO-000013 du client P-1007 en litige — 860 €  SO-000013
+</code></pre></div>
+<p><strong>A row that enters two processes fires two decisions</strong>, one per process —
+<a href="#watch-a-second-condition-on-the-same-orders">shown below</a>.</p>
+<h2 id="decided-on-entry">Decided on entry</h2>
+<p>A process decides when a row <strong>enters</strong> its conditions: it was outside, or new, and it is inside.
+While the row stays inside, nothing more. Once it is seen outside, the next entry decides again. A
+decision says that something became true, not that it is still true: to be told of every change,
+subscribe a <a href="../../outputs/#wire-a-webhook">webhook</a> to <code>data.row.changed</code>.</p>
+<p><strong>Day 4</strong> corrects an order still in dispute: SO-000013 goes from 860 to 910 €. <code>litige-ouvert</code>
+watches the orders through the <code>DeskOrder</code> Entity, <code>litige-table</code> the CSV's raw table
+(<a href="#watch-the-table-the-connector-fills">above</a>), both since day 1:</p>
+<div class="highlight"><pre><span></span><code>$ docker compose -f docker-compose.selfhost.yml cp docs/apps/demo/data/acme-orders-day4.csv hub:/tmp/drop/1/acme-desk/acme-orders.csv
+$ lm connector run acme-desk-orders
+run scheduled: 33149dee-6157-4458-8a0e-181dfddc3e22
+$ lm connector run acme-desk-orders-typed
+run scheduled: 126268b5-b3da-450d-9515-4d131aff6d91
+$ lm inbox --process litige-ouvert
+ID  WHEN      PROCESS        MESSAGE                                                 ENTITY_KEY
+24  just now  litige-ouvert  Commande SO-000014 du client P-1003 en litige — 5000 €  SO-000014
+16  just now  litige-ouvert  Commande SO-000013 du client P-1007 en litige — 860 €   SO-000013
+$ lm inbox --process litige-table
+ID  WHEN      PROCESS       MESSAGE                                                    ENTITY_KEY
+31  just now  litige-table  Commande SO-000013 du client P-1007 en litige — 910.00 €   69e8cf613f0541041aee804ed2434a853d5efcab5c72a30eb35e2c01e19a9040
+23  just now  litige-table  Commande SO-000014 du client P-1003 en litige — 5000.00 €  3a47cea8e762663021d4c5bba36b5a410ad0731a1271e17706ce6976ee8c138b
+15  just now  litige-table  Commande SO-000013 du client P-1007 en litige — 860.00 €   96357a4a5750f97026f9ec5b8ce0f986517179f470e8a74b9fd013befe0e3622
+</code></pre></div>
+<p>On the Entity, SO-000013 was already in dispute: nothing new. On the raw table, the corrected line is
+a new row, so it decides again — what the apply's warning announced.</p>
+<ul>
+<li><strong>Which row.</strong> On an Entity, its match key: <code>SO-000013</code> stays one order from one export to the
+  next. On a table kept by a key (a <code>jdbc-generic</code> connector's <code>pk_columns</code>, a REST endpoint's
+  <code>unique_key</code>), the row, updated in place. On a table without a key, each changed version is a new
+  row, and the apply warns (<a href="#watch-the-table-the-connector-fills">above</a>).</li>
+<li><strong>The starting point.</strong> At an apply, the process reads every row once and decides nothing: what
+  the read finds inside is where it starts. A small table is read before the apply answers, and
+  <code>lm process list</code> already says <code>observing</code>. A large one is read in the background
+  (<code>baselining</code>, then <code>observing</code>): a row that lands inside before the read reaches it is part of
+  the starting point. A re-apply that changes the table or the condition reads again; one that
+  changes the message, the type, the key or the fields keeps what was seen. So does <code>15</code> written
+  <code>15.0</code> on a number column.</li>
+<li><strong>Off, then on.</strong> <code>lm process enable</code> starts again from a new silent read: what changed while it
+  was off was not seen (<a href="#turn-a-process-off">Turn a process off</a>).</li>
+<li><strong>An empty value is not « outside ».</strong> When a column the condition reads is empty (a <code>NULL</code>, a
+  lookup row missing), the row keeps where it was. A row inside stays inside, and does not decide
+  again when the value comes back. A row empty since the process started does not decide either
+  when its value comes: it was never seen outside.</li>
+<li><strong>A row removed from the source</strong> counts as outside after at most ten minutes. If it comes back
+  inside after that, it decides again. If it comes back sooner, it does not.</li>
+<li><strong>While a large table is read</strong>, the changes that arrive wait and are evaluated at the end: an
+  order the read found outside that comes inside meanwhile decides, once.</li>
+</ul>
+<h3 id="processes-on-rest-tables">Processes on REST tables</h3>
+<p>A REST connector's <code>ext.*</code> table can carry a process, like a <code>connector.t_*</code> table.
+Apply the process after the first run completes: the table exists only then.
+A REST table is kept by its <code>unique_key</code>: a new row inside decides, and so does a row whose content
+changed at the source and brought it inside. A re-read that changes nothing decides nothing.
+<code>when</code> and <code>{col}</code> name the table's promoted columns.</p>
+<p>A REST connector fills <code>ext.lab_results</code> (<code>unique_key: $.sample</code>). After its first run:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 40-rest-over-limit.yaml — a process on a REST connector's table (ext.*).</span>
+<span class="c1">#</span>
+<span class="c1"># `on.table` is the connector's `target.table`; `when` and `{col}` name its promoted columns.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab-over-limit-c</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ext.lab_results</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">result&gt;100</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.lab-over-limit-c</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{sample}</span><span class="nv"> </span><span class="s">({research_group}):</span><span class="nv"> </span><span class="s">{result}</span><span class="nv"> </span><span class="s">{unit},</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">clean</span><span class="nv"> </span><span class="s">plate</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">100</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">state</span><span class="nv"> </span><span class="s">{review_state}"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/40-rest-over-limit.yaml
+Applied process "lab-over-limit-c" → table ext.lab_results, emits decision.lab-over-limit-c
+</code></pre></div>
+<p>Nothing changed at the source:</p>
+<div class="highlight"><pre><span></span><code>$ lm connector run lab-results
+run scheduled: 2d3f054d-0e61-4053-b227-54066ab3cf35
+$ lm inbox --process lab-over-limit-c
+ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY
+</code></pre></div>
+<p>Then plate <code>AR-22</code> is counted at 2400 colonies at the source, and the connector runs again:</p>
+<div class="highlight"><pre><span></span><code>$ lm connector run lab-results
+run scheduled: fc7ff0f9-64f1-4735-8cfb-4ebf0ba9d2d7
+$ lm inbox --process lab-over-limit-c
+ID  WHEN      PROCESS           MESSAGE                                                                                  ENTITY_KEY
+8   just now  lab-over-limit-c  AR-22 (Fleming): 2400 CFU/plate, a clean plate holds at most 100 — state to_be_verified  AR-22
+</code></pre></div>
+<h3 id="key-the-decision-by-the-document">Key the decision by the document</h3>
+<p>By default a decision's <code>ENTITY_KEY</code> is the row hash on a table, the match key on an Entity. A
+reader does not recognise a hash.
+<code>spec.emit.key</code> names the column that identifies the document. A value longer than 200
+characters shows as a <code>sha256:</code> digest; the payload's <code>entity_key</code> keeps it whole.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">emit</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.plate-over-limit-c</span>
+<span class="w">  </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sample</span>
+<span class="w">  </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{sample}</span><span class="nv"> </span><span class="s">({research_group}):</span><span class="nv"> </span><span class="s">{result}</span><span class="nv"> </span><span class="s">{unit},</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">clean</span><span class="nv"> </span><span class="s">plate</span><span class="nv"> </span><span class="s">holds</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">most</span><span class="nv"> </span><span class="s">100</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">state</span><span class="nv"> </span><span class="s">{review_state}"</span>
+</code></pre></div>
+<p>A SENAITE LIMS read over REST, after one plate is counted at 2400 colonies:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox --process scenario-senaite-over-limit-c
+ID     WHEN      PROCESS                        MESSAGE                                                                                                     ENTITY_KEY
+23570  just now  scenario-senaite-over-limit-c  analysisrequest-24 (Fleming group): 2400 CFU/plate, a clean plate holds at most 100 — state to_be_verified  analysisrequest-24
+</code></pre></div>
+<h2 id="watch-a-metric">Watch a metric</h2>
+<p><strong>Be told when a product enters class A.</strong> A process can watch a materialised metric instead of a
+table. The hub keeps each new result of the metric. The process decides when a group of the
+metric <em>enters</em> its condition: once, and again only after the group has left it.</p>
+<p>The metric: each product's ordered value and its ABC class, kept after every run of the typed
+orders (<a href="../metrics/">Metrics</a> builds them up):</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 60-product-value.yaml — the products' ordered value, computed after every run, for the processes that watch it.</span>
+<span class="c1">#</span>
+<span class="c1"># Over the typed orders (entities/56-order.yaml), one row per product code, its ABC class among the others.</span>
+<span class="c1"># `materialize: true`: the hub stores each new result, so a Process can be told when a product enters a class</span>
+<span class="c1"># (processes/50-product-enters-a.yaml) or crosses a value (processes/51-product-over-4500.yaml).</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Metric</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product_value</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Valeur commandée par produit (suivie)</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeskOrder</span>
+<span class="w">  </span><span class="nt">materialize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">order_value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">across</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">abc_class</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> preset</span><span class="p">:</span><span class="w"> </span><span class="nv">abc</span><span class="p p-Indicator">,</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f docs/apps/demo/metrics/60-product-value.yaml
+Applied metric "product_value" (definition version 1)
+</code></pre></div>
+<p>Two processes watch it. The first is told about the class:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 50-product-enters-a.yaml — tell the desk when a product enters class A.</span>
+<span class="c1">#</span>
+<span class="c1"># Watches the stored results of metrics/60-product-value.yaml. A product already in A when the process is applied is</span>
+<span class="c1"># the baseline: it decides nothing. One that enters A later decides once, and again only after it has left A.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product-enters-a</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">metric.published</span>
+<span class="w">    </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product_value</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">abc_class=A</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.product-enters-a</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{code}</span><span class="nv"> </span><span class="s">passe</span><span class="nv"> </span><span class="s">en</span><span class="nv"> </span><span class="s">classe</span><span class="nv"> </span><span class="s">A</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">{order_value}</span><span class="nv"> </span><span class="s">€"</span>
+</code></pre></div>
+<p>The second, <code>51-product-over-4500.yaml</code>, watches the value instead: <code>when: [order_value &gt; 4500]</code>, with its own type and
+the message <code>"{code} dépasse 4 500 € commandés — {order_value} €"</code>.</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/50-product-enters-a.yaml
+Applied process "product-enters-a" → metric product_value, emits decision.product-enters-a
+$ lm process apply -f docs/apps/demo/processes/51-product-over-4500.yaml
+Applied process "product-over-4500" → metric product_value, emits decision.product-over-4500
+$ lm process list
+NAME               ON                    EMIT                        ENABLED  STATE
+product-enters-a   metric product_value  decision.product-enters-a   true     observing
+product-over-4500  metric product_value  decision.product-over-4500  true     observing
+$ lm inbox
+ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY
+</code></pre></div>
+<p>Four products are already in class A. Nothing decides: what is true when a process is applied is
+its starting point, not news. <code>observing</code> says it has that starting point.</p>
+<p>Now load <strong>day 3</strong>. Product P-1003 had 90 € of orders; the new order adds 5 000 €:</p>
+<div class="highlight"><pre><span></span><code>$ docker compose -f docker-compose.selfhost.yml cp docs/apps/demo/data/acme-orders-day3.csv hub:/tmp/drop/1/acme-desk/acme-orders.csv
+$ lm connector run acme-desk-orders-typed
+run scheduled: fbcd9c63-57de-4b7c-a14f-86b520dc7fad
+</code></pre></div>
+<p>The run lands, the metric computes its new result, and each process reads it. A few seconds later:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox
+ID  WHEN      PROCESS            MESSAGE                                    ENTITY_KEY
+11  just now  product-over-4500  P-1003 dépasse 4 500 € commandés — 5090 €  {"code":"P-1003"}
+10  just now  product-enters-a   P-1003 passe en classe A — 5090 €          {"code":"P-1003"}
+</code></pre></div>
+<p>One decision per process, for the one product that entered. <code>ENTITY_KEY</code> is the group: every key of
+the metric's <code>by</code>. The four products that stayed in A decide nothing. A product that leaves A and
+comes back decides again.</p>
+<h3 id="what-a-decision-cites">What a decision cites</h3>
+<p><code>-o json</code> shows the decision's <strong>evidence</strong>: the result it read, and the facts that made it true:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox --process product-over-4500 -o json
+[
+  {
+    "id": 11,
+    "occurredAt": "2026-11-29T22:15:26.057683Z",
+    "type": "decision.product-over-4500",
+    "process": "product-over-4500",
+    "message": "P-1003 dépasse 4 500 € commandés — 5090 €",
+    "entity": "connector.metric_product_value",
+    "entityKey": "{\"code\":\"P-1003\"}",
+    "acked": false,
+    "evidence": {
+      "scope": "desk",
+      "margin": {
+        "value": 5090,
+        "column": "order_value",
+        "operator": "&gt;",
+        "threshold": 4500,
+        "distance_inside": 590
+      },
+      "metric": {
+        "by": [
+          "code"
+        ],
+        "name": "product_value",
+        "as_of": "2026-11-29T22:15:16.614971Z",
+        "title": "Valeur commandée par produit (suivie)",
+        "generation": 3,
+        "computed_at": "2026-11-29T22:15:21.016495Z",
+        "definition_version": 1
+      },
+      "values": [
+        {
+          "unit": "EUR",
+          "value": 5090,
+          "column": "order_value",
+          "definition": "sum(amount), by code"
+        }
+      ],
+      "subject": {
+        "code": "P-1003"
+      },
+      "disputed": 0,
+      "condition": [
+        "order_value &gt; 4500"
+      ],
+      "entered_since": {
+        "last_outside_generation": 2
+      }
+    }
+  }
+]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metric</code></td>
+<td>the result read: its <code>generation</code>, <code>as_of</code> (when its data last landed, <code>null</code> if none had), <code>computed_at</code>, the metric's <code>definition_version</code>, and its <code>by</code>: the group's keys in their declared order</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>the group, every key. Its keys come in no fixed order: <code>metric.by</code> gives the metric's, which <code>lm inbox get</code> and the app follow</td>
+</tr>
+<tr>
+<td><code>condition</code></td>
+<td><code>when:</code> as you wrote it</td>
+</tr>
+<tr>
+<td><code>values</code></td>
+<td>each column the condition read, with its unit and its definition, both from the metric</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>how far inside: only for one comparison with a number. <code>product-enters-a</code> has none: a class has no distance</td>
+</tr>
+<tr>
+<td><code>entered_since</code></td>
+<td>the last result where the group did not meet the condition: outside it, or without a row. Here 2, the result the processes started from</td>
+</tr>
+<tr>
+<td><code>disputed</code></td>
+<td>the <code>_disputed</code> count behind the group's value: the group's own rows, or its whole partition's for a metric with <code>across</code>. It never stops a decision</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>the process's scope, which is the metric's</td>
+</tr>
+</tbody>
+</table>
+<p>A JSON object's keys come in no fixed order: read them by name. The numbers are the metric's, never
+a model's. A decision about a row has no <code>evidence</code>. <code>entity</code> names where the group lives: the
+metric's stored result, <code>connector.metric_&lt;name&gt;</code>.</p>
+<p>A result's number (<code>generation</code>) is the hub's: it grows with every result of every metric. Yours will
+differ from these, and two results of one metric need not be consecutive.</p>
+<p>A webhook subscribed to <code>decision.*</code> receives the same <code>evidence</code>, beside what it always carries:
+<code>fields</code>, the columns the message names. The stand-in n8n of the <a href="../../wow/#7-react-to-it-kind-process">WOW demo</a>
+prints it (<code>evidence</code> shortened here: it is the one above):</p>
+<div class="highlight"><pre><span></span><code>[fake-n8n] POST /hook received:
+{
+  "entity": "connector.metric_product_value",
+  "fields": {
+    "code": "P-1003",
+    "order_value": 5090
+  },
+  "message": "P-1003 dépasse 4 500 € commandés — 5090 €",
+  "process": "product-over-4500",
+  "evidence": {
+    "scope": "desk",
+    "margin": {
+      "value": 5090,
+      …
+  },
+  "entity_key": "{\"code\":\"P-1003\"}"
+}
+</code></pre></div>
+<h3 id="the-detail-of-one-decision">The detail of one decision</h3>
+<p><code>lm inbox get &lt;id&gt;</code> reads the evidence for you: the result, the group, why, since when, and what
+would end it.</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox get 11
+DECISION   11 · product-over-4500 · 2026-11-29 23:15 · open
+MESSAGE    P-1003 dépasse 4 500 € commandés — 5090 €
+METRIC     Valeur commandée par produit (suivie) · result 3 · as of 2026-11-29 23:15
+SUBJECT    code P-1003
+WHY        order_value &gt; 4500: 5090 EUR, 590 inside  (sum(amount), by code)
+SINCE      not met at result 2
+ENDS WHEN  order_value &lt;= 4500
+DISPUTED   0
+$ lm inbox get 10
+DECISION   10 · product-enters-a · 2026-11-29 23:15 · open
+MESSAGE    P-1003 passe en classe A — 5090 €
+METRIC     Valeur commandée par produit (suivie) · result 3 · as of 2026-11-29 23:15
+SUBJECT    code P-1003
+WHY        abc_class = A: A  (pareto(order_value, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified: this group's class; null when unclassified)
+SINCE      not met at result 2
+ENDS WHEN  abc_class is no longer A
+DISPUTED   0
+</code></pre></div>
+<ul>
+<li><code>WHY</code>: each condition, the value that met it, its unit and its definition. <code>inside</code> is the margin,
+  when there is one. A share in <code>%</code> is shown with at most 2 decimals, any other number with at most 4:
+  <code>27.8695857458810666 %</code> reads <code>27.87 %</code>. A value the rounding would put on the wrong side of its
+  condition, or a margin it would turn to zero, keeps every digit: <code>part &gt; 25: 25.004 %</code>. The TUI's
+  <code>:inbox</code> detail reads the same; <code>-o json</code> and <code>-o yaml</code> keep the hub's digits.</li>
+<li><code>SINCE</code>: the last result where the condition was not met. The group was outside, or had no row.</li>
+<li><code>ENDS WHEN</code>: what makes the group leave. One condition that stops holding is enough.</li>
+</ul>
+<p><code>-o json</code> adds <code>reading</code> beside the evidence: the hub's reading of the condition.</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox get 11 -o json
+…
+  "reading": {
+    "match": "all",
+    "endsWhen": "any",
+    "conditions": [
+      {
+        "column": "order_value",
+        "operator": "&gt;",
+        "value": 5090,
+        "unit": "EUR",
+        "definition": "sum(amount), by code",
+        "operand": {
+          "kind": "numeric",
+          "value": "4500"
+        },
+        "endOperator": "&lt;="
+      }
+    ]
+  }
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>match</code>, <code>endsWhen</code></td>
+<td><code>all</code>: every condition holds. <code>any</code>: the group leaves when one of them stops holding</td>
+</tr>
+<tr>
+<td><code>value</code>, <code>unit</code>, <code>definition</code></td>
+<td>the value that met the condition, from the metric</td>
+</tr>
+<tr>
+<td><code>operand</code></td>
+<td>what it is compared with. <code>kind</code> is <code>numeric</code> or <code>temporal</code> (after <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code>), <code>text</code> (after <code>=</code> and <code>~</code>, a class too), or <code>column</code>, with that column's value</td>
+</tr>
+<tr>
+<td><code>endOperator</code></td>
+<td>what ends the condition: <code>&lt;=</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&gt;</code>, <code>not_equal</code>, <code>not_contains</code></td>
+</tr>
+</tbody>
+</table>
+<p>The observed value comes from the metric and keeps its type. The operand comes from the condition the
+decision recorded and keeps its writing: <code>1e3</code> stays <code>1e3</code>, <code>0042</code> stays <code>0042</code>. A decision about a
+row has no <code>reading</code>, nor one whose evidence the hub cannot read: <code>lm inbox get</code> then shows what it
+carries. The same detail opens in the business app when you <a href="../pwa/#inbox-decisions">tap a decision</a>.</p>
+<h3 id="the-models-explanation">The model's explanation</h3>
+<p>On request, the model puts a decision into a sentence or two. It reads the decision's evidence and
+its message, nothing else: no row, no other decision. It decides nothing. Its sentence comes after
+the detail, never in its place, and says it is the model's.</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox get 11 --explain
+DECISION   11 · product-over-4500 · 2026-11-29 23:15 · open
+MESSAGE    P-1003 dépasse 4 500 € commandés — 5090 €
+METRIC     Valeur commandée par produit (suivie) · result 3 · as of 2026-11-29 23:15
+SUBJECT    code P-1003
+WHY        order_value &gt; 4500: 5090 EUR, 590 inside  (sum(amount), by code)
+SINCE      not met at result 2
+ENDS WHEN  order_value &lt;= 4500
+DISPUTED   0
+EXPLAINED  The decision was opened because the order value for product P-1003 exceeded 4,500 €, as evidenced by the reading of 5,090 €. The decision will end when the order value is 4,500 € or less.
+           (written by the model, from this decision's evidence only)
+</code></pre></div>
+<p><code>--lang fr</code> asks for it in French. In the business app, <strong>Expliquer</strong> in the decision's sheet asks
+the same, in French. The button shows on a decision of a process on a metric, when the hub has a
+model:</p>
+<p><img alt="A decision's detail, then the model's sentence, marked as written by the model from the evidence only" src="../img/pwa-10-decision-explained.png" width="260" /></p>
+<p>The hub checks every sentence before you see it. The sentence may use the figures, codes and class
+of the evidence and of the message (<code>5090</code>, <code>4 500</code>, <code>P-1003</code>; <code>A</code> for decision 10). It is refused
+when it holds:</p>
+<ul>
+<li>a figure that neither the evidence nor the message holds, a threshold included;</li>
+<li>a date or a time: the detail shows them, in your time;</li>
+<li>another class than the group's (<code>B</code> when the evidence holds <code>A</code>);</li>
+<li>a column name or a code that neither holds (<code>stock_min</code>, <code>P-1004</code>);</li>
+<li>nothing about disputed rows when <code>disputed</code> is above 0. The sentence must say that rows are
+  disputed, and how many, in the same clause: "2 lignes sans litige" is refused, and so is "8 lignes
+  sont contestées ; la marge est de 2 jours" when 2 rows are disputed;</li>
+<li>more than 600 characters.</li>
+</ul>
+<p>A refused sentence is not shown, not kept, and not logged; the log keeps the reason only.</p>
+<div class="highlight"><pre><span></span><code>EXPLAINED  refused (a figure the evidence does not hold): the detail above stands alone
+</code></pre></div>
+<p>The app says « Le modèle n’a pas su l’expliquer sans s’écarter des preuves. Le détail ci-dessus fait
+foi. » Nothing is stored: each request asks the model again. A user may ask ten times a minute
+(<code>lumnik.ratelimit.decision-explanation.rpm</code>, <a href="../../operations/rate-limits/">Rate limits</a>); the
+eleventh answers <code>Error: rate limited (429): rate limit exceeded, retry in &lt;n&gt;s</code>. A model that fails
+or does not answer gives <code>Error: API error 503: model unavailable</code>, and the app says « Explication
+indisponible pour le moment. ». Only a decision of a process on a metric has an explanation; any
+other answers <code>refused (not a decision its evidence can explain)</code>. <code>-o json</code> adds <code>explanation</code>: the
+hub's answer, <code>text</code> and <code>lang</code>, or <code>refused</code>.</p>
+<p>With the AI switched off (<code>LUMNIK_AI_ENABLED=false</code>), or in the Open edition, there is no model. The
+app shows no <strong>Expliquer</strong>. <code>lm</code> prints the detail, then the hub's answer:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox get 11 --explain
+DECISION   11 · product-over-4500 · 2026-11-29 23:15 · open
+MESSAGE    P-1003 dépasse 4 500 € commandés — 5090 €
+METRIC     Valeur commandée par produit (suivie) · result 3 · as of 2026-11-29 23:15
+SUBJECT    code P-1003
+WHY        order_value &gt; 4500: 5090 EUR, 590 inside  (sum(amount), by code)
+SINCE      not met at result 2
+ENDS WHEN  order_value &lt;= 4500
+DISPUTED   0
+Error: API error 503: no model
+</code></pre></div>
+<p>The decision and its detail are the same with or without the AI.</p>
+<p>What the check does not see:</p>
+<ul>
+<li>a number written in words ("deux semaines");</li>
+<li>a cause or advice in plain words: the model is told not to give one, nothing more;</li>
+<li>a column or a thing named by an ordinary word. In the app above, the model calls the product
+  P-1003 « la commande »: the words around the figures are the model's;</li>
+<li>a class label that is also a word (<code>A</code> of an ABC class) can refuse an honest sentence;</li>
+<li>with disputed rows, a negation in the same clause for another reason ("lots non conformes
+  contestés") refuses the sentence.</li>
+</ul>
+<h3 id="what-a-process-on-a-metric-needs">What a process on a metric needs</h3>
+<ul>
+<li>The metric is materialised (<code>materialize: true</code>): a metric read live keeps no result to compare.</li>
+<li>
+<p>Its groups hold no period. A metric <code>by</code> week watches a week, and which week is the latest is
+  another question:</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/65-refused-period.yaml
+Error: API error 400: spec.on.metric: orders_by_week groups by a period (week); a Process watches a metric without one: declare one without the week
+</code></pre></div>
+</li>
+<li>
+<p><code>spec.scope</code> is the metric's scope: a decision shows the metric's numbers.</p>
+</li>
+<li><code>when</code>, the message's <code>{col}</code> and <code>fields</code> name columns of the metric's row: its keys, its
+  measures, its <code>across</code> columns, <code>_disputed</code>. A class label must be one the metric declares, and
+  <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code> on a key or a class is refused.</li>
+<li>No <code>emit.key</code>: the decision's key is the group.</li>
+</ul>
+<p>A value the metric could not compute (<code>null</code>) is neither inside nor outside: the group keeps what it
+was. It decides when its value is back inside, and only if it was last seen outside.</p>
+<h3 id="when-the-metric-changes">When the metric changes</h3>
+<p>No metric is ever refused because a process watches it. A process that no longer fits the metric
+is <strong>suspended</strong>, with the reason, within a minute:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric delete product_value
+metric product_value deleted
+$ lm process list
+NAME               ON                    EMIT                        ENABLED  STATE
+product-enters-a   metric product_value  decision.product-enters-a   true     suspended: spec.on.metric: no metric named product_value
+product-over-4500  metric product_value  decision.product-over-4500  true     suspended: spec.on.metric: no metric named product_value
+</code></pre></div>
+<p>It resumes by itself once the metric fits again. Unchanged, it compares the next result with what
+it last saw. P-1003 is still in A, so nothing new decides:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f docs/apps/demo/metrics/60-product-value.yaml
+Applied metric "product_value" (definition version 2)
+$ lm process list
+NAME               ON                    EMIT                        ENABLED  STATE
+product-enters-a   metric product_value  decision.product-enters-a   true     observing
+product-over-4500  metric product_value  decision.product-over-4500  true     observing
+$ lm inbox
+ID  WHEN  PROCESS            MESSAGE                                    ENTITY_KEY
+11  2min  product-over-4500  P-1003 dépasse 4 500 € commandés — 5090 €  {"code":"P-1003"}
+10  2min  product-enters-a   P-1003 passe en classe A — 5090 €          {"code":"P-1003"}
+</code></pre></div>
+<p>A change to what the condition reads (the condition itself, or the definition of a column it
+depends on) starts again from the next result, silently: a class that moved because its
+definition moved is not news. So does <code>lm process enable</code> after a <code>disable</code>: what happened while
+it was off was not observed.</p>
+<h2 id="delivery-is-opt-in">Delivery is opt-in</h2>
+<p>A decision always lands in <a href="../inbox/">the inbox</a>. Reaching an external system also needs a
+<strong>webhook subscription</strong> for the tenant; none exists by default. A human disposes of it:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox ack 18
+acked.
+</code></pre></div>
+<p>The ack is itself an event (<code>annotation.decision.acked</code>), so a webhook subscribed to
+<code>annotation.*</code> learns that someone handled it. Register a subscription with <code>lm integration add</code>
+(needs <code>lm_integrator</code> <strong>and</strong> <code>lm_admin</code>) — the
+<a href="../../admin-console-guide/#send-events-out-to-another-system">Admin API guide</a> walks the whole
+gesture, and the <a href="../../wow/#7-react-to-it-kind-process">WOW demo</a> plays it against a stand-in n8n.</p>
+<h2 id="refusals">Refusals</h2>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/60-refused-unknown-column.yaml
+Error: API error 400: when: column 'montant' is not in connector.t_acme_desk_orders — fix the column name or rediscover the scope
+$ lm process apply -f docs/apps/demo/processes/61-refused-placeholder.yaml
+Error: API error 400: message references {customer_name} — not a column of connector.t_acme_desk_orders
+$ lm process apply -f docs/apps/demo/processes/62-refused-emit-type.yaml
+Error: API error 400: spec.emit.type is required and must start with 'decision.' — the governed taxonomy
+$ lm process apply -f docs/apps/demo/processes/64-refused-quoted-value.yaml
+Error: API error 400: filter value 'EN LITIGE' is quoted; a value here is a bare literal, so the quotes would be compared to status too — write status=EN LITIGE
+</code></pre></div>
+<p>The last one is the <a href="../views/#filter-grammar">view grammar</a>: a value is a <strong>bare literal</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>What they can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lm_admin</code>, no <code>scope:</code> role</td>
+<td>declare, list, disable, enable and remove processes for the whole tenant</td>
+</tr>
+<tr>
+<td><code>lm_admin</code> bound to scopes</td>
+<td>the same, for the granted scopes only; anything else is <code>403 scope not granted</code></td>
+</tr>
+<tr>
+<td>without <code>lm_admin</code></td>
+<td>nothing — <code>API error 403 (forbidden)</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the TUI, <code>:processes</code> lists the declared rules; <code>e</code> re-opens a stored manifest in the <code>:new</code>
+authoring loop.</p>
+<h2 id="how-to">How to…</h2>
+<h3 id="get-told-when-an-order-lands-in-dispute">Get told when an order lands in dispute</h3>
+<div class="highlight"><pre><span></span><code>lm<span class="w"> </span>process<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>docs/apps/demo/processes/10-litige.yaml
+lm<span class="w"> </span>inbox
+</code></pre></div>
+<p><strong>Result:</strong> every order that enters <code>EN LITIGE</code> lands as one decision in <code>lm inbox</code> (and the PWA's
+<em>Inbox</em> tab), keyed by its number, with its customer and amount.</p>
+<h3 id="watch-a-second-condition-on-the-same-orders">Watch a second condition on the same orders</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 20-grosse-commande.yaml — a second watcher on the same table.</span>
+<span class="c1">#</span>
+<span class="c1"># Two processes on one Entity are independent: an order that enters both fires two decisions, one</span>
+<span class="c1"># per process, each under its own type. `amount` is a number in DeskOrder (the typed source).</span>
+<span class="c1">#</span>
+<span class="c1"># Expect: nothing on apply; on the day-3 export, SO-000014 (EN LITIGE, 5 000 €) fires this one</span>
+<span class="c1">#         AND litige-ouvert.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">grosse-commande</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connector.v_deskorder</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amount&gt;1000</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.grosse-commande</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"Grosse</span><span class="nv"> </span><span class="s">commande</span><span class="nv"> </span><span class="s">{order_no}</span><span class="nv"> </span><span class="s">:</span><span class="nv"> </span><span class="s">{amount}</span><span class="nv"> </span><span class="s">€</span><span class="nv"> </span><span class="s">pour</span><span class="nv"> </span><span class="s">{code}"</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">order_no</span>
+</code></pre></div>
+<p>Apply it, then load <strong>day 3</strong> — one more order, in dispute <strong>and</strong> above 1 000 €:</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/20-grosse-commande.yaml
+Applied process "grosse-commande" → table connector.v_deskorder, emits decision.grosse-commande
+$ docker compose -f docker-compose.selfhost.yml cp docs/apps/demo/data/acme-orders-day3.csv hub:/tmp/drop/1/acme-desk/acme-orders.csv
+$ lm connector run acme-desk-orders-typed
+run scheduled: 521207fe-c9e6-48a3-808a-eea36db7d71a
+$ lm inbox
+ID  WHEN      PROCESS          MESSAGE                                                 ENTITY_KEY
+20  just now  grosse-commande  Grosse commande SO-000014 : 5000 € pour P-1003          SO-000014
+19  just now  litige-ouvert    Commande SO-000014 du client P-1003 en litige — 5000 €  SO-000014
+</code></pre></div>
+<p>The orders already above 1 000 € when it was applied are its starting point: only SO-000014 enters.</p>
+<p><strong>Result:</strong> two processes, two decisions, the same <code>ENTITY_KEY</code>.</p>
+<p><code>amount</code> is a number in <code>DeskOrder</code>. On a table whose columns are text, as every raw CSV column
+is, <code>amount&gt;1000</code> still compares it as a number: a process compares numbers and dates like a
+<a href="../views/#filter-grammar">view filter</a>. A CSV amount must then be a plain decimal (<code>5000.00</code>); a
+date is read as UTC.</p>
+<h3 id="turn-a-process-off">Turn a process off</h3>
+<div class="highlight"><pre><span></span><code>$ lm process disable litige-ouvert
+process litige-ouvert enabled=false
+$ lm process list
+NAME             ON                     EMIT                      ENABLED  STATE
+grosse-commande  connector.v_deskorder  decision.grosse-commande  true     observing
+litige-ouvert    connector.v_deskorder  decision.litige-ouvert    false    observing
+$ lm process enable litige-ouvert
+process litige-ouvert enabled=true
+$ lm process list
+NAME             ON                     EMIT                      ENABLED  STATE
+grosse-commande  connector.v_deskorder  decision.grosse-commande  true     observing
+litige-ouvert    connector.v_deskorder  decision.litige-ouvert    true     observing
+$ lm process rm litige-ouvert
+process litige-ouvert deleted
+$ lm process rm litige-ouvert
+Error: API error 404: unknown process: litige-ouvert
+</code></pre></div>
+<p><strong>Result:</strong> <code>disable</code> stops it firing and keeps the manifest; <code>enable</code> puts it back, from a new
+silent read: what changed while it was off is its starting point. <code>rm</code> removes
+it for good, with no prompt. In the TUI's <code>:processes</code>, the same gestures are <code>^P</code> and <code>Del</code> on
+the row under the cursor. There is no <code>lm process get</code>: <code>e</code> in the TUI re-opens the stored
+manifest.</p>
+<p>Each gesture is recorded in the <a href="../../security/#the-audit-trail">audit trail</a>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Gesture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>apply refused: <code>unknown key(s) in the manifest: …</code></td>
+<td>a misspelled field (<code>mesage:</code>)</td>
+<td>the message lists what <code>kind:Process</code> honors — fix the spelling</td>
+</tr>
+<tr>
+<td>apply refused <code>404</code>: <code>no schema for scope '…' — run discovery first</code></td>
+<td><code>spec.scope</code> is not a discovered scope</td>
+<td><code>lm source rediscover --scope &lt;tag&gt;</code> (<code>lm_integrator</code> + <code>lm_admin</code>, a scope you hold); <code>lm source schema --scope &lt;tag&gt;</code> shows what it holds</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.table '…' is not in the '…' scope</code></td>
+<td>the scope's card does not carry that table: a misspelled name, or an <code>ext.*</code> table no run has created yet</td>
+<td><code>lm source schema --scope &lt;tag&gt;</code>, then fix the name. For an <code>ext.*</code> table, wait for the first run to complete (the hub refreshes the card itself); if the table is still missing, <code>lm source rediscover --scope &lt;tag&gt;</code></td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.table '…' is a resolution: Entity …</code></td>
+<td>a process on an Entity that has a <code>resolution:</code> is not supported yet</td>
+<td>declare it on a <code>match:</code> Entity, or on one of the raw tables the message names</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.table '…' joins connector.t_…, which cannot fire</code></td>
+<td>no connector fills one of the Entity's lookup tables</td>
+<td>run the connector that fills it, then apply again</td>
+</tr>
+<tr>
+<td>apply refused: <code>an index on … cannot serve this key … join the two columns as text …</code></td>
+<td>a join compares a date or a timestamp with a text column</td>
+<td>give both columns the same kind in the connector or the Entity</td>
+</tr>
+<tr>
+<td>a lookup change decided nothing yet</td>
+<td>the work runs in the background, and waits for its index</td>
+<td>wait; the decisions arrive in <code>lm inbox</code>. A process turned off waits too</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.table '…' is the view of an Entity whose stored definition cannot be read</code></td>
+<td>the Entity was applied by another hub version</td>
+<td>apply the Entity again, then the process</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.table '…' fuses connector.t_…, which cannot fire</code></td>
+<td>no connector fills one of the Entity's source tables</td>
+<td>run the connector that fills it, then apply again</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.table '…' cannot fire …</code></td>
+<td>the table is in the card but no connector writes rows into it</td>
+<td>declare the process on a <code>connector.t_*</code> or an <code>ext.*</code> table</td>
+</tr>
+<tr>
+<td>a process on an <code>ext.*</code> table never fired on the rows already there</td>
+<td>it was applied after those rows landed</td>
+<td>expected: see the limit above. Only new rows and source changes fire</td>
+</tr>
+<tr>
+<td>apply refused: <code>when: column '…' is not in …</code>, or <code>'…' is not an allowed value for …</code></td>
+<td>an unknown column, or an <code>=</code> value outside its declared domain</td>
+<td>fix the condition against the card</td>
+</tr>
+<tr>
+<td>apply refused: <code>when: cannot compare '…' (…) with '…' (…)</code></td>
+<td>the two columns are not of one kind (a date against a number)</td>
+<td>compare columns of the same kind</td>
+</tr>
+<tr>
+<td>apply refused: <code>when: column '…' is not in …</code> on a <code>{column}</code></td>
+<td>the column in braces is not a column of the trigger table</td>
+<td>fix the name</td>
+</tr>
+<tr>
+<td>apply refused: <code>message references {…} — not a column of …</code></td>
+<td>a placeholder that is not a column of the trigger table</td>
+<td>fix the placeholder, or drop it</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.emit.type … must start with 'decision.'</code></td>
+<td>an emit type outside the taxonomy</td>
+<td><code>decision.&lt;something&gt;</code></td>
+</tr>
+<tr>
+<td>a process never fires on a re-run</td>
+<td>the rows were already in the table</td>
+<td>expected: only new rows fire</td>
+</tr>
+<tr>
+<td>a declared, enabled process stopped firing</td>
+<td>its table vanished</td>
+<td>check the hub's log; the other processes keep firing</td>
+</tr>
+<tr>
+<td>a process still fires after you meant to turn it off</td>
+<td>it is still enabled</td>
+<td><code>lm process disable &lt;name&gt;</code>, or <code>lm process rm &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.metric: no metric named …</code></td>
+<td>no such metric, or one in a scope you do not hold</td>
+<td><code>lm metric list</code> shows the metrics you can see</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.metric: … is not materialised …</code></td>
+<td>the metric is read live: it keeps no result</td>
+<td>add <code>materialize: true</code> to the metric and apply it again</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.on.metric: … groups by a period …</code></td>
+<td>the metric's <code>by</code> holds a <code>week</code>, a <code>month</code>…</td>
+<td>declare a metric without the period, and watch that one</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.scope must be the scope of …</code></td>
+<td>the process's <code>scope</code> is not the metric's</td>
+<td>write the metric's scope</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.when: … is not a column of …</code> (or <code>spec.emit.message</code>, <code>spec.emit.fields</code>)</td>
+<td>a name that is not a column of the metric's row</td>
+<td><code>lm metric get &lt;name&gt;</code> shows its columns</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.emit.key is refused with spec.on.metric …</code></td>
+<td>a <code>key:</code> on a process that watches a metric</td>
+<td>remove it: the group is the key</td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.when: an ordering on … is refused: it is text (a key or a class) of …</code></td>
+<td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code> on a key or a class</td>
+<td>compare a class with <code>=</code>: <code>abc_class=A</code></td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.when: '…' is not a number or ISO date — &gt;= needs an ordered value</code></td>
+<td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code> followed by a word, such as a class label (<code>abc_class &gt;= A</code>)</td>
+<td>a number or a <code>YYYY-MM-DD</code> date; a class is compared with <code>=</code>: <code>abc_class=A</code></td>
+</tr>
+<tr>
+<td>apply refused: <code>spec.when: … is a class of …: its labels are …</code></td>
+<td>a label the metric does not declare (<code>D</code>, <code>a</code>)</td>
+<td>write one of the labels the message lists</td>
+</tr>
+<tr>
+<td><code>lm process list</code> shows <code>suspended: …</code></td>
+<td>the metric changed under the process: deleted, invalid, no longer materialised, a column gone</td>
+<td>fix the metric, or apply the process again to match it; it resumes by itself</td>
+</tr>
+<tr>
+<td>a process on a metric decided nothing for groups already inside</td>
+<td>expected: what is true at apply is its starting point</td>
+<td>only a group that enters later decides</td>
+</tr>
+<tr>
+<td>decisions show in <code>lm inbox</code> but never reach an external system</td>
+<td>no webhook subscription for the tenant</td>
+<td><code>lm integration add</code> (<code>lm_integrator</code> + <code>lm_admin</code>)</td>
+</tr>
+<tr>
+<td><code>Error: access refused (403): scope not granted</code></td>
+<td>you are scope-bound and <code>spec.scope</code> is not one of your grants</td>
+<td>ask for that <code>scope:</code> role, or declare under a granted scope</td>
+</tr>
+<tr>
+<td><code>API error 403 (forbidden): no details from the server</code></td>
+<td>you do not hold <code>lm_admin</code></td>
+<td>ask your administrator; no <code>lm</code> command lists your roles (<code>GET /api/bff/v1/me</code> returns them under <code>roles</code>)</td>
+</tr>
+<tr>
+<td>apply warns: <code>This table has no declared key. …</code></td>
+<td>the table keeps every version of a row (a CSV), so a changed row is a new one and may decide again</td>
+<td>watch an Entity matched on the document's key, or declare <code>pk_columns</code> on a <code>jdbc-generic</code> connector</td>
+</tr>
+<tr>
+<td>a row already in the condition did not decide</td>
+<td>it was inside when the process was applied (or enabled again, or its condition changed): it is the starting point</td>
+<td>expected — it decides once it leaves the condition and enters again</td>
+</tr>
+<tr>
+<td>a row that stays in the condition decides nothing more</td>
+<td>a decision is an entry, not a state</td>
+<td>subscribe a webhook to <code>data.row.changed</code> to hear every change</td>
+</tr>
+<tr>
+<td><code>lm process list</code> shows <code>baselining</code> for a while</td>
+<td>the process is reading every row once, silently</td>
+<td>wait; changes made meanwhile are evaluated when it ends</td>
+</tr>
+<tr>
+<td><code>lm process list</code> shows <code>baselining: the table it watches no longer exists</code></td>
+<td>the table was dropped since the apply</td>
+<td>run its connector again, or remove the process (<code>lm process rm</code>); the hub tries the read again every two minutes</td>
+</tr>
+<tr>
+<td><code>lm process list</code> shows <code>baselining: the Entity view it watches no longer exists — apply the Entity again</code></td>
+<td>the Entity's view was dropped with a table it read</td>
+<td>apply the Entity again (<code>lm entity apply</code>); running a connector does not rebuild the view</td>
+</tr>
+<tr>
+<td><code>lm process list</code> shows <code>baselining: a match column of its Entity no longer exists — apply the Entity again</code></td>
+<td>a column the Entity matches on is gone from its view</td>
+<td>apply the Entity again</td>
+</tr>
+<tr>
+<td><code>lm process list</code> shows <code>baselining: its starting point could not be read: …</code></td>
+<td>the read failed for another reason: a database statement (its SQLSTATE between the brackets) or a step of the hub's; the hub log has the detail</td>
+<td>the hub tries the read again every two minutes</td>
+</tr>
+<tr>
+<td>a process turned off during its starting point</td>
+<td>the reading stops, and changes made meanwhile decide nothing</td>
+<td>expected — enabling it again takes a new starting point</td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../demo-desk/">The demo desk</a> — the order book every screen here reads</li>
+<li><a href="../inbox/">Inbox</a> — where a human sees and disposes of the emitted decisions</li>
+<li><a href="../../admin-console-guide/#send-events-out-to-another-system">Admin API guide — Integration Hub</a> — the webhook subscription delivery depends on</li>
+<li><a href="../workflows/">Workflows</a> — declares what a status column's values <em>mean</em>, and watches for documents that stop moving</li>
+<li><a href="../../connectors/kafka/">Kafka connector</a> — events <em>into</em> the hub</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

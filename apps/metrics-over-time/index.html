@@ -1,0 +1,5039 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Defrost the enterprise — deploy the hub, connect a legacy source, ask your data.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.lumnik.io/apps/metrics-over-time/">
+      
+      
+        <link rel="prev" href="../metrics-across/">
+      
+      
+        <link rel="next" href="../processes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Metrics — a measure over time - lumnik</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Archivo:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Archivo";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lumnik.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  <!-- Umami (cloud, EU) — cookieless, no personal data, so no consent banner is
+       needed. data-domains pins tracking to the production host: local
+       `make docs-serve` and preview builds never pollute the stats. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="9873b20a-dda6-4f45-8692-eff3bf16fbee"
+          data-domains="docs.lumnik.io"></script>
+
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kind-metric-a-measure-over-time" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="lumnik" class="md-header__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            lumnik
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Metrics — a measure over time
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="lumnik" class="md-nav__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    lumnik
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guided path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy lumnik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/other-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other first sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The WOW
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understand
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The two editions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik breathes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connectors
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connectors
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSV & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files (SFTP/S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/csv-quick-look/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One file, one command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JDBC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/demo-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/graphql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/soap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kafka
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/when-the-topic-misbehaves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When the topic misbehaves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/demo-broker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repair the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/transformers-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kotlin-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kotlin hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ingestion-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-metric-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join a metric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/search-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Declare an index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/querying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI & TUI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI & TUI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/lm-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/tui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The TUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask your data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ask your data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ask-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When Ask refuses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ask-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The rules, in detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models & providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apps (the ladder)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apps (the ladder)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Views — see
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — count
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics-across/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — position among peers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a measure over time
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a measure over time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-gives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it gives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The manifest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up yourself
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The coverage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-run-with-nothing-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A run with nothing new
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-run-that-finds-no-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A run that finds no file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-new-complete-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A new complete period
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-connectors-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the connectors change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regularity-the-xyz-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regularity: the XYZ class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abc-xyz-two-letters-on-one-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABC × XYZ: two letters on one row
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Refusals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-horizon-past-104-periods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A horizon past 104 periods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-metric-computed-at-each-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A metric computed at each read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-series-of-a-distinct-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A series of a distinct count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-time-grain-in-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A time grain in by
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-preset-horizon-under-8-periods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A preset horizon under 8 periods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-preset-the-hub-does-not-have" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A preset the hub does not have
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bounds-out-of-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bounds out of order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — react
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows — declare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal-dossier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal dossiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inbox — decide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — managed runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PWA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-desk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo desk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs — the roads out
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../choosing-what-your-hub-offers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing what your hub offers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/role-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles & permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/identity-admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tenants, users & scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/rls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RLS & database roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/byo-idp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bring your own IdP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/scim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SCIM deprovisioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/offboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offboarding the integrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/echoed-credentials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credentials a source writes back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/outbound-addresses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where the hub connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/gdpr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GDPR & personal data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting, by symptom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/diagnose-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnosing a failed run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading the logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/oncall-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On-call runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/dead-letters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event dead letters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/rate-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sizing & load tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/test-the-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test the API (Postman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/analyze-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze the database directly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../admin-console-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/writing-a-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a JDBC provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../where-lumnik-stands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where lumnik stands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture — the why
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reversibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reversibility & exit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-gives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it gives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The manifest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up yourself
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The coverage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-run-with-nothing-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A run with nothing new
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-run-that-finds-no-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A run that finds no file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-new-complete-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A new complete period
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-connectors-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the connectors change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#regularity-the-xyz-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regularity: the XYZ class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#abc-xyz-two-letters-on-one-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABC × XYZ: two letters on one row
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Refusals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-horizon-past-104-periods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A horizon past 104 periods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-metric-computed-at-each-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A metric computed at each read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-series-of-a-distinct-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A series of a distinct count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-time-grain-in-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A time grain in by
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-preset-horizon-under-8-periods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A preset horizon under 8 periods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-preset-the-hub-does-not-have" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A preset the hub does not have
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bounds-out-of-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bounds out of order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kind-metric-a-measure-over-time">kind: Metric — a measure over time</h1>
+<blockquote>
+<p><code>over_time</code> follows one measure of a metric period by period, for each group, and publishes the
+mean and the spread of that series. A period with no row counts 0 only once the sources attest it.</p>
+</blockquote>
+<h2 id="what-it-gives">What it gives</h2>
+<p>A product ordered twice in August and never since has a total of 1 890 EUR. The total says nothing
+of its rhythm. <code>over_time</code> cuts the same orders into weeks and keeps every week, the empty ones
+included: 1 250, 640, then 16 weeks at 0. The mean is 105 EUR a week. The spread is 313.90 EUR, three
+times the mean: this product is ordered in bursts.</p>
+<p>An empty week is a 0 only when the hub knows the week is over and its sources were read. Until then,
+it is not in the series.</p>
+<h2 id="the-manifest">The manifest</h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># 70-orders-over-time.yaml — each product's ordered amount, period by period, as a mean and a spread.</span>
+<span class="c1">#</span>
+<span class="c1"># Over the typed orders (entities/56-order.yaml). `over_time` needs `materialize: true`: the series is cut at the</span>
+<span class="c1"># coverage of the entity's sources, which a build reads. Each entry is a series of one measure, per product.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Metric</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demand_over_time</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Demande par produit dans le temps</span>
+<span class="w">  </span><span class="nt">materialize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeskOrder</span>
+<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">order_value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">over_time</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">weekly</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> week</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_on</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> horizon</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">daily</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> day</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_on</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> horizon</span><span class="p">:</span><span class="w"> </span><span class="nv">104</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ul>
+<li><code>materialize: true</code> is required. The series is cut when a result is computed, at what the sources
+  attest then. See <a href="../metrics/#heavy-metrics">Heavy metrics</a>.</li>
+<li><code>by: [code]</code> gives one row per product. Each product has its own series.</li>
+<li><code>order_value</code> is the measure both entries follow. An entry follows a <code>sum</code> or a <code>count</code> measure of
+  the metric: a value that adds up period by period.</li>
+<li><code>weekly</code> cuts it in weeks of <code>ordered_on</code>, <code>daily</code> in days. <code>period</code> takes <code>day</code>, <code>week</code>, <code>month</code>
+  or <code>year</code>, over a date or timestamp column of the entity.</li>
+<li><code>horizon</code> is the number of complete periods the series spans, from 1 to 104.</li>
+<li><code>weekly</code> and <code>daily</code> are names you choose. Each one names the columns it adds.</li>
+</ul>
+<h3 id="set-it-up-yourself">Set it up yourself</h3>
+<p>Land the typed orders and apply the entity, as in
+<a href="../metrics/#land-the-typed-orders">kind: Metric — count</a>. Start from the demo file's twelve orders.</p>
+<p>A file attests the time it was written (see <a href="#the-coverage">The coverage</a>). <code>docker compose cp</code>
+keeps the date the file has on your disk. Give it the time of its export instead, here 23:00 UTC on
+1 December:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.selfhost.yml<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>hub<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>touch<span class="w"> </span>-d<span class="w"> </span><span class="s1">'2026-12-01 23:00 UTC'</span><span class="w"> </span>/tmp/drop/1/acme-desk/acme-orders.csv
+</code></pre></div>
+<p>Then run the connector and apply the metric:</p>
+<div class="highlight"><pre><span></span><code>$ lm apply -f docs/apps/demo/sources/31-orders-typed.yaml
+Applied connector "acme-desk-orders-typed" — 1 endpoint
+$ lm connector run acme-desk-orders-typed
+run scheduled: fcb577b1-73c3-4573-9ca2-54f3c053f172
+$ lm run get fcb577b1
+ID        CONNECTOR               ENDPOINT  STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED
+fcb577b1  acme-desk-orders-typed  default   Completed  12  12   0        0             2026-12-02 06:14  2026-12-02 06:14
+$ lm entity apply -f docs/apps/demo/entities/56-order.yaml
+Applied entity "DeskOrder" → connector."v_deskorder"
+$ lm metric apply -f docs/apps/demo/metrics/70-orders-over-time.yaml
+Applied metric "demand_over_time" (definition version 1)
+$ lm metric list
+NAME              TITLE                              ENTITY     SCOPE  STATUS  MATERIALIZED  REASON
+demand_over_time  Demande par produit dans le temps  DeskOrder  desk   valid   yes
+</code></pre></div>
+<h2 id="reading-it">Reading it</h2>
+<div class="highlight"><pre><span></span><code>$ lm metric get demand_over_time
+Demande par produit dans le temps
+
+CODE    ORDER_VALUE  WEEKLY_MEAN             WEEKLY_STDDEV        WEEKLY_PERIOD_START  WEEKLY_PERIOD_END  WEEKLY_PERIOD_COUNT  WEEKLY_COVERAGE_AS_OF          DAILY_MEAN  DAILY_STDDEV  DAILY_PERIOD_START  DAILY_PERIOD_END  DAILY_PERIOD_COUNT  DAILY_COVERAGE_AS_OF           _DISPUTED
+P-1000  1890         105.0000000000000000    313.904621041346     2026-07-27           2026-11-23         18                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1001  380.5        22.3823529411764706     89.5294117647058824  2026-08-03           2026-11-23         17                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1002  2200         129.4117647058823529    517.647058823529     2026-08-03           2026-11-23         17                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1003  90           5.2941176470588235      21.1764705882352941  2026-08-03           2026-11-23         17                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1004  77           4.8125000000000000      18.6387323536231938  2026-08-10           2026-11-23         16                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1005  15.75        0.92647058823529411765  3.7058823529411765   2026-08-03           2026-11-23         17                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1006  3000         187.5000000000000000    726.184377413891     2026-08-10           2026-11-23         16                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1008  4100         241.1764705882352941    964.705882352941     2026-08-03           2026-11-23         17                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1009  999.99       62.4993750000000000     242.059038523372     2026-08-10           2026-11-23         16                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1010  120          7.5000000000000000      29.0473750965556266  2026-08-10           2026-11-23         16                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+P-1011  55           3.4375000000000000      13.3133802525879955  2026-08-10           2026-11-23         16                   2026-12-01T23:00:00.000+00:00  0           0             2026-08-19          2026-11-30        104                 2026-12-01T23:00:00.000+00:00  0
+
+  order_value: EUR
+  weekly_mean: EUR
+  weekly_stddev: EUR
+  daily_mean: EUR
+  daily_stddev: EUR
+  order_value = sum(amount), by code
+  weekly = series of order_value by week of ordered_on (UTC): the 20 complete weeks before the sources' coverage, from the group's first week, a week with no row counting 0
+  daily = series of order_value by day of ordered_on (UTC): the 104 complete days before the sources' coverage, from the group's first day, a day with no row counting 0
+  data as of: 2026-12-02T05:14:24.466687Z (last completed run)
+  computed 2026-12-02T05:14:28.064283Z
+  coverage 2026-12-01T23:00:00Z
+</code></pre></div>
+<ul>
+<li>The file was written at 23:00 UTC on Tuesday 1 December: the run attests that instant, the
+  <code>coverage</code> line. 1 December is not complete: the last complete day is 30 November,
+  <code>daily_period_end</code>. That week is not over either: the last complete week is the one of
+  23 November, <code>weekly_period_end</code>.</li>
+<li>A series starts at the group's first period. P-1000's first order is on Sunday 2 August, in the
+  week of 27 July: 18 weeks to 23 November. P-1004's first order is on 12 August: 16 weeks.</li>
+<li>A series never starts before its window. <code>daily</code> spans the 104 days before 1 December, from
+  19 August. Every order is older: each product reads 0 on every day, a mean of 0 and a spread of 0.
+  A product with a past and nothing in the window has no demand. It is not an unknown.</li>
+<li>A row with no date is in no period. A product with no dated row has no series: its statistics
+  are empty and <code>_period_count</code> is 0, whatever its total.</li>
+<li>Periods are read in the entity's zone, <code>zone:</code> in the <a href="../../entities/">entity</a>. The demo entity
+  has none: UTC. A week starts on Monday. A period is written as its first day.</li>
+</ul>
+<p>Each entry adds six columns, named after it:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;entry&gt;_mean</code></td>
+<td>the mean per period over the series, in the measure's unit</td>
+</tr>
+<tr>
+<td><code>&lt;entry&gt;_stddev</code></td>
+<td>the population standard deviation per period over the series, in the measure's unit</td>
+</tr>
+<tr>
+<td><code>&lt;entry&gt;_period_start</code></td>
+<td>the first day of the group's first period in the series</td>
+</tr>
+<tr>
+<td><code>&lt;entry&gt;_period_end</code></td>
+<td>the first day of the last complete period the sources' coverage attests</td>
+</tr>
+<tr>
+<td><code>&lt;entry&gt;_period_count</code></td>
+<td>the periods in the group's series</td>
+</tr>
+<tr>
+<td><code>&lt;entry&gt;_coverage_as_of</code></td>
+<td>the end of the sources' coverage the series was cut at</td>
+</tr>
+</tbody>
+</table>
+<p><code>_mean</code> and <code>_stddev</code> are the statistics. The four others prove what they were computed over.</p>
+<h2 id="the-coverage">The coverage</h2>
+<p>A period goes into a series when the hub knows its rows have all arrived. It reads that from the
+runs that write the entity's sources:</p>
+<ul>
+<li><strong>The sources.</strong> Each table under the entity's <code>sources</code>. When a source is another entity, its own
+  tables count. A <code>joins</code> table only adds columns to rows: it never holds a series back.</li>
+<li><strong>The writers.</strong> Each connector that writes a source table, and each enabled endpoint of it. Every
+  enabled endpoint counts, even one that writes another table: one stuck endpoint holds every series
+  over that connector's tables.</li>
+<li><strong>What each run attests.</strong> A run that ends <code>Completed</code> says up to when it saw its source:<ul>
+<li>a database, an API or a topic: the run's start, whatever it returned. A run started on Sunday
+  at 23:59 and ended on Monday has not seen Monday;</li>
+<li>a file: when the newest file it read to its end was written (its modification time), never
+  after the run's start. A new file of a drop folder with only its header counts: no order is
+  an answer too. A connector that reads one fixed file replaces its rows at each run. It refuses
+  an empty file: that run fails and attests nothing.</li>
+</ul>
+</li>
+<li><strong>What attests nothing.</strong> A file already read: it only says the last delivery is still there. A
+  run that finds no file. A <code>Partial</code>, <code>Failed</code> or <code>Cancelled</code> run. Each endpoint keeps what its
+  earlier runs attested.</li>
+<li><strong>The oldest one.</strong> Each endpoint keeps the newest instant its runs attested. The coverage is the
+  oldest of those. One stuck feed holds it.</li>
+</ul>
+<p>A source with no such run has no coverage: every <code>over_time</code> column is empty.</p>
+<p>A file copied with its old date (<code>cp -p</code>, <code>rsync -t</code>, <code>docker compose cp</code>) attests that old date:
+the series waits for a newer file.</p>
+<p><code>coverage</code> is the coverage the result was cut at. It also sits on every row, <code>&lt;entry&gt;_coverage_as_of</code>.
+<code>data as of</code> is the last completed run, whatever it read.</p>
+<h3 id="a-run-with-nothing-new">A run with nothing new</h3>
+<p>The file has not changed since the last run: the run reads nothing, and attests nothing new. The
+coverage stays at 23:00 on 1 December, and the result is kept. Only <code>data as of</code> moves, once the
+next check of the metric has passed, within a minute:</p>
+<div class="highlight"><pre><span></span><code>$ lm connector run acme-desk-orders-typed
+run scheduled: 066733f2-736e-4b42-90fa-86a10bac7a65
+$ lm run get 066733f2
+ID        CONNECTOR               ENDPOINT  STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED
+066733f2  acme-desk-orders-typed  default   Completed  0   0    0        0             2026-12-02 06:14  2026-12-02 06:14
+• 1 file(s) unchanged since they were last read — not read again
+$ lm metric get demand_over_time | tail -3
+  data as of: 2026-12-02T05:14:29.074817Z (last completed run)
+  computed 2026-12-02T05:14:28.064283Z
+  coverage 2026-12-01T23:00:00Z
+</code></pre></div>
+<h3 id="a-run-that-finds-no-file">A run that finds no file</h3>
+<p>Take the file out of the drop folder:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.selfhost.yml<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>hub<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"mv /tmp/drop/1/acme-desk/acme-orders.csv /tmp/acme-orders.csv"</span>
+</code></pre></div>
+<p>The run ends <code>Completed</code> with nothing read:</p>
+<div class="highlight"><pre><span></span><code>$ lm connector run acme-desk-orders-typed
+run scheduled: 36cc6545-f60c-4b5c-97ee-2fce76452dfe
+$ lm run get 36cc6545
+ID        CONNECTOR               ENDPOINT  STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED
+36cc6545  acme-desk-orders-typed  default   Completed  0   0    0        0             2026-12-02 06:15  2026-12-02 06:15
+$ lm metric get demand_over_time | tail -3
+  data as of: 2026-12-02T05:15:23.408990Z (last completed run)
+  computed 2026-12-02T05:14:28.064283Z
+  coverage 2026-12-01T23:00:00Z
+</code></pre></div>
+<p><code>data as of</code> moves: the run completed. The coverage does not: the run read no file. However long the
+feed stays silent, no day after 30 November becomes a 0.</p>
+<h3 id="a-new-complete-period">A new complete period</h3>
+<p>The ERP exports again on 2 December, at 05:16 UTC, with one more order, dated that day. Here, the
+file comes back with that order appended:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.selfhost.yml<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>hub<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"printf 'SO-000013,P-1000,En cours,10.00,2026-12-02\n' &gt;&gt; /tmp/acme-orders.csv \</span>
+<span class="s2">   &amp;&amp; mv /tmp/acme-orders.csv /tmp/drop/1/acme-desk/acme-orders.csv"</span>
+</code></pre></div>
+<p>The run reads the new file to its end. It attests when the file was written:</p>
+<div class="highlight"><pre><span></span><code>$ lm connector run acme-desk-orders-typed
+run scheduled: 3b0fa78a-8d6c-41d4-8254-2ab578f4c9ce
+$ lm run get 3b0fa78a
+ID        CONNECTOR               ENDPOINT  STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED
+3b0fa78a  acme-desk-orders-typed  default   Completed  13  13   0        0             2026-12-02 06:16  2026-12-02 06:16
+$ lm metric get demand_over_time
+Demande par produit dans le temps
+
+CODE    ORDER_VALUE  WEEKLY_MEAN             WEEKLY_STDDEV        WEEKLY_PERIOD_START  WEEKLY_PERIOD_END  WEEKLY_PERIOD_COUNT  WEEKLY_COVERAGE_AS_OF          DAILY_MEAN  DAILY_STDDEV  DAILY_PERIOD_START  DAILY_PERIOD_END  DAILY_PERIOD_COUNT  DAILY_COVERAGE_AS_OF           _DISPUTED
+P-1000  1900         105.0000000000000000    313.904621041346     2026-07-27           2026-11-23         18                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1001  380.5        22.3823529411764706     89.5294117647058824  2026-08-03           2026-11-23         17                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1002  2200         129.4117647058823529    517.647058823529     2026-08-03           2026-11-23         17                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1003  90           5.2941176470588235      21.1764705882352941  2026-08-03           2026-11-23         17                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1004  77           4.8125000000000000      18.6387323536231938  2026-08-10           2026-11-23         16                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1005  15.75        0.92647058823529411765  3.7058823529411765   2026-08-03           2026-11-23         17                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1006  3000         187.5000000000000000    726.184377413891     2026-08-10           2026-11-23         16                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1008  4100         241.1764705882352941    964.705882352941     2026-08-03           2026-11-23         17                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1009  999.99       62.4993750000000000     242.059038523372     2026-08-10           2026-11-23         16                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1010  120          7.5000000000000000      29.0473750965556266  2026-08-10           2026-11-23         16                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+P-1011  55           3.4375000000000000      13.3133802525879955  2026-08-10           2026-11-23         16                   2026-12-02T05:16:23.883+00:00  0           0             2026-08-20          2026-12-01        104                 2026-12-02T05:16:23.883+00:00  0
+
+  order_value: EUR
+  weekly_mean: EUR
+  weekly_stddev: EUR
+  daily_mean: EUR
+  daily_stddev: EUR
+  order_value = sum(amount), by code
+  weekly = series of order_value by week of ordered_on (UTC): the 20 complete weeks before the sources' coverage, from the group's first week, a week with no row counting 0
+  daily = series of order_value by day of ordered_on (UTC): the 104 complete days before the sources' coverage, from the group's first day, a day with no row counting 0
+  data as of: 2026-12-02T05:16:23.963582Z (last completed run)
+  computed 2026-12-02T05:16:28.012636Z
+  coverage 2026-12-02T05:16:23.883777Z
+</code></pre></div>
+<ul>
+<li><code>daily</code> gains 1 December, a day with no order: a 0. Its window slides to start on 20 August.</li>
+<li>The new order is dated 2 December, a day that is not complete yet. P-1000's total counts it,
+  1 900; its series does not yet.</li>
+<li><code>weekly</code> waits for its week to end. Its last complete week is still the one of 23 November, and
+  its numbers do not move.</li>
+<li>A metric is computed again when any of its entries completes a period.</li>
+</ul>
+<h3 id="when-the-connectors-change">When the connectors change</h3>
+<p>The coverage remembers who attested it: each source table, each writer and each endpoint, by its id.</p>
+<ul>
+<li>The same connectors and endpoints, their run history purged: the coverage never goes back.</li>
+<li>These changes compute the result again from the new coverage:<ul>
+<li>a writer or an endpoint added or removed;</li>
+<li>a connector deleted and created again under the same name;</li>
+<li>a source added to the entity.</li>
+</ul>
+</li>
+</ul>
+<p>The result never inherits the old coverage, even when the new one is the same, earlier, or absent.</p>
+<h2 id="regularity-the-xyz-class">Regularity: the XYZ class</h2>
+<p><code>preset: xyz</code> on an entry reads its series and says how regular the demand is. The cv (coefficient of
+variation) is the spread divided by the mean. It gives the class: X under 0.5, Y under 1, Z from 1.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 71-orders-xyz.yaml — how regular each product's demand is: X, Y or Z, with the numbers that class it.</span>
+<span class="c1">#</span>
+<span class="c1"># Over the typed orders (entities/56-order.yaml), as 70-orders-over-time.yaml. `preset: xyz` reads the entry's series:</span>
+<span class="c1"># its cv (the spread over the mean) gives X under 0.5, Y under 1, Z from 1. The entry's name names its columns: `xyz`</span>
+<span class="c1"># is the class, `xyz_cv` its cv, then the series' statistics and proofs.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Metric</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demand_xyz</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Régularité de la demande par produit</span>
+<span class="w">  </span><span class="nt">materialize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeskOrder</span>
+<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">order_value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">over_time</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">xyz</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> preset</span><span class="p">:</span><span class="w"> </span><span class="nv">xyz</span><span class="p p-Indicator">,</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> week</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_on</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> horizon</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">xyz_daily</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> preset</span><span class="p">:</span><span class="w"> </span><span class="nv">xyz</span><span class="p p-Indicator">,</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> day</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_on</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> horizon</span><span class="p">:</span><span class="w"> </span><span class="nv">104</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ul>
+<li>The entry's name names its columns: <code>xyz</code> is the class, <code>xyz_cv</code> its cv, then the series'
+  statistics and proofs as above.</li>
+<li><code>bounds: [0.4, 1.2]</code> on the entry moves X's and Y's bounds. The labels stay X, Y and Z.</li>
+<li><code>horizon</code> is at least 8: a class needs 8 periods.</li>
+</ul>
+<p>Start again from <a href="#set-it-up-yourself">Set it up yourself</a>: the twelve orders, exported at 23:00 UTC on
+1 December. Then apply the entity and the metric:</p>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f docs/apps/demo/entities/56-order.yaml
+Applied entity "DeskOrder" → connector."v_deskorder"
+$ lm metric apply -f docs/apps/demo/metrics/71-orders-xyz.yaml
+Applied metric "demand_xyz" (definition version 1)
+$ lm metric get demand_xyz
+Régularité de la demande par produit
+
+CODE    ORDER_VALUE  XYZ  XYZ_CV  XYZ_MEAN                XYZ_STDDEV           XYZ_NEGATIVE_PERIODS  XYZ_PERIOD_START  XYZ_PERIOD_END  XYZ_PERIOD_COUNT  XYZ_COVERAGE_AS_OF             XYZ_DAILY  XYZ_DAILY_CV  XYZ_DAILY_MEAN  XYZ_DAILY_STDDEV  XYZ_DAILY_NEGATIVE_PERIODS  XYZ_DAILY_PERIOD_START  XYZ_DAILY_PERIOD_END  XYZ_DAILY_PERIOD_COUNT  XYZ_DAILY_COVERAGE_AS_OF       _DISPUTED
+P-1000  1890         Z    2.9896  105.0000000000000000    313.904621041346     0                     2026-07-27        2026-11-23      18                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1001  380.5        Z    4.0000  22.3823529411764706     89.5294117647058824  0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1002  2200         Z    4.0000  129.4117647058823529    517.647058823529     0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1003  90           Z    4.0000  5.2941176470588235      21.1764705882352941  0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1004  77           Z    3.8730  4.8125000000000000      18.6387323536231938  0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1005  15.75        Z    4.0000  0.92647058823529411765  3.7058823529411765   0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1006  3000         Z    3.8730  187.5000000000000000    726.184377413891     0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1008  4100         Z    4.0000  241.1764705882352941    964.705882352941     0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1009  999.99       Z    3.8730  62.4993750000000000     242.059038523372     0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1010  120          Z    3.8730  7.5000000000000000      29.0473750965556266  0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+P-1011  55           Z    3.8730  3.4375000000000000      13.3133802525879955  0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00                           0               0                 0                           2026-08-19              2026-11-30            104                     2026-12-01T23:00:00.000+00:00  0
+
+  order_value: EUR
+  xyz_mean: EUR
+  xyz_stddev: EUR
+  xyz_daily_mean: EUR
+  xyz_daily_stddev: EUR
+  order_value = sum(amount), by code
+  xyz = series of order_value by week of ordered_on (UTC): the 20 complete weeks before the sources' coverage, from the group's first week, a week with no row counting 0; class X when its cv (stddev / mean, to 4 decimals) is under 0.5, Y under 1, Z from 1; no class under 8 periods, with a mean of 0 or less, or a negative period
+  xyz_daily = series of order_value by day of ordered_on (UTC): the 104 complete days before the sources' coverage, from the group's first day, a day with no row counting 0; class X when its cv (stddev / mean, to 4 decimals) is under 0.5, Y under 1, Z from 1; no class under 8 periods, with a mean of 0 or less, or a negative period
+  data as of: 2026-12-02T06:45:05.773727Z (last completed run)
+  computed 2026-12-02T06:45:09.069092Z
+  coverage 2026-12-01T23:00:00Z
+</code></pre></div>
+<p>Every product is Z. P-1000 sold 1 250 and 640 in 2 of its 18 weeks, then nothing: a mean of 105 EUR a
+week and a spread of 313.90, so a cv of 2.99. A product ordered every week, about the same amount,
+would read X.</p>
+<p><code>xyz_daily</code> gives no class, and says why: over its 104 days every product's mean is 0. The class and
+the cv stay empty; every other column is there.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xyz</code></td>
+<td>X, Y or Z; empty when the series allows no class</td>
+</tr>
+<tr>
+<td><code>xyz_cv</code></td>
+<td>the spread over the mean, <code>xyz_stddev / xyz_mean</code>, to 4 decimals: the value the class reads; empty when the mean is 0 or less</td>
+</tr>
+<tr>
+<td><code>xyz_mean</code>, <code>xyz_stddev</code></td>
+<td>the series' mean and spread, in the measure's unit</td>
+</tr>
+<tr>
+<td><code>xyz_negative_periods</code></td>
+<td>the periods of the series below 0</td>
+</tr>
+<tr>
+<td><code>xyz_period_start</code> … <code>xyz_coverage_as_of</code></td>
+<td>the proofs of <a href="#reading-it">Reading it</a></td>
+</tr>
+</tbody>
+</table>
+<p>The class stays empty when:</p>
+<ul>
+<li><strong>the series has fewer than 8 periods.</strong> A product first sold three weeks ago would be X with a
+  spread of 0. Its cv is shown, its class is not;</li>
+<li><strong>the mean is 0 or less.</strong> There is no demand to be regular;</li>
+<li><strong>a period is negative</strong> (a return larger than the orders of its week). The cv of a net demand can
+  be computed; its letter would claim more than the data says.</li>
+</ul>
+<p>The class comes with its numbers wherever you read it:</p>
+<ul>
+<li><code>lm metric get</code> prints it with its rule, as above.</li>
+<li>Over HTTP, <code>definition.overTime</code> gives the class column <code>role: class</code>, and the entry its <code>labels</code>:
+  X, Y and Z.</li>
+<li>In the chat (Pro), an answer cites the class with the same numbers. A letter other than X, Y or Z
+  is refused as a class.</li>
+</ul>
+<p>In the app, the Metrics tab lists the metric by its classes: <code>xyz · xyz_daily</code>.</p>
+<ul>
+<li>Open it. Each class reads its groups and its share of the demand:
+  <code>11 · 100 % du nombre → 100 % de la valeur</code> for Z.</li>
+<li>Each entry's window reads above them: <code>xyz : 20 semaines complètes avant la couverture du 01/12/2026</code>.</li>
+<li>The share is of the demand inside the window: each product's mean times its periods. It is never
+  the share of <code>order_value</code>, which counts every order.</li>
+<li>Open Z. Each product reads its letter beside its numbers: <code>xyz Z</code>, <code>xyz_cv 3,873</code>.</li>
+</ul>
+<p>The products with no class open too. On <code>xyz_daily</code>, <code>11 non classés</code> opens to each product with
+the proofs that decide it: <code>xyz_daily non classé</code>, <code>xyz_daily_negative_periods 0</code>,
+<code>xyz_daily_period_count 104</code>, <code>xyz_daily_mean 0,00 EUR</code>: a mean of 0. A product seen three weeks ago
+would read <code>_period_count 3</code>. The class reads the same way inside an ABC class of a metric that has
+both.</p>
+<h2 id="abc-xyz-two-letters-on-one-row">ABC × XYZ: two letters on one row</h2>
+<p>One metric carries both classes. <code>across</code> gives each product's ABC class among the others
+(<a href="../metrics-across/">position among peers</a>); <code>over_time</code> gives its XYZ class. Both are columns of the
+same row, computed in the same result:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 72-orders-abc-xyz.yaml — each product's two letters on one row: how much it weighs (ABC) and how regular its demand is (XYZ).</span>
+<span class="c1">#</span>
+<span class="c1"># Over the typed orders (entities/56-order.yaml). `across` gives the ABC class of the ordered value among the</span>
+<span class="c1"># products (as 60-product-value.yaml); `over_time` gives the XYZ class of the same value week by week (as</span>
+<span class="c1"># 71-orders-xyz.yaml). The demo orders carry no quantity: here XYZ follows the value. A file of sales lines with a</span>
+<span class="c1"># quantity would follow `sum: qty` instead.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Metric</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product_abc_xyz</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ABC × XYZ par produit</span>
+<span class="w">  </span><span class="nt">materialize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeskOrder</span>
+<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">order_value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">across</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">abc_class</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> preset</span><span class="p">:</span><span class="w"> </span><span class="nv">abc</span><span class="p p-Indicator">,</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">over_time</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">xyz</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> preset</span><span class="p">:</span><span class="w"> </span><span class="nv">xyz</span><span class="p p-Indicator">,</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> week</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_on</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> horizon</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>The demo orders carry no quantity: here XYZ follows the ordered value. A file of sales lines with a
+quantity column would follow <code>sum: qty</code> instead.</p>
+<p>Start again from <a href="#set-it-up-yourself">Set it up yourself</a>: the twelve orders, exported at 23:00 UTC on
+1 December. Then apply the metric:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f docs/apps/demo/metrics/72-orders-abc-xyz.yaml
+Applied metric "product_abc_xyz" (definition version 1)
+$ lm metric get product_abc_xyz
+ABC × XYZ par produit
+
+CODE    ORDER_VALUE  ABC_CLASS  ABC_CLASS_BEFORE     ABC_CLASS_COUNT  ABC_CLASS_COUNT_SHARE  ABC_CLASS_SHARE      ABC_CLASS_POPULATION  ABC_CLASS_UNCLASSIFIED  XYZ  XYZ_CV  XYZ_MEAN                XYZ_STDDEV           XYZ_NEGATIVE_PERIODS  XYZ_PERIOD_START  XYZ_PERIOD_END  XYZ_PERIOD_COUNT  XYZ_COVERAGE_AS_OF             _DISPUTED
+P-1000  1890         A          71.9355457510070976  4                36.3636363636363636    86.5547050487924110  11                    0                       Z    2.9896  105.0000000000000000    313.904621041346     0                     2026-07-27        2026-11-23      18                2026-12-01T23:00:00.000+00:00  0
+P-1001  380.5        B          94.2896326182063452  2                18.1818181818181818    10.6780969412696546  11                    0                       Z    4.0000  22.3823529411764706     89.5294117647058824  0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00  0
+P-1002  2200         A          54.9185349281882143  4                36.3636363636363636    86.5547050487924110  11                    0                       Z    4.0000  129.4117647058823529    517.647058823529     0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00  0
+P-1003  90           C          98.1610025803976411  5                45.4545454545454545    2.7671980099379343   11                    0                       Z    4.0000  5.2941176470588235      21.1764705882352941  0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00  0
+P-1004  77           C          98.8571530231493227  5                45.4545454545454545    2.7671980099379343   11                    0                       Z    3.8730  4.8125000000000000      18.6387323536231938  0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00  0
+P-1005  15.75        C          99.8781736725184557  5                45.4545454545454545    2.7671980099379343   11                    0                       Z    4.0000  0.92647058823529411765  3.7058823529411765   0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00  0
+P-1006  3000         A          31.7135201697988280  4                36.3636363636363636    86.5547050487924110  11                    0                       Z    3.8730  187.5000000000000000    726.184377413891     0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00  0
+P-1008  4100         A          0                    4                36.3636363636363636    86.5547050487924110  11                    0                       Z    4.0000  241.1764705882352941    964.705882352941     0                     2026-08-03        2026-11-23      17                2026-12-01T23:00:00.000+00:00  0
+P-1009  999.99       B          86.5547050487924110  2                18.1818181818181818    10.6780969412696546  11                    0                       Z    3.8730  62.4993750000000000     242.059038523372     0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00  0
+P-1010  120          C          97.2328019900620657  5                45.4545454545454545    2.7671980099379343   11                    0                       Z    3.8730  7.5000000000000000      29.0473750965556266  0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00  0
+P-1011  55           C          99.4527484019479836  5                45.4545454545454545    2.7671980099379343   11                    0                       Z    3.8730  3.4375000000000000      13.3133802525879955  0                     2026-08-10        2026-11-23      16                2026-12-01T23:00:00.000+00:00  0
+
+  order_value: EUR
+  abc_class_before: %
+  abc_class_count_share: %
+  abc_class_share: %
+  xyz_mean: EUR
+  xyz_stddev: EUR
+  order_value = sum(amount), by code
+  abc_class = pareto(order_value, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified
+  xyz = series of order_value by week of ordered_on (UTC): the 20 complete weeks before the sources' coverage, from the group's first week, a week with no row counting 0; class X when its cv (stddev / mean, to 4 decimals) is under 0.5, Y under 1, Z from 1; no class under 8 periods, with a mean of 0 or less, or a negative period
+  data as of: 2026-12-02T10:34:54.814513Z (last completed run)
+  computed 2026-12-02T10:35:08.026021Z
+  coverage 2026-12-01T23:00:00Z
+</code></pre></div>
+<p>Counted from those rows:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>X</th>
+<th>Y</th>
+<th>Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Every product is Z: each was ordered once or twice in its 16 to 18 weeks. Weekly sales with a rhythm
+fill the other cells.</p>
+<ul>
+<li><code>GET /api/metrics</code> lists both classes as cuts: <code>"cuts": ["abc_class", "xyz"]</code>.</li>
+<li>The Metrics tab shows each class with its count: A 4, B 2, C 5; Z 11.</li>
+</ul>
+<p>The table gives common replenishment practice for each cell. lumnik applies none of it and sets no
+stock.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>X — steady</th>
+<th>Y — variable</th>
+<th>Z — irregular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> — most of the value</td>
+<td>frequent replenishment, low safety stock</td>
+<td>frequent replenishment, a safety stock sized on the spread</td>
+<td>watched order by order, bought on demand</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>an automatic reorder point</td>
+<td>a reorder point with a safety stock</td>
+<td>bought on demand, or a buffer if lead times allow</td>
+</tr>
+<tr>
+<td><strong>C</strong> — little of the value</td>
+<td>larger, rarer batches</td>
+<td>larger batches with a buffer</td>
+<td>bought on demand, or no longer stocked</td>
+</tr>
+</tbody>
+</table>
+<p>The two letters go where they are used like any other column of the result:</p>
+<ul>
+<li>an <a href="../exports/#on-each-publication">Export on each publication</a> of <code>[code, abc_class, xyz]</code> sends
+  them to an ERP's import folder only when the exported classification changes;</li>
+<li>a <a href="../processes/#watch-a-metric">Process</a> with <code>when: [xyz=Z]</code> decides when a product enters Z,
+  never while it stays there.</li>
+</ul>
+<p>The scenario <a href="https://lumnik.io/scenarios/abc-xyz-back-to-the-erp/">ABC × XYZ back to the legacy ERP</a>
+plays both over twelve weeks of sales, one product per cell. When one product turns irregular, the
+Export sends one file and the Process raises one decision. When the ERP stops exporting, the letters do
+not move: a week the hub has not seen never counts as a week without demand.</p>
+<h2 id="refusals">Refusals</h2>
+<p>An <code>over_time</code> the hub cannot compute is refused at apply. Nothing is created. Each file below is the
+manifest of <a href="#the-manifest">The manifest</a>, with one line changed.</p>
+<h3 id="a-horizon-past-104-periods">A horizon past 104 periods</h3>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">daily</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">order_value</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> day</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_on</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> horizon</span><span class="p">:</span><span class="w"> </span><span class="nv">120</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f horizon.yaml
+Error: API error 400: spec.over_time.daily.horizon must be a whole number of periods from 1 to 104
+</code></pre></div>
+<h3 id="a-metric-computed-at-each-read">A metric computed at each read</h3>
+<p><code>materialize: true</code> removed:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f live.yaml
+Error: API error 400: spec.over_time.weekly needs materialize: true: its series is cut at the sources' coverage, known when a result is built
+</code></pre></div>
+<h3 id="a-series-of-a-distinct-count">A series of a distinct count</h3>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">order_value</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">products</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> count_distinct</span><span class="p">:</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">over_time</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">weekly</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">products</span><span class="p p-Indicator">,</span><span class="nt"> period</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> week</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_on</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> horizon</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f distinct.yaml
+Error: API error 400: spec.over_time.weekly: 'products' is not a sum or a count; over_time reads a sum or a count, a value that adds up period by period
+</code></pre></div>
+<p>Two weeks' distinct products do not add up to the fortnight's. An average does not either.</p>
+<h3 id="a-time-grain-in-by">A time grain in <code>by</code></h3>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">by</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">code</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">month</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ordered_on</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f grain.yaml
+Error: API error 400: spec.over_time: a metric with over_time has no time grain in spec.by; the period is the entry's own
+</code></pre></div>
+<h3 id="a-preset-horizon-under-8-periods">A preset horizon under 8 periods</h3>
+<p>The manifest of <a href="#regularity-the-xyz-class">Regularity</a>, <code>horizon: 6</code> on <code>xyz</code>:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f horizon.yaml
+Error: API error 400: spec.over_time.xyz.horizon: preset xyz classes a series of at least 8 periods; a horizon of 6 never gives a class
+</code></pre></div>
+<h3 id="a-preset-the-hub-does-not-have">A preset the hub does not have</h3>
+<p><code>preset: abc</code> on <code>xyz</code>: ABC is a cut of <a href="../metrics-across/"><code>across</code></a>, not a reading of a series.</p>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f preset.yaml
+Error: API error 400: spec.over_time.xyz.preset: 'abc' is not a preset of over_time (xyz)
+</code></pre></div>
+<h3 id="bounds-out-of-order">Bounds out of order</h3>
+<p><code>bounds: [1, 0.5]</code> on <code>xyz</code>:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f bounds.yaml
+Error: API error 400: spec.over_time.xyz.bounds[1] must be greater than the one before: strictly increasing
+</code></pre></div>
+<p>Two bounds, X's then Y's, each between 0 and 100 with at most 4 decimals.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>A sum or a count.</strong> An entry follows a measure that adds up period by period.</li>
+<li><strong>At most 4 entries</strong>, each with its own period and horizon.</li>
+<li><strong>The rule, not the instant.</strong> The definition and the chat say how the series is cut. The
+  instant it was cut at is each result's: the <code>coverage</code> line, <code>materialization.coverageAsOf</code> over
+  HTTP, and <code>&lt;entry&gt;_coverage_as_of</code> on every row.</li>
+<li><strong>One preset, <code>xyz</code>.</strong> Its labels are X, Y and Z and its minimum 8 periods; only its bounds change.</li>
+</ul>
+<h2 id="reference">Reference</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Declares</strong></td>
+<td><code>spec.over_time</code>: 1 to 4 entries, each <code>{ of: &lt;measure&gt;, period: { &lt;unit&gt;: &lt;column&gt; }, horizon: &lt;n&gt; }</code></td>
+</tr>
+<tr>
+<td><strong><code>preset</code></strong></td>
+<td><code>xyz</code>, with optional <code>bounds: [&lt;x&gt;, &lt;y&gt;]</code> (default <code>[0.5, 1]</code>) and a horizon of at least 8</td>
+</tr>
+<tr>
+<td><strong><code>of</code></strong></td>
+<td>a <code>sum</code> or <code>count</code> measure of the metric</td>
+</tr>
+<tr>
+<td><strong><code>period</code></strong></td>
+<td><code>day</code>, <code>week</code>, <code>month</code> or <code>year</code> of a date or timestamp column of the entity, in the entity's zone; a week starts on Monday</td>
+</tr>
+<tr>
+<td><strong><code>horizon</code></strong></td>
+<td>1 to 104 complete periods</td>
+</tr>
+<tr>
+<td><strong>Needs</strong></td>
+<td><code>materialize: true</code>, and no time grain in <code>by</code></td>
+</tr>
+<tr>
+<td><strong>Adds</strong></td>
+<td><code>&lt;entry&gt;_mean</code>, <code>_stddev</code>, <code>_period_start</code>, <code>_period_end</code>, <code>_period_count</code>, <code>_coverage_as_of</code></td>
+</tr>
+<tr>
+<td><strong><code>xyz</code> adds</strong></td>
+<td><code>&lt;entry&gt;</code> (the class) and <code>&lt;entry&gt;_cv</code> first, <code>&lt;entry&gt;_negative_periods</code> after the statistics</td>
+</tr>
+<tr>
+<td><strong>Names</strong></td>
+<td>each column of an entry differs from the measures, the keys, the other entries' columns and <code>_disputed</code>, and fits in 63 bytes</td>
+</tr>
+<tr>
+<td><strong>Commands</strong></td>
+<td>those of any <a href="../metrics/#reference">metric</a></td>
+</tr>
+<tr>
+<td><strong>Edition</strong></td>
+<td>Open. The chat (<code>lm ask</code>) needs Pro</td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../metrics/">kind: Metric — count</a> — measures, <code>by</code>, and <a href="../metrics/#heavy-metrics">Heavy metrics</a>.</li>
+<li><a href="../metrics-across/">kind: Metric — position among peers</a> — each group's share, rank and ABC class.</li>
+<li><a href="../../entities/">Entities</a> — the <code>zone:</code> a period is read in.</li>
+<li><a href="../../rag/http-api/#metric-get-apimetricsname">HTTP API</a> — <code>overTime</code> in the definition,
+  <code>coverageAsOf</code> in <code>materialization</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

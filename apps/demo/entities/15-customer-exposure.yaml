@@ -1,0 +1,13 @@
+# A customer beside what it still has on order (#2288): the ERP's customer, joined to a materialised metric.
+# See docs/entities-metric-joins.md.
+kind: Entity
+name: CustomerExposure
+match: [code]
+scopes: [desk]                 # exactly the metric's scope
+sources:
+  - table: t_acme_desk_erp
+    map: { code: code, name: name, credit_limit: credit_limit }
+joins:
+  - metric: open_by_customer   # materialised, of the same owner
+    on: { code: code }         # every column of its by, to a column of this entity
+    map: { open_amount: open_amount, open_orders: open_orders }
