@@ -1,0 +1,24 @@
+# 97-invoice-lines.yaml — the ERP's invoice lines, typed at the door: what metrics/80-family-quarter.yaml compares.
+#
+# Lands connector.t_acme_desk_invoice_lines: `montant_ht` and `cout_ht` numbers, `date_piece` a date. One fixed file,
+# exported again by the ERP each evening: each run replaces the rows, and the file's time is what the run attests.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-invoice-lines
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/acme-invoice-lines.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-number: { column: montant_ht, decimal-separator: "." }
+      - parse-number: { column: cout_ht, decimal-separator: "." }
+      - parse-date: { column: date_piece, formats: ["yyyy-MM-dd"] }

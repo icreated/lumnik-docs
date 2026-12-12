@@ -1,0 +1,36 @@
+# 68-refused-customer-without-segment.yaml — 10-customer.yaml with its `segment` column taken out (icreated/lumnik#2412).
+#
+# Applied while workflows/30-customer-segment.yaml, whose status column is `segment`, is enabled, it is refused
+# (409): the workflow would watch a column the view no longer returns. Nothing is applied.
+kind: Entity
+name: AcmeCustomer
+description: "A customer, fused from the ERP export and the CRM export."
+match: [code]
+scopes: [desk]
+columns:
+  code:
+    label: "Code client"
+  name:
+    label: "Raison sociale"
+  city:
+    label: "Ville"
+    description: "Billing city, free text."
+    example: "Lyon"
+  credit_limit:
+    label: "Encours autorisé"
+    description: "Credit limit in euros."
+  email:
+    label: "Email"
+sources:
+  - table: t_acme_desk_erp
+    map:
+      code: code
+      name: name
+      city: city
+      credit_limit: credit_limit
+  - table: t_acme_desk_crm
+    map:
+      customer: code
+      company: name
+      town: city
+      email: email

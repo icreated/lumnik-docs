@@ -1,0 +1,25 @@
+# 94-basins.yaml — the pools the desk maintains: each basin's last free-chlorine reading, its unit, when the probe
+# measured it, and the operator's minimum.
+#
+# Lands connector.t_acme_desk_basins: `measured_at` a timestamp (UTC), `free_chlorine` and `chlorine_min` numbers. Read
+# by entities/99-basin.yaml, which says which unit and which instant go with the reading.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-basins
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/basins.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: measured_at, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: free_chlorine, decimal-separator: "." }
+      - parse-number: { column: chlorine_min, decimal-separator: "." }

@@ -1,0 +1,24 @@
+# 83-supplier-promises.yaml — per supplier, the share of the season's purchase lines delivered more than 7 days late.
+#
+# Over the purchase lines (entities/94-purchase-line.yaml). `retard` counts a line still open to the day the sources
+# attest: `open: coverage` needs `materialize: true`, the coverage is read when a result is built.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: supplier_promises
+spec:
+  scope: buy
+  title: Promesses fournisseurs, saison
+  materialize: true
+  source:
+    entity: BuyPurchaseLine
+  by: [fournisseur]
+  where: [commande_le>=2026-03-01, commande_le<=2026-04-30, delai_promis>=1, delai_promis<=30]
+  durations:
+    delai_promis: { from: commande_le, to: promis_le, open: empty }
+    retard: { from: promis_le, to: recu_le, open: coverage }
+  measures:
+    lignes: { count: retard }
+    en_retard: { count: rows, where: [retard>7] }
+    taux_retard: { formula: "round(en_retard / lignes * 100, 1)", unit: "%" }
+    retard_moyen: { avg: retard, unit: days }

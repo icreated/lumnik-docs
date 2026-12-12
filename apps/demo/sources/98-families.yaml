@@ -1,0 +1,19 @@
+# 98-families.yaml — the desk's product families: one row each, with the team that follows it.
+#
+# Lands connector.t_acme_desk_families. Pneumatique is a new family: no invoice line names it yet, so
+# metrics/80-family-quarter.yaml has no group for it.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-families
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/acme-families.csv
+  parser:
+    has_header: true
+  after_process: none

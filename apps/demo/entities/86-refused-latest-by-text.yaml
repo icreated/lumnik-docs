@@ -1,0 +1,9 @@
+# 86-refused-latest-by-text.yaml — refused: latest_by orders as time does; `room` is a text.
+kind: Entity
+name: DeskRoomByText
+match: [room]
+scopes: [desk]
+sources:
+  - table: t_acme_desk_room_co2
+    latest_by: room
+    map: { room: room, co2_ppm: co2_ppm, measured_at: measured_at }

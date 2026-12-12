@@ -1,0 +1,26 @@
+# 30-customer-segment.yaml — a lifecycle on an Entity view: the segment of the fused AcmeCustomer.
+#
+# Its status column is the Entity's `segment`. An Entity applied without it is refused while this
+# workflow is enabled (icreated/lumnik#2412): see entities/68-refused-customer-without-segment.yaml.
+apiVersion: apps.lumnik.io/v1
+kind: Workflow
+metadata:
+  name: acme-customer-segment
+spec:
+  scope: desk
+  provenance: declared
+  on:
+    table: connector.v_acmecustomer
+    column: segment
+    key: code
+  states:
+    - code: BRONZE
+      label: "Bronze"
+      initial: true
+    - code: SILVER
+      label: "Silver"
+    - code: GOLD
+      label: "Gold"
+  transitions:
+    - { from: [BRONZE], to: SILVER }
+    - { from: [SILVER], to: GOLD }

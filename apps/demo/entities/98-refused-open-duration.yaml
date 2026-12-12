@@ -1,0 +1,15 @@
+# 98-refused-open-duration.yaml — refused: `open: coverage` on an Entity's duration.
+#
+# 97-purchase-lead-time.yaml with `open: coverage`. Counting a line still open to the day the sources attest needs a
+# materialised result: it is a metric's duration (docs/apps/metrics-durations.md), never a column of the row. An
+# Entity takes `open: empty` only, what its duration always is.
+kind: Entity
+name: BuyLeadTime
+match: [ligne]
+scopes: [buy]
+zone: Europe/Paris
+sources:
+  - table: t_acme_buy_purchase_lines
+    map: { ligne: ligne, fournisseur: fournisseur, commande_le: commande_le, promis_le: promis_le, recu_le: recu_le }
+durations:
+  delai_livraison: { from: commande_le, to: recu_le, open: coverage }

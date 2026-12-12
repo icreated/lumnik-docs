@@ -1,0 +1,20 @@
+# 70-orders-over-time.yaml — each product's ordered amount, period by period, as a mean and a spread.
+#
+# Over the typed orders (entities/56-order.yaml). `over_time` needs `materialize: true`: the series is cut at the
+# coverage of the entity's sources, which a build reads. Each entry is a series of one measure, per product.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: demand_over_time
+spec:
+  scope: desk
+  title: Demande par produit dans le temps
+  materialize: true
+  source:
+    entity: DeskOrder
+  by: [code]
+  measures:
+    order_value: { sum: amount, unit: EUR }
+  over_time:
+    weekly: { of: order_value, period: { week: ordered_on }, horizon: 20 }
+    daily: { of: order_value, period: { day: ordered_on }, horizon: 104 }

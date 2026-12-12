@@ -1,0 +1,15 @@
+# 81-refused-clock-on-text.yaml — REFUSED: the clock compares a date or a timestamp, and `zone` is text.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: detector-zone-clock
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.t_acme_desk_detectors
+  when:
+    - "zone<now-1h"
+  emit:
+    type: decision.detector-zone-clock
+    message: "{detector}"

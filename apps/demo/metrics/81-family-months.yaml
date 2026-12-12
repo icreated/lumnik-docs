@@ -1,0 +1,21 @@
+# 81-family-months.yaml — each product family's last complete month, and its last three, against the ones before.
+#
+# Over the invoice lines (entities/91-invoice-line.yaml). `compare: complete` compares whole periods: the last one
+# that ended before the sources' coverage, against the one before it; `span: 3`, the last three against the three
+# before.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: family_months
+spec:
+  scope: desk
+  title: Mois complets par famille
+  materialize: true
+  source:
+    entity: DeskInvoiceLine
+  by: [famille]
+  measures:
+    ca: { sum: "greatest(montant_ht, 0)", unit: EUR }
+  periods:
+    mois: { on: date_piece, period: month, compare: complete, measures: [ca] }
+    trois_mois: { on: date_piece, period: month, compare: complete, span: 3, measures: [ca] }

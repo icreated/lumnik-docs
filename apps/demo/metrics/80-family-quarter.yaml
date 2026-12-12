@@ -1,0 +1,27 @@
+# 80-family-quarter.yaml — each product family's quarter to date, against the same days of the quarter before.
+#
+# Over the invoice lines (entities/91-invoice-line.yaml). `periods` needs `materialize: true`: both windows are cut at
+# the coverage of the entity's sources, which a build reads. The entry adds its columns to each family's row.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: family_quarter
+spec:
+  scope: desk
+  title: Trimestre à date par famille
+  materialize: true
+  source:
+    entity: DeskInvoiceLine
+  by: [famille]
+  measures:
+    ca: { sum: "greatest(montant_ht, 0)", unit: EUR }
+    marge: { sum: "montant_ht - cout_ht", unit: EUR }
+  periods:
+    trimestre:
+      on: date_piece
+      period: quarter
+      compare: to_date
+      measures: [ca, marge]
+      formulas:
+        croissance_ca: { formula: "round((ca_current - ca_previous) / ca_previous * 100, 1)", unit: "%" }
+        marge_perdue: { formula: "marge_previous - marge_current", unit: EUR }

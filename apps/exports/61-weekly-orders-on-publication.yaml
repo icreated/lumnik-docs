@@ -1,0 +1,29 @@
+# 61-weekly-orders-on-publication.yaml — the newest result of a metric, to a partner's SFTP, each time it is published.
+#
+# 60-weekly-orders.yaml with spec.on: each publication of orders_by_week sends its newest result. While a delivery
+# waits, a new publication adds nothing; the delivery reads the newest result when it leaves. Without spec.on, the
+# Export is sent by hand only (lm export run).
+# The password's secret serves the Export's scope: lm secret scope PARTNER_SFTP_PASSWORD desk
+apiVersion: apps.lumnik.io/v1
+kind: Export
+metadata:
+  name: weekly-orders
+spec:
+  scope: desk
+  source:
+    metric: orders_by_week
+  on:
+    event: metric.published
+    metric: orders_by_week
+  columns: [week, weekly_amount, weekly_orders]
+  order: [week]
+  format: { kind: csv }
+  mode: snapshot
+  destination:
+    kind: sftp
+    host: sftp.partner.example
+    port: 22
+    user: lumnik
+    path: /inbound/orders-by-week-${generation}.csv
+    password_env: PARTNER_SFTP_PASSWORD
+    host_key_fingerprint: "SHA256:M0Is0aG8ubOr0cLpQs6QcDwVSxMkvmlfuW4K9Q6CJuc"

@@ -1,0 +1,20 @@
+# 99-basin.yaml — one basin: its last reading, with the unit and the instant that go with it.
+#
+# `unit` is a text, or one column in braces read from the row; `observed_at` names the column holding when the value
+# was measured. A decision citing the value carries both beside it (processes/82-basin-low-chlorine.yaml). `valid_for`:
+# past 12 hours, the reading is too old to judge — a Process reads it as unknown (processes/83-basin-not-attested.yaml).
+kind: Entity
+name: DeskBasin
+match: [basin]
+scopes: [desk]
+columns:
+  free_chlorine: { label: "Chlore libre", unit: "{free_chlorine_unit}", observed_at: measured_at, valid_for: 12h }
+  chlorine_min: { label: "Minimum de l'exploitant", unit: mg/L }
+sources:
+  - table: t_acme_desk_basins
+    map:
+      basin: basin
+      free_chlorine: free_chlorine
+      free_chlorine_unit: free_chlorine_unit
+      measured_at: measured_at
+      chlorine_min: chlorine_min

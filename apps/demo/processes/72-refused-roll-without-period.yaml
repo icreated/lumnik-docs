@@ -1,0 +1,18 @@
+# 72-refused-roll-without-period.yaml — refused: `roll:` on a Process that reads no period's column.
+#
+# `ca` is the family's whole history: no calendar period moves under it, so `roll` would do nothing.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: family-over-10000
+spec:
+  scope: desk
+  on:
+    event: metric.published
+    metric: family_quarter
+  when:
+    - ca>10000
+  roll: rearm
+  emit:
+    type: decision.family-over-10000
+    message: "{famille} dépasse 10 000 € de chiffre d'affaires — {ca} €"

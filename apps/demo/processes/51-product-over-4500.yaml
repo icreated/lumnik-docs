@@ -1,0 +1,17 @@
+# 51-product-over-4500.yaml — tell the desk when a product's ordered value crosses 4 500 €.
+#
+# One ordering against a number: the decision's evidence says how far inside the product is (its margin).
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: product-over-4500
+spec:
+  scope: desk
+  on:
+    event: metric.published
+    metric: product_value
+  when:
+    - order_value > 4500
+  emit:
+    type: decision.product-over-4500
+    message: "{code} dépasse 4 500 € commandés — {order_value} €"

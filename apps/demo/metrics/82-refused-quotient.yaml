@@ -1,0 +1,25 @@
+# 82-refused-quotient.yaml — refused: a growth written as a quotient minus 1 mixes a ratio and a number.
+#
+# `ca_current / ca_previous` has no unit; `- 1` would subtract a plain number from it. Write the growth as
+# `(ca_current - ca_previous) / ca_previous`: a difference in EUR, over EUR.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: family_quarter_quotient
+spec:
+  scope: desk
+  title: Croissance en quotient
+  materialize: true
+  source:
+    entity: DeskInvoiceLine
+  by: [famille]
+  measures:
+    ca: { sum: "greatest(montant_ht, 0)", unit: EUR }
+  periods:
+    trimestre:
+      on: date_piece
+      period: quarter
+      compare: to_date
+      measures: [ca]
+      formulas:
+        croissance_ca: { formula: "round((ca_current / ca_previous - 1) * 100, 1)", unit: "%" }

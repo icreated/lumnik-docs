@@ -1,0 +1,14 @@
+# 85-room.yaml — one meeting room: its latest CO₂ reading by the time it was measured.
+#
+# `latest_by` keeps, per room, the reading of the greatest `measured_at`: a reading that reaches the gateway late, after
+# a newer one, never replaces it.
+kind: Entity
+name: DeskRoom
+match: [room]
+scopes: [desk]
+columns:
+  co2_ppm: { label: "CO₂", unit: ppm, observed_at: measured_at }
+sources:
+  - table: t_acme_desk_room_co2
+    latest_by: measured_at
+    map: { room: room, co2_ppm: co2_ppm, measured_at: measured_at }

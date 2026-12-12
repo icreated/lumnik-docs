@@ -1,0 +1,24 @@
+# 92-family-quarter.yaml — each product family beside its quarter to date (#2304).
+#
+# One row per family, from sources/98-families.yaml. The join maps columns of the periods entry `trimestre` of
+# metrics/80-family-quarter.yaml: both sides, the entry's formula, the current window and its complete days.
+# See docs/entities-metric-joins.md#join-a-periods-window.
+kind: Entity
+name: DeskFamilyQuarter
+match: [famille]
+scopes: [desk]                 # exactly the metric's scope
+sources:
+  - table: t_acme_desk_families
+    map: { famille: famille, pole: pole }
+joins:
+  - metric: family_quarter
+    on: { famille: famille }
+    map:
+      trimestre_ca_current: trimestre_ca_current
+      trimestre_ca_previous: trimestre_ca_previous
+      trimestre_croissance_ca: trimestre_croissance_ca
+      trimestre_current_start: trimestre_current_start
+      trimestre_current_end: trimestre_current_end
+      trimestre_days: trimestre_days
+formulas:                      # over one window at most
+  ecart_ca: { formula: "trimestre_ca_current - trimestre_ca_previous", unit: EUR }

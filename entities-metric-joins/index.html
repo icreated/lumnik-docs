@@ -1,0 +1,5796 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Defrost the enterprise — deploy the hub, connect a legacy source, ask your data.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.lumnik.io/entities-metric-joins/">
+      
+      
+        <link rel="prev" href="../entities-joins/">
+      
+      
+        <link rel="next" href="../entities-resolution/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Join a metric - lumnik</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Archivo:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Archivo";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/lumnik.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  <!-- Umami (cloud, EU) — cookieless, no personal data, so no consent banner is
+       needed. data-domains pins tracking to the production host: local
+       `make docs-serve` and preview builds never pollute the stats. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="9873b20a-dda6-4f45-8692-eff3bf16fbee"
+          data-domains="docs.lumnik.io"></script>
+
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#entities-join-a-metric" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="lumnik" class="md-header__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            lumnik
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Join a metric
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="lumnik" class="md-nav__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    lumnik
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guided path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy lumnik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/other-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other first sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The WOW
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understand
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The two editions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik breathes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connectors
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connectors
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSV & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files (SFTP/S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/csv-quick-look/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One file, one command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JDBC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/jdbc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/jdbc/oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/rest/pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/rest/demo-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/graphql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/soap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kafka
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kafka/when-the-topic-misbehaves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When the topic misbehaves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kafka/demo-broker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repair the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/transformers-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kotlin-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kotlin hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transparency/ingestion-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join a metric
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join a metric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#join-a-table-or-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join a table or a metric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The case
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-metric-is-computed-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the metric is computed again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-its-rows-with-a-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch its rows with a process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-about-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask about it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-manifests-joins-with-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest's joins[], with metric:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compose-a-figure-from-several-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compose a figure from several metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compose a figure from several metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-it-with-a-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch it with a process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-it-in-an-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send it in an Export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ask-about-it-in-the-chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask about it in the chat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-manifests-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest's formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-a-periods-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join a period's window
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Join a period&#39;s window">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-join_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The join
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-it-with-a-process_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch it with a process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-next-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The next day
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-new-quarter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A new quarter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-new-result-reads-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a new result reads again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refusals-of-a-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals of a window
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#not-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/search-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Declare an index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/querying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI & TUI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI & TUI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/lm-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/tui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The TUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integration-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask your data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ask your data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transparency/ask-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When Ask refuses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transparency/ask-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The rules, in detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models & providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apps (the ladder)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apps (the ladder)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Views — see
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — count
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-across/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — position among peers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-over-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a measure over time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a period that follows the calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-durations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a delay in days
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/lux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vitals and Lux — trust a figure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/processes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — react
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Periods — close
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows — declare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/proposal-dossier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal dossiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inbox — decide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/exports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — managed runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/pwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PWA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/demo-desk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo desk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs — the roads out
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../choosing-what-your-hub-offers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing what your hub offers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/role-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles & permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/identity-admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tenants, users & scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/rls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RLS & database roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/byo-idp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bring your own IdP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/scim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SCIM deprovisioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/offboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offboarding the integrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/echoed-credentials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credentials a source writes back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/outbound-addresses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where the hub connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/gdpr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GDPR & personal data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting, by symptom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnosing a failed run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading the logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/oncall-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On-call runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/dead-letters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event dead letters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/rate-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sizing & load tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/test-the-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test the API (Postman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/analyze-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze the database directly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-console-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/jdbc/writing-a-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a JDBC provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../where-lumnik-stands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where lumnik stands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture — the why
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reversibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reversibility & exit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#join-a-table-or-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join a table or a metric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The case
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-metric-is-computed-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the metric is computed again
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#watch-its-rows-with-a-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch its rows with a process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-about-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask about it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-manifests-joins-with-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest's joins[], with metric:
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compose-a-figure-from-several-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compose a figure from several metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compose a figure from several metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-it-with-a-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch it with a process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-it-in-an-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send it in an Export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ask-about-it-in-the-chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask about it in the chat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-manifests-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The manifest's formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-a-periods-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join a period's window
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Join a period&#39;s window">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-join_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The join
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-it-with-a-process_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch it with a process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-next-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The next day
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-new-quarter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A new quarter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-new-result-reads-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a new result reads again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refusals-of-a-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals of a window
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#not-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="entities-join-a-metric">Entities — join a metric</h1>
+<blockquote>
+<p>A customer has a credit limit. Beside it, you want what the customer still has on order, as the
+hub computes it from the orders. A metric join brings a stored metric's values onto each row.</p>
+</blockquote>
+<h2 id="join-a-table-or-a-metric">Join a table or a metric</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Join a table</strong> (<code>table:</code>)</th>
+<th><strong>Join a metric</strong> (<code>metric:</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brings</td>
+<td>the lookup table's columns, as they are</td>
+<td>a metric's values, per group</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>a product's category name</td>
+<td>a customer's open amount, summed from the orders</td>
+</tr>
+<tr>
+<td>The values change</td>
+<td>at each run of the lookup's connector</td>
+<td>at each new result of the metric</td>
+</tr>
+<tr>
+<td>Requires</td>
+<td>the table exists</td>
+<td>the metric is stored: <code>materialize: true</code></td>
+</tr>
+</tbody>
+</table>
+<p>A join of either kind never merges rows and never adds one.</p>
+<h2 id="the-case">The case</h2>
+<p>The customers come from the ERP export. The orders come from the typed orders export. Land both and
+run their connectors, as the <a href="../apps/demo-desk/#landing-the-sources">demo desk</a> does. Then apply the
+orders' entity, as <a href="../apps/metrics/#set-it-up-yourself">Metrics</a> does:</p>
+<div class="highlight"><pre><span></span><code>$ lm apply -f docs/apps/demo/sources/10-erp.yaml
+Applied connector "acme-desk-erp" — 1 endpoint
+$ lm apply -f docs/apps/demo/sources/31-orders-typed.yaml
+Applied connector "acme-desk-orders-typed" — 1 endpoint
+$ lm entity apply -f docs/apps/demo/entities/56-order.yaml
+Applied entity "DeskOrder" → connector."v_deskorder"
+</code></pre></div>
+<p>The metric sums the orders still in progress, per customer. It is stored: <code>materialize: true</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># A materialised metric an Entity joins (#2288): what each customer still has on order. See docs/entities-metric-joins.md.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Metric</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open_by_customer</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">En cours par client</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ce que chaque client a encore en commande.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeskOrder</span>
+<span class="w">  </span><span class="nt">where</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status~cours</span>
+<span class="w">  </span><span class="nt">materialize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">            </span><span class="c1"># an Entity joins a stored result only</span>
+<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span><span class="w">                   </span><span class="c1"># the join meets it on this key</span>
+<span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">open_amount</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">open_orders</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> count</span><span class="p">:</span><span class="w"> </span><span class="nv">rows</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f docs/apps/demo/metrics/15-open-by-customer.yaml
+Applied metric "open_by_customer" (definition version 1)
+$ lm metric get open_by_customer
+En cours par client
+
+CODE    OPEN_AMOUNT  OPEN_ORDERS  _DISPUTED
+P-1000  1890         2            0
+P-1005  15.75        1            0
+P-1011  55           1            0
+
+  open_amount: EUR
+  open_amount = sum(amount) where status~cours, by code
+  open_orders = count(rows) where status~cours, by code
+  data as of: 2026-12-11T18:00:00.576154Z (held by acme-desk-orders-typed/default)
+  computed 2026-12-11T18:00:07.302431Z
+</code></pre></div>
+<h2 id="the-join">The join</h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># A customer beside what it still has on order (#2288): the ERP's customer, joined to a materialised metric.</span>
+<span class="c1"># See docs/entities-metric-joins.md.</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CustomerExposure</span>
+<span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="nt">scopes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">desk</span><span class="p p-Indicator">]</span><span class="w">                 </span><span class="c1"># exactly the metric's scope</span>
+<span class="nt">sources</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">t_acme_desk_erp</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> code</span><span class="p">:</span><span class="w"> </span><span class="nv">code</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">name</span><span class="p p-Indicator">,</span><span class="nt"> credit_limit</span><span class="p">:</span><span class="w"> </span><span class="nv">credit_limit</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">joins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open_by_customer</span><span class="w">   </span><span class="c1"># materialised, of the same owner</span>
+<span class="w">    </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> code</span><span class="p">:</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">         </span><span class="c1"># every column of its by, to a column of this entity</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> open_amount</span><span class="p">:</span><span class="w"> </span><span class="nv">open_amount</span><span class="p p-Indicator">,</span><span class="nt"> open_orders</span><span class="p">:</span><span class="w"> </span><span class="nv">open_orders</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f docs/apps/demo/entities/15-customer-exposure.yaml
+Applied entity "CustomerExposure" → connector."v_customerexposure"
+$ lm entity get CustomerExposure
+CODE    NAME                       CREDIT_LIMIT  OPEN_AMOUNT  OPEN_ORDERS  _CONFLICTS
+P-1000  Hydraulique Lyon 1000      500           1890         2            {}
+P-1001  Roulements Bruxelles 1001  637           0            0            {}
+P-1002  Fixations Milano 1002      774           0            0            {}
+P-1003  Pneumatique Porto 1003     911           0            0            {}
+P-1004  Étanchéité Kraków 1004     1048          0            0            {}
+P-1005  Transmission Aarhus 1005   1185          15.75        1            {}
+P-1006  Outillage Valencia 1006    1322          0            0            {}
+P-1007  Levage Bristol 1007        1459          0            0            {}
+P-1008  Filtration Lyon 1008       1596          0            0            {}
+P-1009  Soudure Bruxelles 1009     1733          0            0            {}
+P-1010  Hydraulique Milano 1010    1870          0            0            {}
+P-1011  Roulements Porto 1011      2007          55           1            {}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>The metric has, for the customer</th>
+<th><code>open_amount</code>, <code>open_orders</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a group (P-1000, P-1005, P-1011)</td>
+<td>that group's values</td>
+</tr>
+<tr>
+<td>no group: no order in progress (P-1001)</td>
+<td><code>0</code> for a sum or a count; empty for anything else (<code>min</code>, <code>max</code>, <code>avg</code>…)</td>
+</tr>
+<tr>
+<td>no stored result yet (just applied, invalid, or computed before this version: the entity's apply asks for a new one)</td>
+<td>empty</td>
+</tr>
+<tr>
+<td>two groups once the keys are compared (<code>1</code> and <code>1.0</code>)</td>
+<td>empty: which one is not guessed</td>
+</tr>
+</tbody>
+</table>
+<p>A row without its key (an empty <code>code</code>) meets no group: its values are empty, never 0.</p>
+<h2 id="when-the-metric-is-computed-again">When the metric is computed again</h2>
+<p>Nothing is applied again. The entity reads the metric's latest result. Here SO-000005 is delivered:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.selfhost.yml<span class="w"> </span>cp<span class="w"> </span>docs/apps/demo/data/acme-orders-delivered.csv<span class="w"> </span>hub:/tmp/drop/1/acme-desk/acme-orders.csv
+lm<span class="w"> </span>connector<span class="w"> </span>run<span class="w"> </span>acme-desk-orders-typed
+</code></pre></div>
+<p>Once the run is <code>Completed</code>, the hub computes the metric again. A moment later:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric get open_by_customer
+En cours par client
+
+CODE    OPEN_AMOUNT  OPEN_ORDERS  _DISPUTED
+P-1000  1250         1            0
+P-1005  15.75        1            0
+P-1011  55           1            0
+
+  open_amount: EUR
+  open_amount = sum(amount) where status~cours, by code
+  open_orders = count(rows) where status~cours, by code
+  data as of: 2026-12-11T18:00:18.706606Z (held by acme-desk-orders-typed/default)
+  computed 2026-12-11T18:00:22.268265Z
+$ lm entity get CustomerExposure
+CODE    NAME                       CREDIT_LIMIT  OPEN_AMOUNT  OPEN_ORDERS  _CONFLICTS
+P-1000  Hydraulique Lyon 1000      500           1250         1            {}
+P-1001  Roulements Bruxelles 1001  637           0            0            {}
+P-1002  Fixations Milano 1002      774           0            0            {}
+P-1003  Pneumatique Porto 1003     911           0            0            {}
+P-1004  Étanchéité Kraków 1004     1048          0            0            {}
+P-1005  Transmission Aarhus 1005   1185          15.75        1            {}
+P-1006  Outillage Valencia 1006    1322          0            0            {}
+P-1007  Levage Bristol 1007        1459          0            0            {}
+P-1008  Filtration Lyon 1008       1596          0            0            {}
+P-1009  Soudure Bruxelles 1009     1733          0            0            {}
+P-1010  Hydraulique Milano 1010    1870          0            0            {}
+P-1011  Roulements Porto 1011      2007          55           1            {}
+</code></pre></div>
+<p>Each row also carries what it was read from, in the entity's view: <code>_&lt;metric&gt;_generation</code>,
+<code>_&lt;metric&gt;_definition_version</code>, <code>_&lt;metric&gt;_as_of</code> and <code>_&lt;metric&gt;_computed_at</code>, and
+<code>_&lt;metric&gt;_windows</code> when the join maps a <a href="#join-a-periods-window">period's window</a>. They are not
+listed by <code>lm entity get</code>.</p>
+<p><strong>Its date.</strong> What reads the entity is as old as its oldest source, and the joined result is one
+of them: a view, a chat answer, a metric computed over the entity. A joined metric with no result
+yet leaves no date (<a href="../apps/metrics/#what-data-as-of-tells-you">What <code>data as of</code> tells you</a>).
+A materialised metric over the entity is computed again when a joined metric has a new result.
+The hub notices within a minute; the operator can change that delay
+(<a href="../operations/observability/#scheduled-background-work">Scheduled background work</a>).</p>
+<h2 id="watch-its-rows-with-a-process">Watch its rows with a process</h2>
+<p><strong>Be told when a customer's open orders pass 1 500 €.</strong> A process can watch the entity's view, as
+it watches <a href="../apps/processes/#watch-an-entity">any entity</a>. The joined columns are columns like the
+others: <code>when</code>, the message and <code>emit.fields</code> may read them.</p>
+<p><code>docs/apps/demo/processes/15-exposure-over-1500.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">encours-au-dela-de-1500</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connector.v_customerexposure</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open_amount&gt;1500</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.encours-au-dela-de-1500</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"Client</span><span class="nv"> </span><span class="s">{code}</span><span class="nv"> </span><span class="s">({name})</span><span class="nv"> </span><span class="s">:</span><span class="nv"> </span><span class="s">{open_amount}</span><span class="nv"> </span><span class="s">€</span><span class="nv"> </span><span class="s">encore</span><span class="nv"> </span><span class="s">en</span><span class="nv"> </span><span class="s">commande"</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">code</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/15-exposure-over-1500.yaml
+Applied process "encours-au-dela-de-1500" → table connector.v_customerexposure, emits decision.encours-au-dela-de-1500
+warning: managed index on connector.t_acme_desk_erp is pending; Entity Process reads may be slower until it is ready
+$ lm process list
+NAME                     ON                            EMIT                              ENABLED  STATE
+encours-au-dela-de-1500  connector.v_customerexposure  decision.encours-au-dela-de-1500  true     observing
+$ lm inbox list
+ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY
+</code></pre></div>
+<p>P-1000 already owes 1890: it is the starting point, not a decision. Deliver SO-000005, as
+<a href="#when-the-metric-is-computed-again">above</a>: P-1000 drops to 1250, below the threshold, and
+nothing decides. Then the order comes back in progress:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.selfhost.yml<span class="w"> </span>cp<span class="w"> </span>docs/apps/demo/data/acme-orders.csv<span class="w"> </span>hub:/tmp/drop/1/acme-desk/acme-orders.csv
+lm<span class="w"> </span>connector<span class="w"> </span>run<span class="w"> </span>acme-desk-orders-typed
+</code></pre></div>
+<p>The ERP's customer row did not change. The metric's new result did, and P-1000 enters the
+condition:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox list
+ID  WHEN      PROCESS                  MESSAGE                                                            ENTITY_KEY
+14  just now  encours-au-dela-de-1500  Client P-1000 (Hydraulique Lyon 1000) : 1890 € encore en commande  P-1000
+$ lm inbox get 14
+DECISION   14 · encours-au-dela-de-1500 · 2026-12-10 23:58 · open
+MESSAGE    Client P-1000 (Hydraulique Lyon 1000) : 1890 € encore en commande
+KEY        P-1000
+JOINED     En cours par client · result 3 · as of 2026-12-10 23:58
+           open_amount: 1890 EUR  (sum(amount) where status~cours, by code)
+</code></pre></div>
+<ul>
+<li><strong>What a new result re-evaluates:</strong> the rows of the groups whose figures changed, appeared or
+  disappeared. A customer who paid everything leaves the metric: its rows read 0 and are evaluated
+  again. On a key of several columns, every row that shares the group's first column in <code>on</code> is read
+  again; only those that enter the condition decide. Put the most selective column first: the
+  customer before the date.</li>
+<li><strong>The first result, or a new definition of the metric:</strong> a starting point, read silently. So
+  is a change of the entity's join.</li>
+<li><strong>What the decision keeps:</strong> the result it read (its number, its date), each joined value its
+  condition, its message or its <code>emit.fields</code> read, with its unit and its definition. A formula's
+  definition names every measure it reads, as a decision on a metric cites it, with its <code>parts</code>
+  (<a href="../apps/processes/#what-a-decision-cites">What a decision cites</a>). <code>lm inbox get</code> prints them under
+  <code>JOINED</code>, the app under <em>Métriques jointes</em>, each part once per metric. A row that read no result
+  says <code>no result read</code>.</li>
+</ul>
+<h2 id="export-it">Export it</h2>
+<p><strong>Send the sales desk what each customer still has on order.</strong> An Export over the entity writes
+the joined columns like the others, and may filter on them. Each run records which result of the
+metric its rows were read from.</p>
+<p><code>docs/apps/demo/exports/15-exposure-to-the-sales-desk.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Export</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">exposure-to-the-sales-desk</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CustomerExposure</span>
+<span class="w">  </span><span class="nt">columns</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">name</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">credit_limit</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">open_amount</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">open_orders</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">csv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot</span>
+<span class="w">  </span><span class="nt">destination</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sftp</span>
+<span class="w">    </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2288</span>
+<span class="w">    </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/out/exposure.csv</span>
+<span class="w">    </span><span class="nt">password_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SALES_DESK_SFTP</span>
+<span class="w">    </span><span class="nt">host_key_fingerprint</span><span class="p">:</span><span class="w"> </span><span class="s">"SHA256:FINGERPRINT_READ_AT_REPLAY"</span>
+</code></pre></div>
+<p>Write the server's real fingerprint in <code>host_key_fingerprint</code>, and store its password with
+<code>lm secret set SALES_DESK_SFTP -</code>, then <code>lm secret scope SALES_DESK_SFTP desk</code>
+(<a href="../apps/exports/">Exports</a>).</p>
+<div class="highlight"><pre><span></span><code>$ lm export apply -f 15-exposure.yaml
+Applied export "exposure-to-the-sales-desk" → entity CustomerExposure, scope desk
+$ lm export run exposure-to-the-sales-desk
+export run 982f6c95-8644-4e8b-90f3-49238b90f071 accepted
+• the hub accepted the run; delivery is not confirmed yet — follow it with: lm export status exposure-to-the-sales-desk 982f6c95-8644-4e8b-90f3-49238b90f071
+$ lm export status exposure-to-the-sales-desk 982f6c95-8644-4e8b-90f3-49238b90f071
+Run           982f6c95-8644-4e8b-90f3-49238b90f071
+Export        exposure-to-the-sales-desk
+Entity        CustomerExposure
+Scope         desk
+Destination   sftp
+Status        Completed
+Trigger       manual
+Attempt       1
+Started       2026-12-11 00:00:26
+Ended         2026-12-11 00:00:27
+Rows          12
+Bytes         665
+SHA-256       832e555e084b9d8ad1596f89b1b10161152391950ff4698634c38a394889e6cd
+Location      /out/exposure.csv
+Read          open_by_customer · result 7 · as of 2026-12-10 23:59
+</code></pre></div>
+<p>The file on the sales desk's server:</p>
+<div class="highlight"><pre><span></span><code>"code","name","credit_limit","open_amount","open_orders"
+"P-1000","Hydraulique Lyon 1000","500","1890","2"
+"P-1001","Roulements Bruxelles 1001","637","0","0"
+"P-1002","Fixations Milano 1002","774","0","0"
+"P-1003","Pneumatique Porto 1003","911","0","0"
+"P-1004","Étanchéité Kraków 1004","1048","0","0"
+"P-1005","Transmission Aarhus 1005","1185","15.75","1"
+"P-1006","Outillage Valencia 1006","1322","0","0"
+"P-1007","Levage Bristol 1007","1459","0","0"
+"P-1008","Filtration Lyon 1008","1596","0","0"
+"P-1009","Soudure Bruxelles 1009","1733","0","0"
+"P-1010","Hydraulique Milano 1010","1870","0","0"
+"P-1011","Roulements Porto 1011","2007","55","1"
+</code></pre></div>
+<ul>
+<li><strong><code>Read</code>:</strong> the metric, the result's number, and the date of its data. <code>-o json</code> gives it as
+  <code>metricsRead</code>, with the definition version.</li>
+<li><strong>Nothing read, nothing recorded:</strong> a run that writes and filters on no joined column, or keeps
+  no row, has no <code>Read</code> line.</li>
+<li><strong>A metric with no result yet:</strong> the run fails before it writes anything, with failure
+  <code>generation</code>: <code>metric open_by_customer has no result yet: the columns joined from it would be
+  empty — run the export again once it is computed</code>.</li>
+<li><code>lm entity export</code> (the one-shot CSV of the entity) still writes the entity's own columns only.</li>
+</ul>
+<h2 id="ask-about-it">Ask about it</h2>
+<p>The chat's card lists the joined columns as columns of the entity. Each is described by its
+metric's definition: the figure of the row's group, the same on each of its rows.</p>
+<div class="highlight"><pre><span></span><code>$ lm source schema --scope desk | grep -A5 "^connector.v_customerexposure"
+connector.v_customerexposure
+  code                     text
+  name                     text
+  credit_limit             text
+  open_amount              numeric
+  open_orders              numeric
+</code></pre></div>
+<p>A joined sum is read as the metric's own sum. <em>Les commandes de plus de 1 500 €</em> is never answered
+with the customers whose open total passes 1 500 €. When the query it wrote compares <code>open_amount</code>
+with a number, the chat answers:</p>
+<blockquote>
+<p>Je n'exécuterai pas cette requête : elle compare « open_amount » de « En cours par client », la
+somme de amount par groupe, et je ne sais pas si la question porte sur chaque ligne de DeskOrder ou
+sur ce total. Pour chaque ligne, demandez son amount ; pour le total, ajoutez « au total ».</p>
+</blockquote>
+<p><em>Quels clients ont plus de 1 500 € en cours au total ?</em> reads the total.</p>
+<ul>
+<li><strong>Added over rows that are not its groups:</strong> a <code>sum</code> or an <code>avg</code> of a joined column counts each
+  group once per row (a customer's open total times its number of orders). The chat refuses it and
+  says to ask for it per group, or to read the metric. On an entity whose rows are the groups,
+  such as CustomerExposure, read alone, it is each row's own figure; joined to its orders, it is
+  not any more.</li>
+<li><strong>A metric with no result yet:</strong> every joined value is empty, so the chat says the metric is being
+  computed, never « none ».</li>
+</ul>
+<h2 id="the-manifests-joins-with-metric">The manifest's <code>joins[]</code>, with <code>metric:</code></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metric</code></td>
+<td>a metric of the same owner as the entity, with <code>materialize: true</code></td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td><code>metric column: entity column</code>, for every column of the metric's <code>by</code></td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td><code>metric column: new column</code>: a measure, a column of a <code>periods</code> entry (<a href="#join-a-periods-window">Join a period's window</a>), or a column an <code>across</code> or <code>over_time</code> entry adds, such as a class and its statistics; a new name must not collide with another column, nor start with <code>_</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A join names a <code>table</code> or a <code>metric</code>, never both.</li>
+<li>The entity's <code>scopes</code> are exactly the metric's <code>scope</code>.</li>
+<li>A metric grouped by a period (<code>by: [{ month: … }]</code>) cannot be joined. A metric with <code>periods</code> can.</li>
+<li><code>on</code> pairs a column and a key of the same kind: a number or a text (compared as a
+  <a href="../entities-joins/#the-manifests-joins">table join's keys</a> are, <code>1000</code> = <code>1000.0</code>), a date, or a date and time
+  (compared as instants). A date column does not meet a date-and-time key.</li>
+</ul>
+<h2 id="refusals">Refusals</h2>
+<p>The metric keeps what the entity reads. Deleting it, or applying it in a way that breaks the join, is
+refused, naming the entity. Here <code>open-not-materialised.yaml</code> is the metric above with
+<code>materialize: false</code>:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric delete open_by_customer
+Error: API error 409: metric 'open_by_customer' is joined by entity CustomerExposure: remove the join first
+$ lm metric apply -f open-not-materialised.yaml
+Error: API error 409: metric 'open_by_customer' is joined by entity CustomerExposure: it is not materialised (materialize: true) — change the entity's join first
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Refused</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lm metric delete</code>, <code>409</code></td>
+<td>an entity joins it</td>
+</tr>
+<tr>
+<td><code>lm metric apply</code>, <code>409</code></td>
+<td>it would stop being stored, change its <code>by</code> or its scope, change the kind of a joined column or key (a number or a text, a date, a date and time), change what a missing group reads (a <code>sum</code> turned <code>avg</code>), turn a joined column from a measure into a column of a <a href="#join-a-periods-window"><code>periods</code> entry</a> or back, or give it another role in its entry, change a unit so that a <a href="#compose-a-figure-from-several-metrics">formula</a> of the entity no longer holds its units, or be computed over an entity that reads the joining one</td>
+</tr>
+<tr>
+<td><code>lm entity apply</code>, <code>400</code></td>
+<td>the metric is unknown, of another owner, not stored, invalid, grouped by a period; <code>on</code> is not its whole <code>by</code>; a column and its key are not of the same kind; a <code>map</code> key is not one of its measures; the scopes differ; the join would close a cycle; a <a href="#compose-a-figure-from-several-metrics">formula</a> names a column the row does not hold or a text column, or its units do not hold, or it reads <a href="#refusals-of-a-window">two windows</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>exposure-two-scopes.yaml</code> is the entity above with <code>scopes: [desk, sales]</code>:</p>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f exposure-two-scopes.yaml
+Error: API error 400: joins: metric 'open_by_customer': the entity's scopes must be exactly its scope [desk] (entity: [desk, sales])
+</code></pre></div>
+<h2 id="compose-a-figure-from-several-metrics">Compose a figure from several metrics</h2>
+<p><strong>What share of a customer's orders is still in progress?</strong> The open amount comes from one metric.
+Everything the customer ordered comes from another. A formula on the entity divides one by the
+other, on each row.</p>
+<h3 id="set-it-up">Set it up</h3>
+<p>Start from <a href="#the-case">The case</a>: the orders' entity and <code>open_by_customer</code> are applied. The entity
+below reads the ERP's customers through a typed copy of their file. There, <code>credit_limit</code> is a
+number, so a formula can read it (<a href="#units">Units</a>):</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 11-erp-typed.yaml — the same customer export as 10-erp.yaml, its credit limit typed at the door (#2300).</span>
+<span class="c1">#</span>
+<span class="c1"># Lands connector.t_acme_desk_erp_typed: `credit_limit` a number, so a formula of an Entity can read it. 10-erp.yaml</span>
+<span class="c1"># is left as it is: other demo pieces read its table, where the credit limit is text.</span>
+
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connectors.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Connector</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-desk-erp-typed</span>
+<span class="w">  </span><span class="nt">connector_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv-file</span>
+<span class="w">  </span><span class="nt">scopes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">desk</span><span class="p p-Indicator">]</span>
+
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">transport</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-desk/acme-erp.csv</span><span class="w">      </span><span class="c1"># the same file as 10-erp.yaml</span>
+<span class="w">  </span><span class="nt">parser</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">has_header</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">after_process</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
+<span class="w">  </span><span class="nt">mapping</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cell</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">parse-number</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> column</span><span class="p">:</span><span class="w"> </span><span class="nv">credit_limit</span><span class="p p-Indicator">,</span><span class="nt"> decimal-separator</span><span class="p">:</span><span class="w"> </span><span class="s">"."</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm apply -f docs/apps/demo/sources/11-erp-typed.yaml
+Applied connector "acme-desk-erp-typed" — 1 endpoint
+$ lm connector run acme-desk-erp-typed
+run scheduled: f9dc5a91-8f19-4f47-81a7-396b745c8c0a
+</code></pre></div>
+<p>The second metric sums every order, whatever its status:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># What each customer ordered, every order whatever its status (#2300): the denominator of a share an Entity composes.</span>
+<span class="c1"># See docs/entities-metric-joins.md.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Metric</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ordered_by_customer</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Commandé par client</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ce que chaque client a commandé, toutes commandes confondues.</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeskOrder</span>
+<span class="w">  </span><span class="nt">materialize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">            </span><span class="c1"># an Entity joins a stored result only</span>
+<span class="w">  </span><span class="nt">by</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span><span class="w">                   </span><span class="c1"># the join meets it on this key</span>
+<span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ordered_amount</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">amount</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm metric apply -f docs/apps/demo/metrics/17-ordered-by-customer.yaml
+Applied metric "ordered_by_customer" (definition version 1)
+</code></pre></div>
+<p>A moment later, once it is computed:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric get ordered_by_customer
+Commandé par client
+
+CODE    ORDERED_AMOUNT  _DISPUTED
+P-1000  1890            0
+P-1001  380.5           0
+P-1002  2200            0
+P-1003  90              0
+P-1004  77              0
+P-1005  15.75           0
+P-1006  3000            0
+P-1008  4100            0
+P-1009  999.99          0
+P-1010  120             0
+P-1011  55              0
+
+  ordered_amount: EUR
+  ordered_amount = sum(amount), by code
+  data as of: 2026-12-11T18:00:34.936695Z (held by acme-desk-orders-typed/default)
+  computed 2026-12-11T18:00:42.054724Z
+</code></pre></div>
+<p>P-1007 has no order: it is in neither metric.</p>
+<h3 id="the-formula">The formula</h3>
+<p>The entity joins both metrics. <code>formulas</code> declares a new column, computed from the others of the
+row:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># The share of what each customer ordered that is still in progress (#2300): two metrics joined, one formula over them.</span>
+<span class="c1"># See docs/entities-metric-joins.md.</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CustomerOpenShare</span>
+<span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="nt">scopes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">desk</span><span class="p p-Indicator">]</span><span class="w">                 </span><span class="c1"># exactly the scope of each metric it joins</span>
+<span class="nt">sources</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">t_acme_desk_erp_typed</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> code</span><span class="p">:</span><span class="w"> </span><span class="nv">code</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">name</span><span class="p p-Indicator">,</span><span class="nt"> credit_limit</span><span class="p">:</span><span class="w"> </span><span class="nv">credit_limit</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">joins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open_by_customer</span><span class="w">   </span><span class="c1"># what is still in progress</span>
+<span class="w">    </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> code</span><span class="p">:</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> open_amount</span><span class="p">:</span><span class="w"> </span><span class="nv">open_amount</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ordered_by_customer</span><span class="w">   </span><span class="c1"># everything ordered</span>
+<span class="w">    </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> code</span><span class="p">:</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> ordered_amount</span><span class="p">:</span><span class="w"> </span><span class="nv">ordered_amount</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">formulas</span><span class="p">:</span><span class="w">                      </span><span class="c1"># over the columns of this row only</span>
+<span class="w">  </span><span class="nt">part_en_cours</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> formula</span><span class="p">:</span><span class="w"> </span><span class="s">"round(open_amount</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">ordered_amount</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">100,</span><span class="nv"> </span><span class="s">1)"</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="s">"%"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f docs/apps/demo/entities/16-customer-open-share.yaml
+Applied entity "CustomerOpenShare" → connector."v_customeropenshare"
+$ lm entity get CustomerOpenShare
+CODE    NAME                       CREDIT_LIMIT  OPEN_AMOUNT  ORDERED_AMOUNT  PART_EN_COURS  _CONFLICTS
+P-1000  Hydraulique Lyon 1000      500           1890         1890            100.0          {}
+P-1001  Roulements Bruxelles 1001  637           0            380.5           0.0            {}
+P-1002  Fixations Milano 1002      774           0            2200            0.0            {}
+P-1003  Pneumatique Porto 1003     911           0            90              0.0            {}
+P-1004  Étanchéité Kraków 1004     1048          0            77              0.0            {}
+P-1005  Transmission Aarhus 1005   1185          15.75        15.75           100.0          {}
+P-1006  Outillage Valencia 1006    1322          0            3000            0.0            {}
+P-1007  Levage Bristol 1007        1459          0            0                              {}
+P-1008  Filtration Lyon 1008       1596          0            4100            0.0            {}
+P-1009  Soudure Bruxelles 1009     1733          0            999.99          0.0            {}
+P-1010  Hydraulique Milano 1010    1870          0            120             0.0            {}
+P-1011  Roulements Porto 1011      2007          55           55              100.0          {}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>On the row</th>
+<th><code>part_en_cours</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>both metrics have the customer's group (P-1000)</td>
+<td>computed: 1890 / 1890 → 100.0</td>
+</tr>
+<tr>
+<td>a metric has no group for the customer: its sum reads 0 (P-1001 in <code>open_by_customer</code>)</td>
+<td>computed with 0</td>
+</tr>
+<tr>
+<td>a division by 0 (P-1007 ordered nothing)</td>
+<td>empty, never 0</td>
+</tr>
+<tr>
+<td>a metric has no stored result yet</td>
+<td>empty</td>
+</tr>
+<tr>
+<td>the row has no key, or meets two groups</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>What a formula reads:</strong> the columns of its own row. A mapped column, a column of a joined
+  table, a joined measure, or another formula of the entity. No <code>sum</code>, no <code>where</code>: a formula
+  computes on one row.</li>
+<li><strong>Its language</strong> is a metric's <code>formula</code>: <code>+ - * /</code>, parentheses, <code>round</code>, <code>abs</code>, <code>coalesce</code>,
+  <code>least</code>, <code>greatest</code> (<a href="../apps/metrics/#a-rate-over-the-same-rows">A rate over the same rows</a>).
+  An empty operand gives an empty result, <code>least</code> and <code>greatest</code> included. Only <code>coalesce</code>
+  turns an empty into a value.</li>
+<li><strong>When it changes:</strong> at each new result of either metric, as a joined column does. Nothing is
+  applied again.</li>
+<li><strong>No <code>coalesce</code> on a joined measure:</strong> a joined <code>sum</code> already reads 0 for a customer its result
+  has no group for. <code>coalesce(open_amount, 0)</code> only writes 0 where the row should read empty: no
+  result yet, no key, or two groups.</li>
+</ul>
+<h3 id="units">Units</h3>
+<p>The formula's <code>unit</code> is the unit a decision, a close and the chat cite. The apply checks it:</p>
+<ul>
+<li><code>+</code>, <code>-</code>, <code>coalesce</code>, <code>least</code> and <code>greatest</code> take operands of a known unit, all the same, or a
+  number written in the formula. A joined measure has its metric's unit. A mapped column has no
+  declared unit.</li>
+<li><code>*</code> and <code>/</code> take any number. The unit you declare is taken as written: <code>%</code> here.</li>
+<li>A declared unit must be the one the formula comes out in: <code>open_amount - ordered_amount</code> is in
+  EUR, so <code>unit: "%"</code> is refused.</li>
+</ul>
+<p><code>open-share-over-limit.yaml</code> is the entity above with one more formula,
+<code>over_limit: { formula: "open_amount - credit_limit", unit: EUR }</code>:</p>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f open-share-over-limit.yaml
+Error: API error 400: formulas.over_limit.formula: '-' needs operands of a known unit: credit_limit has none declared
+</code></pre></div>
+<p><code>open_amount</code> is in EUR: its metric says so. <code>credit_limit</code> comes from the ERP's file, and nothing
+declares its unit. A division by it applies: <code>round(open_amount / credit_limit * 100, 1)</code> with
+<code>unit: "%"</code>.</p>
+<h3 id="watch-it-with-a-process">Watch it with a process</h3>
+<p><strong>Be told when most of a customer's orders are still in progress.</strong> A process reads a formula as
+any column: <code>when</code>, the message and <code>emit.fields</code> may name it.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 16-open-share-over-80.yaml — when most of what a customer ordered is still in progress, say so (#2300).</span>
+<span class="c1">#</span>
+<span class="c1"># It watches CustomerOpenShare (entities/16-customer-open-share.yaml), whose part_en_cours is a formula over two joined</span>
+<span class="c1"># metrics: open_by_customer and ordered_by_customer. A new result of either re-evaluates the customers whose figure</span>
+<span class="c1"># changed.</span>
+<span class="c1">#</span>
+<span class="c1"># Expect: nothing on apply (P-1000 is already at 100 %, the starting point); when an order is delivered and comes back</span>
+<span class="c1"># in progress, one decision, which keeps the formula, its definition and both results it read.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part-en-cours-au-dela-de-80</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connector.v_customeropenshare</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">part_en_cours&gt;=80</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.part-en-cours-au-dela-de-80</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"Client</span><span class="nv"> </span><span class="s">{code}</span><span class="nv"> </span><span class="s">({name})</span><span class="nv"> </span><span class="s">:</span><span class="nv"> </span><span class="s">{part_en_cours}</span><span class="nv"> </span><span class="s">%</span><span class="nv"> </span><span class="s">de</span><span class="nv"> </span><span class="s">ses</span><span class="nv"> </span><span class="s">commandes</span><span class="nv"> </span><span class="s">encore</span><span class="nv"> </span><span class="s">en</span><span class="nv"> </span><span class="s">cours"</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">code</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/16-open-share-over-80.yaml
+Applied process "part-en-cours-au-dela-de-80" → table connector.v_customeropenshare, emits decision.part-en-cours-au-dela-de-80
+warning: managed index on connector.t_acme_desk_erp_typed is pending; Entity Process reads may be slower until it is ready
+$ lm process list
+NAME                         ON                             EMIT                                  ENABLED  STATE
+encours-au-dela-de-1500      connector.v_customerexposure   decision.encours-au-dela-de-1500      true     observing
+part-en-cours-au-dela-de-80  connector.v_customeropenshare  decision.part-en-cours-au-dela-de-80  true     observing
+$ lm inbox list --process part-en-cours-au-dela-de-80
+ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY
+</code></pre></div>
+<p>P-1000, P-1005 and P-1011 are already at 100.0: the starting point, not decisions. Deliver
+SO-000005, as <a href="#when-the-metric-is-computed-again">above</a>. P-1000 has 1250 € in progress out of
+1890 € ordered, below 80:</p>
+<div class="highlight"><pre><span></span><code>$ lm entity get CustomerOpenShare
+CODE    NAME                       CREDIT_LIMIT  OPEN_AMOUNT  ORDERED_AMOUNT  PART_EN_COURS  _CONFLICTS
+P-1000  Hydraulique Lyon 1000      500           1250         1890            66.1           {}
+P-1001  Roulements Bruxelles 1001  637           0            380.5           0.0            {}
+P-1002  Fixations Milano 1002      774           0            2200            0.0            {}
+P-1003  Pneumatique Porto 1003     911           0            90              0.0            {}
+P-1004  Étanchéité Kraków 1004     1048          0            77              0.0            {}
+P-1005  Transmission Aarhus 1005   1185          15.75        15.75           100.0          {}
+P-1006  Outillage Valencia 1006    1322          0            3000            0.0            {}
+P-1007  Levage Bristol 1007        1459          0            0                              {}
+P-1008  Filtration Lyon 1008       1596          0            4100            0.0            {}
+P-1009  Soudure Bruxelles 1009     1733          0            999.99          0.0            {}
+P-1010  Hydraulique Milano 1010    1870          0            120             0.0            {}
+P-1011  Roulements Porto 1011      2007          55           55              100.0          {}
+</code></pre></div>
+<p>Then the order comes back in progress, as in <a href="#watch-its-rows-with-a-process">Watch its rows with a
+process</a>. P-1000 is back to 100.0 and enters the condition:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox list --process part-en-cours-au-dela-de-80
+ID  WHEN      PROCESS                      MESSAGE                                                                         ENTITY_KEY
+27  just now  part-en-cours-au-dela-de-80  Client P-1000 (Hydraulique Lyon 1000) : 100 % de ses commandes encore en cours  P-1000
+$ lm inbox get 27
+DECISION   27 · part-en-cours-au-dela-de-80 · 2026-12-10 23:59 · open
+MESSAGE    Client P-1000 (Hydraulique Lyon 1000) : 100 % de ses commandes encore en cours
+KEY        P-1000
+JOINED     En cours par client · result 7 · as of 2026-12-10 23:59
+           open_amount: 1890 EUR  (sum(amount) where status~cours, by code)
+JOINED     Commandé par client · result 8 · as of 2026-12-10 23:59
+           ordered_amount: 1890 EUR  (sum(amount), by code)
+COMPOSED   part_en_cours: 100.0 %  (formula(round((open_amount / ordered_amount) * 100, 1)); open_amount ← open_by_customer: sum(amount) where status~cours, by code; ordered_amount ← ordered_by_customer: sum(amount), by code)
+</code></pre></div>
+<ul>
+<li><strong>What the decision keeps:</strong> the formula's value and unit, and its definition unfolded to each
+  metric (<code>open_amount ← open_by_customer: …</code>). Its <code>parts</code> hold the same, one entry each: the formula
+  as written, then each column it reads. A formula over a window has none. <code>lm inbox get</code> prints it
+  under <code>COMPOSED</code>, the app under <em>Chiffres composés</em>, where a column two formulas read is written
+  once.</li>
+<li><strong>No single date:</strong> each metric the formula read has its own <code>JOINED</code> head, with its own result
+  number and date. The two metrics are computed apart; a formula has no date of its own.</li>
+<li><strong>A change of the entity's formulas</strong> (one added, removed or rewritten) is a new starting point
+  for every process on the entity, read silently. Even a process that reads no formula starts again.</li>
+<li><strong>A period close</strong> keeps the formula too: <a href="../apps/periods/#what-a-close-keeps">What a close keeps</a>.</li>
+</ul>
+<h3 id="send-it-in-an-export">Send it in an Export</h3>
+<p>An Export over the entity writes the formula, and may filter on it. Its run records the result of
+every metric the formula read.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 16-open-share-to-the-sales-desk.yaml — each customer's share still in progress, to the sales desk's folder (#2300).</span>
+<span class="c1">#</span>
+<span class="c1"># It reads CustomerOpenShare (entities/16-customer-open-share.yaml), whose part_en_cours is a formula over two joined</span>
+<span class="c1"># metrics. Each run records the result of every metric the formula read: `lm export status` prints a Read line for each.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Export</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">open-share-to-the-sales-desk</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CustomerOpenShare</span>
+<span class="w">  </span><span class="nt">columns</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">name</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">part_en_cours</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">csv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot</span>
+<span class="w">  </span><span class="nt">destination</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sftp</span>
+<span class="w">    </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2288</span>
+<span class="w">    </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/out/open-share.csv</span>
+<span class="w">    </span><span class="nt">password_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SALES_DESK_SFTP</span>
+<span class="w">    </span><span class="nt">host_key_fingerprint</span><span class="p">:</span><span class="w"> </span><span class="s">"SHA256:FINGERPRINT_READ_AT_REPLAY"</span>
+</code></pre></div>
+<p>Copy it as <code>16-open-share.yaml</code>, write the server's real fingerprint in it and store the password, as
+in <a href="#export-it">Export it</a>. Then apply your copy:</p>
+<div class="highlight"><pre><span></span><code>$ lm export apply -f 16-open-share.yaml
+Applied export "open-share-to-the-sales-desk" → entity CustomerOpenShare, scope desk
+$ lm export run open-share-to-the-sales-desk
+export run 2aaa1a0a-b1ba-4e15-8955-804bafa261fd accepted
+• the hub accepted the run; delivery is not confirmed yet — follow it with: lm export status open-share-to-the-sales-desk 2aaa1a0a-b1ba-4e15-8955-804bafa261fd
+$ lm export status open-share-to-the-sales-desk 2aaa1a0a-b1ba-4e15-8955-804bafa261fd
+Run           2aaa1a0a-b1ba-4e15-8955-804bafa261fd
+Export        open-share-to-the-sales-desk
+Entity        CustomerOpenShare
+Scope         desk
+Destination   sftp
+Status        Completed
+Trigger       manual
+Attempt       1
+Started       2026-12-11 00:00:33
+Ended         2026-12-11 00:00:33
+Rows          12
+Bytes         527
+SHA-256       0441531ae34d2535b29e80b13e08743c5442fabf5b1d47e5e5e3245c1e0aa847
+Location      /out/open-share.csv
+Read          open_by_customer · result 7 · as of 2026-12-10 23:59
+Read          ordered_by_customer · result 8 · as of 2026-12-10 23:59
+</code></pre></div>
+<p>The file on the sales desk's server:</p>
+<div class="highlight"><pre><span></span><code>"code","name","part_en_cours"
+"P-1000","Hydraulique Lyon 1000","100.0"
+"P-1001","Roulements Bruxelles 1001","0.0"
+"P-1002","Fixations Milano 1002","0.0"
+"P-1003","Pneumatique Porto 1003","0.0"
+"P-1004","Étanchéité Kraków 1004","0.0"
+"P-1005","Transmission Aarhus 1005","100.0"
+"P-1006","Outillage Valencia 1006","0.0"
+"P-1007","Levage Bristol 1007",
+"P-1008","Filtration Lyon 1008","0.0"
+"P-1009","Soudure Bruxelles 1009","0.0"
+"P-1010","Hydraulique Milano 1010","0.0"
+"P-1011","Roulements Porto 1011","100.0"
+</code></pre></div>
+<ul>
+<li><strong>One <code>Read</code> line per metric</strong> the formula read, each with its own result. <code>-o json</code> lists them
+  in <code>metricsRead</code>.</li>
+<li><strong>Filtered, not written:</strong> a run that only filters on the formula records its metrics too.</li>
+</ul>
+<h3 id="ask-about-it-in-the-chat">Ask about it in the chat</h3>
+<p>The chat's card describes <code>part_en_cours</code> as a figure declared on CustomerOpenShare. It gives the
+definition, unfolded to each metric, and says the figure is computed on each row from the columns
+it names. A query that reads it row by row, such as <code>WHERE part_en_cours &gt; 80</code>, runs as written,
+and the answer comes from its rows.</p>
+<p>A sum or an average of it over rows means nothing: 100 % plus 0 % is not a share. The chat refuses
+it before it runs:</p>
+<div class="highlight"><pre><span></span><code>$ lm ask --scope desk "Quelle est la somme de part_en_cours sur tous les clients ?"
+I won't run this: 'part_en_cours' is a figure its Entity computes on each row from the columns its formula names, such as a rate: it is read per row, never added or averaged over rows. Ask for it per row, or read the metrics 'En cours par client', 'Commandé par client'.
+
+  no rows returned
+
+  SQL: SELECT SUM("part_en_cours") AS total_part_en_cours FROM "connector"."v_customeropenshare"
+LIMIT 500
+</code></pre></div>
+<ul>
+<li><strong>A metric the formula reads has no result yet:</strong> the formula is empty, and the chat says that
+  metric is being computed, never « none ».</li>
+<li><strong>A figure the formula already declares is read, never built again:</strong> asked <em>Quels clients ont
+  plus de 80 % de leurs commandes encore en cours ?</em>, a model may write
+  <code>WHERE (open_amount / ordered_amount) * 100 &gt; 80</code>. The chat refuses a query that works a
+  declared formula out again from its operands, before it runs, and names the column to read
+  (<code>'part_en_cours'</code>). The same division with brackets, a cast, <code>round</code> or a factor of 100 is
+  refused too. A query that reads the column, or reads an operand for another purpose
+  (<code>open_amount &gt; 0</code>, <code>sum(open_amount) / sum(ordered_amount)</code>), runs as written.</li>
+<li><strong>Not caught yet:</strong> a formula that only scales one joined sum, such as <code>open_amount / 1000</code>, is
+  still that group's total. Asked about each row, the chat does not recognise it as a total,
+  unlike <code>open_amount</code>, which it recognises as a total (<a href="#ask-about-it">Ask about it</a>).</li>
+</ul>
+<h3 id="the-manifests-formulas">The manifest's <code>formulas</code></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formulas.&lt;name&gt;</code></td>
+<td>a new column of the entity: a letter, then letters, digits or <code>_</code> (at most 63). It must not collide with another column, in any case, nor be a match column, nor start with <code>_</code></td>
+</tr>
+<tr>
+<td><code>formula</code></td>
+<td>an expression over the columns of the same row, at most 200 characters. It may name another formula, never in a cycle</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>required: the unit the formula comes out in (<a href="#units">Units</a>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>At most 16 formulas per entity.</li>
+<li>Formulas that name each other many times can pass the hub's size limit. The refusal names the first
+  formula past it.</li>
+<li>Every operand is a number. A text column is refused, with how to type it in its connector.</li>
+<li>A formula reads one period's window at most: <a href="#join-a-periods-window">Join a period's window</a>.</li>
+</ul>
+<h2 id="join-a-periods-window">Join a period's window</h2>
+<p><strong>Tell each family's team when its quarter falls behind.</strong> <code>family_quarter</code> compares each product
+family's quarter to date with the same days of the quarter before
+(<a href="../apps/metrics-periods/">a period that follows the calendar</a>). An entity joins the columns of its
+<code>periods</code> entry as it joins a measure. Each row then carries the window its figures were read over.</p>
+<h3 id="set-it-up_1">Set it up</h3>
+<p>Start from <a href="../apps/metrics-periods/#set-it-up-yourself">Set it up yourself</a>: the invoice lines,
+<code>DeskInvoiceLine</code> and <code>family_quarter</code>, on 1 July. The desk also keeps a list of its product families,
+with the team that follows each one. Pneumatique is new: no invoice line names it yet.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 98-families.yaml — the desk's product families: one row each, with the team that follows it.</span>
+<span class="c1">#</span>
+<span class="c1"># Lands connector.t_acme_desk_families. Pneumatique is a new family: no invoice line names it yet, so</span>
+<span class="c1"># metrics/80-family-quarter.yaml has no group for it.</span>
+
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connectors.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Connector</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-desk-families</span>
+<span class="w">  </span><span class="nt">connector_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv-file</span>
+<span class="w">  </span><span class="nt">scopes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">desk</span><span class="p p-Indicator">]</span>
+
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">transport</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-desk/acme-families.csv</span>
+<span class="w">  </span><span class="nt">parser</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">has_header</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">after_process</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.selfhost.yml<span class="w"> </span>cp<span class="w"> </span>docs/apps/demo/data/acme-families.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>hub:/tmp/drop/1/acme-desk/acme-families.csv
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ lm apply -f docs/apps/demo/sources/98-families.yaml
+Applied connector "acme-desk-families" — 1 endpoint
+$ lm connector run acme-desk-families
+run scheduled: 05a1f411-3272-49e2-b1be-073a9aeacad8
+</code></pre></div>
+<h3 id="the-join_1">The join</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 92-family-quarter.yaml — each product family beside its quarter to date (#2304).</span>
+<span class="c1">#</span>
+<span class="c1"># One row per family, from sources/98-families.yaml. The join maps columns of the periods entry `trimestre` of</span>
+<span class="c1"># metrics/80-family-quarter.yaml: both sides, the entry's formula, the current window and its complete days.</span>
+<span class="c1"># See docs/entities-metric-joins.md#join-a-periods-window.</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Entity</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DeskFamilyQuarter</span>
+<span class="nt">match</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">famille</span><span class="p p-Indicator">]</span>
+<span class="nt">scopes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">desk</span><span class="p p-Indicator">]</span><span class="w">                 </span><span class="c1"># exactly the metric's scope</span>
+<span class="nt">sources</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">t_acme_desk_families</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> famille</span><span class="p">:</span><span class="w"> </span><span class="nv">famille</span><span class="p p-Indicator">,</span><span class="nt"> pole</span><span class="p">:</span><span class="w"> </span><span class="nv">pole</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">joins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">family_quarter</span>
+<span class="w">    </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> famille</span><span class="p">:</span><span class="w"> </span><span class="nv">famille</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">map</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">trimestre_ca_current</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_ca_current</span>
+<span class="w">      </span><span class="nt">trimestre_ca_previous</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_ca_previous</span>
+<span class="w">      </span><span class="nt">trimestre_croissance_ca</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_croissance_ca</span>
+<span class="w">      </span><span class="nt">trimestre_current_start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_current_start</span>
+<span class="w">      </span><span class="nt">trimestre_current_end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_current_end</span>
+<span class="w">      </span><span class="nt">trimestre_days</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_days</span>
+<span class="nt">formulas</span><span class="p">:</span><span class="w">                      </span><span class="c1"># over one window at most</span>
+<span class="w">  </span><span class="nt">ecart_ca</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> formula</span><span class="p">:</span><span class="w"> </span><span class="s">"trimestre_ca_current</span><span class="nv"> </span><span class="s">-</span><span class="nv"> </span><span class="s">trimestre_ca_previous"</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">EUR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ul>
+<li><code>map</code> takes an entry's columns as it takes a measure: its two sides, its formulas, its four bounds,
+  <code>_days</code> and <code>_coverage_as_of</code>. Keep their names, or give new ones.</li>
+<li><code>ecart_ca</code> is a <a href="#compose-a-figure-from-several-metrics">formula</a> over the window: the euros gained
+  or lost against the same days of the quarter before.</li>
+</ul>
+<p>On 1 July, the quarter has no complete day yet:</p>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f docs/apps/demo/entities/92-family-quarter.yaml
+Applied entity "DeskFamilyQuarter" → connector."v_deskfamilyquarter"
+$ lm entity get DeskFamilyQuarter
+FAMILLE      POLE          TRIMESTRE_CA_CURRENT  TRIMESTRE_CA_PREVIOUS  TRIMESTRE_CROISSANCE_CA  TRIMESTRE_CURRENT_START  TRIMESTRE_CURRENT_END  TRIMESTRE_DAYS  ECART_CA  _CONFLICTS
+Filtration   Fluides                                                                             2026-07-01               2026-07-01             0                         {}
+Hydraulique  Fluides                                                                             2026-07-01               2026-07-01             0                         {}
+Pneumatique  Fluides                                                                             2026-07-01               2026-07-01             0                         {}
+Roulements   Transmission                                                                        2026-07-01               2026-07-01             0                         {}
+</code></pre></div>
+<p>The bounds are there, and <code>TRIMESTRE_DAYS</code> is 0: no side is compared yet. On 10 August, after the
+ERP's next export (<a href="../apps/metrics-periods/#reading-it">Reading it</a>):</p>
+<div class="highlight"><pre><span></span><code>$ lm entity get DeskFamilyQuarter
+FAMILLE      POLE          TRIMESTRE_CA_CURRENT  TRIMESTRE_CA_PREVIOUS  TRIMESTRE_CROISSANCE_CA  TRIMESTRE_CURRENT_START  TRIMESTRE_CURRENT_END  TRIMESTRE_DAYS  ECART_CA  _CONFLICTS
+Filtration   Fluides       1250                  1500                   -16.7                    2026-07-01               2026-08-10             40              -250      {}
+Hydraulique  Fluides       4750                  3200                   48.4                     2026-07-01               2026-08-10             40              1550      {}
+Pneumatique  Fluides       0                     0                                               2026-07-01               2026-08-10             40              0         {}
+Roulements   Transmission  1970                  2100                   -6.2                     2026-07-01               2026-08-10             40              -130      {}
+</code></pre></div>
+<ul>
+<li><strong>Filtration, Hydraulique, Roulements</strong> read their family's group: the figures of
+  <code>lm metric get family_quarter</code> on the same day.</li>
+<li><strong>Pneumatique</strong> has no invoice, so the metric has no group for it. Its sides read 0, over the same
+  window. <code>trimestre_croissance_ca</code>, a formula of the entry, is empty: the metric computes it for its
+  groups only. <code>ecart_ca</code>, the entity's own formula, is computed: 0.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>The metric has, for the family</th>
+<th>its sides</th>
+<th>the entry's formulas</th>
+<th>the bounds and <code>_days</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a group (Filtration)</td>
+<td>the group's values</td>
+<td>the group's values</td>
+<td>the result's window</td>
+</tr>
+<tr>
+<td>no group (Pneumatique), and the window holds a complete day</td>
+<td><code>0</code></td>
+<td>empty</td>
+<td>the result's window</td>
+</tr>
+<tr>
+<td>no group, on the period's first day (1 July)</td>
+<td>empty</td>
+<td>empty</td>
+<td>the result's window</td>
+</tr>
+<tr>
+<td>no stored result yet; the row has no key, or meets two groups</td>
+<td>empty</td>
+<td>empty</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<p>The view also carries <code>_family_quarter_windows</code>: each entry's bounds, complete days and coverage, as
+the result it read held them. <code>lm entity get</code> does not list it.</p>
+<h3 id="watch-it-with-a-process_1">Watch it with a process</h3>
+<p>Two processes watch the entity's rows. The first is the rule of the
+<a href="../apps/metrics-periods/#watch-it-with-a-process">process on the metric</a>. Its message names the
+family's team:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 73-family-quarter-decline.yaml — tell the family's team when its quarter to date falls 10 % behind (#2304).</span>
+<span class="c1">#</span>
+<span class="c1"># Watches the rows of entities/92-family-quarter.yaml: the rule of 70-quarter-decline.yaml, on columns the Entity</span>
+<span class="c1"># joins from the quarter's window, with the team from the family list. `roll: rearm`: at each new quarter every</span>
+<span class="c1"># family starts outside again.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">family-quarter-decline</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connector.v_deskfamilyquarter</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_croissance_ca&lt;-10</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_days&gt;=20</span>
+<span class="w">  </span><span class="nt">roll</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rearm</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.family-quarter-decline</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{famille}</span><span class="nv"> </span><span class="s">(pôle</span><span class="nv"> </span><span class="s">{pole})</span><span class="nv"> </span><span class="s">:</span><span class="nv"> </span><span class="s">trimestre</span><span class="nv"> </span><span class="s">à</span><span class="nv"> </span><span class="s">date</span><span class="nv"> </span><span class="s">{trimestre_croissance_ca}</span><span class="nv"> </span><span class="s">%,</span><span class="nv"> </span><span class="s">{ecart_ca}</span><span class="nv"> </span><span class="s">€</span><span class="nv"> </span><span class="s">d'écart"</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">famille</span>
+</code></pre></div>
+<p>The second tells the team when a family has invoiced nothing for 20 days of a quarter:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 75-family-nothing-invoiced.yaml — tell the family's team when nothing is invoiced after 20 days of a quarter (#2304).</span>
+<span class="c1">#</span>
+<span class="c1"># Watches entities/92-family-quarter.yaml. Pneumatique has no invoice line: family_quarter has no group for it, and</span>
+<span class="c1"># its row reads 0 once the quarter has a complete day. `roll: rearm`: each quarter with nothing is news.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">family-nothing-invoiced</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.row.changed</span>
+<span class="w">    </span><span class="nt">table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">connector.v_deskfamilyquarter</span>
+<span class="w">  </span><span class="nt">when</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_ca_current=0</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trimestre_days&gt;=20</span>
+<span class="w">  </span><span class="nt">roll</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rearm</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.family-nothing-invoiced</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{famille}</span><span class="nv"> </span><span class="s">(pôle</span><span class="nv"> </span><span class="s">{pole})</span><span class="nv"> </span><span class="s">:</span><span class="nv"> </span><span class="s">rien</span><span class="nv"> </span><span class="s">facturé</span><span class="nv"> </span><span class="s">depuis</span><span class="nv"> </span><span class="s">le</span><span class="nv"> </span><span class="s">{trimestre_current_start},</span><span class="nv"> </span><span class="s">{trimestre_days}</span><span class="nv"> </span><span class="s">jours</span><span class="nv"> </span><span class="s">complets"</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">famille</span>
+</code></pre></div>
+<p>Both read a joined window, so both declare <code>roll</code>
+(<a href="../apps/metrics-periods/#rearm-or-continue"><code>rearm</code> or <code>continue</code></a>). Apply them on 10 August:</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/73-family-quarter-decline.yaml
+Applied process "family-quarter-decline" → table connector.v_deskfamilyquarter, emits decision.family-quarter-decline
+warning: managed index on connector.t_acme_desk_families is pending; Entity Process reads may be slower until it is ready
+$ lm process apply -f docs/apps/demo/processes/75-family-nothing-invoiced.yaml
+Applied process "family-nothing-invoiced" → table connector.v_deskfamilyquarter, emits decision.family-nothing-invoiced
+$ lm inbox
+ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY
+</code></pre></div>
+<p>Filtration is already 16.7 % behind, and Pneumatique has invoiced nothing for 40 days. That is the
+starting point, not news: nothing decides.</p>
+<h3 id="the-next-day">The next day</h3>
+<p>The ERP exports again on 11 August. No invoice was added, but the calendar moved: Roulements'
+previous window now holds its invoice of 11 May.</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox
+ID  WHEN      PROCESS                 MESSAGE                                                                  ENTITY_KEY
+12  just now  family-quarter-decline  Roulements (pôle Transmission) : trimestre à date -27 %, -730 € d'écart  Roulements
+$ lm inbox get 12
+DECISION   12 · family-quarter-decline · 2026-12-11 00:02 · open
+MESSAGE    Roulements (pôle Transmission) : trimestre à date -27 %, -730 € d'écart
+KEY        Roulements
+JOINED     Trimestre à date par famille · result 3 · as of 2026-08-11 20:00
+           trimestre_ca_current: 1970 EUR  (sum(greatest(montant_ht, 0)), by famille; over date_piece, the quarter to date (Europe/Paris): ca over the current window; current [2026-07-01, 2026-08-11), previous [2026-04-01, 2026-05-12), 41 complete days, coverage 2026-08-11T18:00:00Z)
+           trimestre_ca_previous: 2700 EUR  (sum(greatest(montant_ht, 0)), by famille; over date_piece, the previous quarter to the same day (Europe/Paris): ca over the previous window; current [2026-07-01, 2026-08-11), previous [2026-04-01, 2026-05-12), 41 complete days, coverage 2026-08-11T18:00:00Z)
+           trimestre_croissance_ca: -27.0 %  (formula(round(((trimestre_ca_current - trimestre_ca_previous) / trimestre_ca_previous) * 100, 1)); trimestre_ca_current = ca over the current window; trimestre_ca_previous = ca over the previous window; ca = sum(greatest(montant_ht, 0)); over: by famille; over date_piece, the quarter to date against the previous quarter to the same day (Europe/Paris); current [2026-07-01, 2026-08-11), previous [2026-04-01, 2026-05-12), 41 complete days, coverage 2026-08-11T18:00:00Z)
+           trimestre_days: 41 days  (over date_piece, the quarter to date against the previous quarter to the same day (Europe/Paris): the complete days in the current window; current [2026-07-01, 2026-08-11), previous [2026-04-01, 2026-05-12), 41 complete days, coverage 2026-08-11T18:00:00Z)
+COMPOSED   ecart_ca: -730 EUR  (formula(trimestre_ca_current - trimestre_ca_previous); trimestre_ca_current ← family_quarter: sum(greatest(montant_ht, 0)), by famille; over date_piece, the quarter to date (Europe/Paris): ca over the current window; trimestre_ca_previous ← family_quarter: sum(greatest(montant_ht, 0)), by famille; over date_piece, the previous quarter to the same day (Europe/Paris): ca over the previous window; current [2026-07-01, 2026-08-11), previous [2026-04-01, 2026-05-12), 41 complete days, coverage 2026-08-11T18:00:00Z)
+</code></pre></div>
+<ul>
+<li><strong><code>JOINED</code>:</strong> the values the process read. Each one comes with its definition, then its window.
+  The window is the bounds, the complete days and the coverage. A decision on the metric cites the
+  same text (<a href="../apps/metrics-periods/#what-a-decision-cites">What a decision cites</a>).</li>
+<li><strong><code>COMPOSED</code>:</strong> the formula, unfolded to its two sides, then its window, once.</li>
+<li><strong>No <code>SINCE</code> line:</strong> a decision on rows cites the window it read, not since when the group was
+  inside.</li>
+</ul>
+<p><code>-o json</code> gives each value its <code>window</code> object, as on the metric. Here the first joined value,
+without its <code>parts</code>:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox get 12 -o json | jq '.evidence.metrics[0].values[0] | del(.parts)'
+{
+  "unit": "EUR",
+  "value": 1970,
+  "column": "trimestre_ca_current",
+  "window": {
+    "days": 41,
+    "entry": "trimestre",
+    "current_end": "2026-08-11",
+    "previous_end": "2026-05-12",
+    "current_start": "2026-07-01",
+    "coverage_as_of": "2026-08-11T18:00:00Z",
+    "previous_start": "2026-04-01"
+  },
+  "measure": "trimestre_ca_current",
+  "definition": "sum(greatest(montant_ht, 0)), by famille; over date_piece, the quarter to date (Europe/Paris): ca over the current window; current [2026-07-01, 2026-08-11), previous [2026-04-01, 2026-05-12), 41 complete days, coverage 2026-08-11T18:00:00Z"
+}
+</code></pre></div>
+<h3 id="a-new-quarter">A new quarter</h3>
+<p>The ERP exports on 5 October (<code>acme-invoice-lines-oct05.csv</code>, at 18:00 UTC). The current window now
+starts on 1 October:</p>
+<div class="highlight"><pre><span></span><code>$ lm entity get DeskFamilyQuarter
+FAMILLE      POLE          TRIMESTRE_CA_CURRENT  TRIMESTRE_CA_PREVIOUS  TRIMESTRE_CROISSANCE_CA  TRIMESTRE_CURRENT_START  TRIMESTRE_CURRENT_END  TRIMESTRE_DAYS  ECART_CA  _CONFLICTS
+Filtration   Fluides       0                     0                                               2026-10-01               2026-10-05             4               0         {}
+Hydraulique  Fluides       400                   0                                               2026-10-01               2026-10-05             4               400       {}
+Pneumatique  Fluides       0                     0                                               2026-10-01               2026-10-05             4               0         {}
+Roulements   Transmission  0                     0                                               2026-10-01               2026-10-05             4               0         {}
+$ lm inbox
+ID  WHEN      PROCESS                 MESSAGE                                                                  ENTITY_KEY
+12  just now  family-quarter-decline  Roulements (pôle Transmission) : trimestre à date -27 %, -730 € d'écart  Roulements
+</code></pre></div>
+<ul>
+<li>With <code>roll: rearm</code>, every family starts again outside, without a decision. Both processes read
+  every row of the entity again.</li>
+<li>4 complete days: <code>trimestre_days&gt;=20</code> is false. Nothing decides.</li>
+<li>Decision 12 stays open. A roll closes and acks nothing: the inbox is human work.</li>
+</ul>
+<p>The ERP exports again on 25 October:</p>
+<div class="highlight"><pre><span></span><code>$ lm inbox
+ID  WHEN      PROCESS                  MESSAGE                                                                            ENTITY_KEY
+21  just now  family-quarter-decline   Filtration (pôle Fluides) : trimestre à date -13.8 %, -110 € d'écart               Filtration
+20  just now  family-quarter-decline   Roulements (pôle Transmission) : trimestre à date -39.1 %, -450 € d'écart          Roulements
+19  just now  family-nothing-invoiced  Pneumatique (pôle Fluides) : rien facturé depuis le 2026-10-01, 24 jours complets  Pneumatique
+12  just now  family-quarter-decline   Roulements (pôle Transmission) : trimestre à date -27 %, -730 € d'écart            Roulements
+$ lm inbox get 19
+DECISION   19 · family-nothing-invoiced · 2026-12-11 00:03 · open
+MESSAGE    Pneumatique (pôle Fluides) : rien facturé depuis le 2026-10-01, 24 jours complets
+KEY        Pneumatique
+JOINED     Trimestre à date par famille · result 5 · as of 2026-10-25 19:00
+           trimestre_ca_current: 0 EUR  (sum(greatest(montant_ht, 0)), by famille; over date_piece, the quarter to date (Europe/Paris): ca over the current window; current [2026-10-01, 2026-10-25), previous [2026-07-01, 2026-07-25), 24 complete days, coverage 2026-10-25T18:00:00Z)
+           trimestre_current_start: 2026-10-01  (over date_piece, the quarter to date against the previous quarter to the same day (Europe/Paris): the first day of the current window; current [2026-10-01, 2026-10-25), previous [2026-07-01, 2026-07-25), 24 complete days, coverage 2026-10-25T18:00:00Z)
+           trimestre_days: 24 days  (over date_piece, the quarter to date against the previous quarter to the same day (Europe/Paris): the complete days in the current window; current [2026-10-01, 2026-10-25), previous [2026-07-01, 2026-07-25), 24 complete days, coverage 2026-10-25T18:00:00Z)
+</code></pre></div>
+<ul>
+<li><strong>Roulements and Filtration</strong> are behind the same 24 days of the third quarter. Each decides
+  again, for this quarter. Decision 20 cites <code>[2026-10-01, 2026-10-25)</code>, decision 12
+  <code>[2026-07-01, 2026-08-11)</code>: the two quarters never merge.</li>
+<li><strong>Pneumatique</strong> has no group in this result either. Its row reads 0 over the quarter's 24 complete
+  days, and decides. The 0 is cited with its window, as a group's value is.</li>
+</ul>
+<h3 id="what-a-new-result-reads-again">What a new result reads again</h3>
+<ul>
+<li><strong>The rows of the groups whose figures changed,</strong> as for any <a href="#watch-its-rows-with-a-process">joined figure</a>.</li>
+<li><strong>Every row, at a new period,</strong> for a process under <code>rearm</code>: its first result reads every row again,
+  from the first.</li>
+<li><strong>Every row, when the new result can change the verdict of a row with no group:</strong> a column that
+  goes from empty to 0, <code>_days</code> or a side, on the period's first complete day. <code>trimestre_days&gt;=20</code>
+  changes its verdict when <code>_days</code> crosses 20, not at each result: on 25 October, from 4 to 24,
+  Pneumatique decides.</li>
+</ul>
+<p>A new period follows the metric's rules (<a href="../apps/metrics-periods/#rearm-or-continue"><code>rearm</code> or <code>continue</code></a>):</p>
+<ul>
+<li><code>roll: continue</code>: the state crosses the period. A family inside at the end of a quarter, and still
+  inside at the first result of the next, decides nothing.</li>
+<li>A process that reads two windows, of two metrics, rolls when either one starts a new period.</li>
+<li>A period moving back is no new period: the process starts again silently
+  (<a href="../apps/metrics-periods/#when-the-period-moves-back">When the period moves back</a>).</li>
+<li>A new definition of the metric starts every process on the entity again silently, at its first
+  result. So does an entity apply that changes its metric joins or its formulas.</li>
+</ul>
+<h3 id="refusals-of-a-window">Refusals of a window</h3>
+<p>A formula over two windows is refused. <code>93-refused-two-windows.yaml</code> divides the last complete month
+(<code>family_months</code>, <a href="../apps/metrics-periods/#complete-periods-and-span">Complete periods</a>) by the
+quarter to date. Each window has its own bounds: a figure across both would hold neither. Apply
+<code>family_months</code> first (<code>docs/apps/demo/metrics/81-family-months.yaml</code>), or the refusal is that it
+does not exist.</p>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f docs/apps/demo/entities/93-refused-two-windows.yaml
+Error: API error 400: formulas.part_du_mois.formula: it reads two windows, mois of family_months and trimestre of family_quarter; a formula reads one window at most
+</code></pre></div>
+<p>A process on the rows that reads a window and declares no <code>roll</code> is refused.
+<code>74-refused-row-no-roll.yaml</code> is <code>73-family-quarter-decline.yaml</code> without it:</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/74-refused-row-no-roll.yaml
+Error: API error 400: spec.roll is required: the Process reads trimestre_croissance_ca, joined from the periods entry trimestre of family_quarter; declare roll: rearm (a new period starts every subject outside) or roll: continue (the state crosses the period)
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Refused at apply, <code>400</code></th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lm entity apply</code></td>
+<td>a formula reads two windows, or a window and a figure of a metric that is no window: the quarter to date over the family's whole <code>ca</code></td>
+</tr>
+<tr>
+<td><code>lm process apply</code></td>
+<td>it reads a joined window, or a formula over one, in <code>when</code>, the message or <code>emit.fields</code>, without <code>roll</code>; or it declares <code>roll</code> and reads no window</td>
+</tr>
+</tbody>
+</table>
+<p>An entity apply is refused too, with <code>409</code>, when it would leave the <code>roll</code> of an enabled process wrong.
+A column the process reads becomes a window, directly or through a formula, and the process has no
+<code>roll</code>. Or the last window a process with <code>roll</code> reads goes. Nothing is applied. The refusal names
+the processes you see and the column. Disable the process, apply the entity, apply the process again
+with <code>roll</code> (or without it), then enable it. A process in a scope you do not hold refuses the apply
+too, without its name: an integrator who holds every scope of the entity's processes applies it. On a
+shared entity, another tenant's process never refuses the apply, and the answer does not mention it:
+the apply disables it, and that tenant reads why in <code>lm process list</code>. A disabled process never
+blocks an entity: enabling it is refused, <code>409</code>, until its <code>roll</code> fits.</p>
+<p><code>95-refused-family-without-window.yaml</code> is <code>92-family-quarter.yaml</code> without its join, applied while
+both processes are enabled. The refusal names each one:</p>
+<div class="highlight"><pre><span></span><code>$ lm entity apply -f docs/apps/demo/entities/95-refused-family-without-window.yaml
+Error: API error 409: entity DeskFamilyQuarter would leave the roll of a row process unfit: process family-nothing-invoiced declares a roll and would read no column of a periods entry; process family-quarter-decline declares a roll and would read no column of a periods entry — disable each, apply the entity, apply each again with roll (or without it where it reads no column of a periods entry), then enable it
+</code></pre></div>
+<h2 id="not-yet">Not yet</h2>
+<p>These do not read a metric's values yet:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A SearchIndex</td>
+<td>refused, naming the column and its metric</td>
+</tr>
+<tr>
+<td>A workflow on the entity's view</td>
+<td>refused when its status, key, order or due date is a joined column</td>
+</tr>
+<tr>
+<td>A metric over the entity</td>
+<td>the joined columns are not among its columns</td>
+</tr>
+<tr>
+<td>Another entity built on its view</td>
+<td>refused when it maps a joined column</td>
+</tr>
+<tr>
+<td>The entity's CSV snapshot (<code>lm entity export</code>)</td>
+<td>the joined columns are not written</td>
+</tr>
+</tbody>
+</table>
+<p>A <a href="#compose-a-figure-from-several-metrics">formula</a> follows the same limits: none of these reads it.</p>
+<p>The entity keeps that promise too. An entity apply is refused, with <code>409</code>, when it would make a
+column an enabled workflow watches (its status, key, order or due date) a joined column or a
+formula. Nothing is applied. The refusal names the workflows you see and the column. Keep the column
+as the entity's rows hold it, or disable or delete the workflow first. A workflow in a scope you do
+not hold refuses the apply too, without its name. On a shared entity, another tenant's workflow never
+refuses the apply: the apply disables it, and that tenant reads why in <code>lm workflow list</code>
+(<code>REASON</code>). A disabled workflow never blocks an entity: enabling it is refused, <code>409</code>, until it is
+applied again on a column the rows hold. The refusal names the entity, the workflow, the column and
+the metric:</p>
+<div class="highlight"><pre><span></span><code>entity &lt;Entity&gt; would make a column a workflow watches a figure computed elsewhere: workflow &lt;workflow&gt; watches '&lt;column&gt;', which it would join from metric &lt;metric&gt; — a workflow does not watch a metric's columns or a formula yet: keep the column as the entity's rows hold it, or disable or delete the workflow first
+</code></pre></div>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../entities-joins/">Entities — joins</a>: a lookup table.</li>
+<li><a href="../apps/metrics/#heavy-metrics">Metrics</a>: a stored metric, and when it is computed.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "toc.follow", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

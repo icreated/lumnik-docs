@@ -1,0 +1,10 @@
+# 69-refused-unit-brace.yaml — refused: a unit is a text, or one column in braces. Half a brace is neither.
+kind: Entity
+name: DeskBasinBadUnit
+match: [basin]
+scopes: [desk]
+columns:
+  free_chlorine: { unit: "{free_chlorine_unit", observed_at: measured_at }
+sources:
+  - table: t_acme_desk_basins
+    map: { basin: basin, free_chlorine: free_chlorine, free_chlorine_unit: free_chlorine_unit, measured_at: measured_at }

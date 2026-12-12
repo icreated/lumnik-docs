@@ -1,0 +1,26 @@
+# 70-open-decisions.yaml — a scope's open decisions, as one file, every morning at 06:00 UTC.
+#
+# The Processes are docs/apps/demo/processes/10-litige.yaml and 20-grosse-commande.yaml, both of scope desk.
+# Each file is named by its run's time: ${timestamp} is required, as two files never share a name.
+# The password's secret serves the Export's scope: lm secret scope PARTNER_SFTP_PASSWORD desk
+apiVersion: apps.lumnik.io/v1
+kind: Export
+metadata:
+  name: desk-open-decisions
+spec:
+  scope: desk
+  source:
+    decisions:
+      processes: [litige-ouvert, grosse-commande]
+  columns: [decision_id, occurred_at, process, subject, message]
+  format: { kind: csv }
+  mode: snapshot
+  schedule: "0 6 * * *"
+  destination:
+    kind: sftp
+    host: sftp.partner.example
+    port: 22
+    user: lumnik
+    path: /inbound/open-decisions-${timestamp}.csv
+    password_env: PARTNER_SFTP_PASSWORD
+    host_key_fingerprint: "SHA256:M0Is0aG8ubOr0cLpQs6QcDwVSxMkvmlfuW4K9Q6CJuc"

@@ -1,0 +1,19 @@
+# 82-basin-low-chlorine.yaml — tell the pool technician when a basin's free chlorine falls below the operator's minimum.
+#
+# Over the DeskBasin Entity (entities/99-basin.yaml): the decision carries each value it read with the unit and the
+# instant the Entity declares, and the date of the data it was read from.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: basin-low-chlorine
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_deskbasin
+  when:
+    - "free_chlorine<{chlorine_min}"
+  emit:
+    type: decision.basin-low-chlorine
+    key: basin
+    message: "Bassin {basin} : chlore libre {free_chlorine} {free_chlorine_unit}, sous le minimum {chlorine_min}"

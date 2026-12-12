@@ -1,0 +1,35 @@
+# 67-refused-customer-without-city.yaml — 10-customer.yaml with its `city` column taken out (icreated/lumnik#2412).
+#
+# Applied while 30-lyon-customer.yaml, which reads `city`, is enabled, it is refused (409): the process would
+# read an empty city on every row and never decide again. Nothing is applied.
+kind: Entity
+name: AcmeCustomer
+description: "A customer, fused from the ERP export and the CRM export."
+match: [code]
+scopes: [desk]
+columns:
+  code:
+    label: "Code client"
+  name:
+    label: "Raison sociale"
+  segment:
+    label: "Segment"
+    description: "Commercial segment."
+    values: [GOLD, SILVER, BRONZE]
+  credit_limit:
+    label: "Encours autorisé"
+    description: "Credit limit in euros."
+  email:
+    label: "Email"
+sources:
+  - table: t_acme_desk_erp
+    map:
+      code: code
+      name: name
+      segment: segment
+      credit_limit: credit_limit
+  - table: t_acme_desk_crm
+    map:
+      customer: code
+      company: name
+      email: email
