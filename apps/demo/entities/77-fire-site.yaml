@@ -1,0 +1,9 @@
+# 77-fire-site.yaml — one site of the fire panel: its gateway, the newest heartbeat heard through it, how long it may stay
+# unheard.
+kind: Entity
+name: FireSite
+match: [site]
+scopes: [fire]
+sources:
+  - table: t_acme_fire_sites
+    map: { site: site, label: label, gateway: gateway, newest_heartbeat: newest_heartbeat, dark_minutes: dark_minutes }

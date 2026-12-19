@@ -1,0 +1,23 @@
+# 87-cold-room-readings.yaml — the cold rooms' temperature: one line per reading, about every five minutes.
+#
+# Lands connector.t_acme_cold_room_temp: `measured_at` a timestamp (UTC), `temperature_c` a number. Read by
+# entities/83-cold-lot.yaml's span.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-cold-room-temp
+  connector_type: csv-file
+  scopes: [cold]
+
+spec:
+  transport:
+    kind: local
+    path: acme-cold/room-temp.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: measured_at, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: temperature_c, decimal-separator: "." }

@@ -1,0 +1,18 @@
+# The share of what each customer ordered that is still in progress (#2300): two metrics joined, one formula over them.
+# See docs/entities-metric-joins.md.
+kind: Entity
+name: CustomerOpenShare
+match: [code]
+scopes: [desk]                 # exactly the scope of each metric it joins
+sources:
+  - table: t_acme_desk_erp_typed
+    map: { code: code, name: name, credit_limit: credit_limit }
+joins:
+  - metric: open_by_customer   # what is still in progress
+    on: { code: code }
+    map: { open_amount: open_amount }
+  - metric: ordered_by_customer   # everything ordered
+    on: { code: code }
+    map: { ordered_amount: ordered_amount }
+formulas:                      # over the columns of this row only
+  part_en_cours: { formula: "round(open_amount / ordered_amount * 100, 1)", unit: "%" }

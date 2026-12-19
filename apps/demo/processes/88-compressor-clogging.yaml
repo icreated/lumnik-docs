@@ -1,0 +1,15 @@
+# 88-compressor-clogging.yaml — a filter clogging downstream: over its window, the pressure rose while the flow fell,
+# each past its register's limit. Decides when it happens, not once the levels have left their bounds.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: compressor-clogging
+spec:
+  scope: plant
+  on: { event: data.row.changed, table: connector.v_plantcompressor }
+  when: [ "pressure_rise>={rise_bar}", "flow_fall>={flow_drop}" ]
+  emit:
+    type: decision.compressor-clogging
+    key: asset
+    message: "{asset}: +{pressure_rise} bar and -{flow_fall} m3/h since {measured_at_before}"
+    fields: [pressure_bar, pressure_bar_before, flow_m3h, flow_m3h_before]

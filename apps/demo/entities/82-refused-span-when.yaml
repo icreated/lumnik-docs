@@ -1,0 +1,17 @@
+# 82-refused-span-when.yaml — refused: a span's condition compares a reading's column with a number or with a
+# column of the row written in braces; a bare name is neither.
+kind: Entity
+name: ColdLotUnbraced
+match: [lot]
+scopes: [cold]
+sources:
+  - table: t_acme_cold_lots
+    map: { lot: lot, asset: asset, loaded_at: loaded_at, max_c: max_c }
+spans:
+  exposed:
+    readings: t_acme_cold_room_temp
+    on: { asset: room }
+    at: measured_at
+    at_most: 15m
+    from: loaded_at
+    when: "temperature_c > max_c"

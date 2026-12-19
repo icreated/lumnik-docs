@@ -1,0 +1,18 @@
+# 65-refused-period.yaml — refused: orders_by_week (metrics/30-orders-by-week.yaml) groups by a period.
+#
+# Which week is the latest, a late correction, an empty week: watching a period is another question. The metric stays
+# valid; only this process is refused.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: weekly-orders
+spec:
+  scope: desk
+  on:
+    event: metric.published
+    metric: orders_by_week
+  when:
+    - weekly_amount > 5000
+  emit:
+    type: decision.weekly-orders
+    message: "Semaine {week} : {weekly_amount} €"

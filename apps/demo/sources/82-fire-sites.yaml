@@ -1,0 +1,24 @@
+# 82-fire-sites.yaml — the fire panel's sites: one line per site, its gateway, the newest heartbeat any of its detectors
+# sent through it, and how long a site may stay unheard.
+#
+# Lands connector.t_acme_fire_sites: `newest_heartbeat` a timestamp (UTC), `dark_minutes` a number. Read by
+# entities/77-fire-site.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-fire-sites
+  connector_type: csv-file
+  scopes: [fire]
+
+spec:
+  transport:
+    kind: local
+    path: acme-fire/sites.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: newest_heartbeat, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: dark_minutes, decimal-separator: "." }

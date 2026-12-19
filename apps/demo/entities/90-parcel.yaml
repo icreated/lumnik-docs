@@ -1,0 +1,9 @@
+# 90-parcel.yaml — a parcel and the loading it travels in, for the logistics scope.
+
+kind: Entity
+name: Parcel
+scopes: [logistics]
+match: [parcel_no]
+sources:
+  - table: t_acme_desk_parcels
+    map: { parcel_no: parcel_no, loading_no: loading_no, weight_kg: weight_kg, consignee: consignee }

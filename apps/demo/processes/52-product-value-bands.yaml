@@ -1,0 +1,25 @@
+# 52-product-value-bands.yaml — a table of bands on a metric: one decision when a product changes band, either way.
+#
+# Over metrics/60-product-value.yaml: each product's ordered value. The bands are read highest first; the metric's
+# group (the product) is the subject, so there is no emit.key. descent: decide: a product that falls into a lower band,
+# or out of every band, decides too, with that band's sentence or the default's.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: product-value-bands
+spec:
+  scope: desk
+  on:
+    event: metric.published
+    metric: product_value
+  bands:                         # highest first
+    - name: gros
+      when: [order_value>=3000]
+      message: "{code} passe parmi les gros produits — {order_value} € commandés"
+    - name: moyen
+      when: [order_value>=1000]
+      message: "{code} passe parmi les produits moyens — {order_value} € commandés"
+  default: { name: petit, message: "{code} redescend parmi les petits produits — {order_value} € commandés" }
+  descent: decide
+  emit:
+    type: decision.product-value-bands

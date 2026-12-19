@@ -1,0 +1,18 @@
+# 71-refused-no-roll.yaml — refused: it reads a period's columns and does not say what a new period does.
+#
+# 70-quarter-decline.yaml without `roll:`. There is no default: rearm or continue is a business choice.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: quarter-decline-no-roll
+spec:
+  scope: desk
+  on:
+    event: metric.published
+    metric: family_quarter
+  when:
+    - trimestre_croissance_ca<-10
+    - trimestre_days>=20
+  emit:
+    type: decision.quarter-decline-no-roll
+    message: "{famille} : trimestre à date {trimestre_croissance_ca} %"

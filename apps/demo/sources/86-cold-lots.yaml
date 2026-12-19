@@ -1,0 +1,26 @@
+# 86-cold-lots.yaml — the lots of the cold store: where each one is, since when, until when, and what its product bears.
+#
+# Lands connector.t_acme_cold_lots: `loaded_at` and `unloaded_at` timestamps (UTC, empty while the lot is still in),
+# `max_c` the product's maximum and `tolerance_minutes` how long above it the product tolerates. Read by
+# entities/83-cold-lot.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-cold-lots
+  connector_type: csv-file
+  scopes: [cold]
+
+spec:
+  transport:
+    kind: local
+    path: acme-cold/lots.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: loaded_at, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-date: { column: unloaded_at, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: max_c, decimal-separator: "." }
+      - parse-number: { column: tolerance_minutes, decimal-separator: "." }

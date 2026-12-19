@@ -1,0 +1,20 @@
+# 74-orders-season.yaml — the XYZ class read over a season: the weeks of July to September of each year.
+#
+# Over the typed orders (entities/56-order.yaml), as 71-orders-xyz.yaml. `season: { from: 7, to: 9 }` keeps the weeks
+# whose Thursday falls in July, August or September; `horizon: 9` counts those weeks only. Read in December, the
+# series is still the summer's: the autumn's empty weeks are never in it.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: demand_season
+spec:
+  scope: desk
+  title: Régularité de la demande sur la saison
+  materialize: true
+  source:
+    entity: DeskOrder
+  by: [code]
+  measures:
+    order_value: { sum: amount, unit: EUR }
+  over_time:
+    xyz: { preset: xyz, of: order_value, period: { week: ordered_on }, horizon: 9, season: { from: 7, to: 9 } }

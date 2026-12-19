@@ -1,0 +1,29 @@
+# 93-accounting-open-items.yaml — the accounting export of open receivables, due every morning by 07:00 in Paris:
+# what metrics/86-overdue-share.yaml measures and vitals/10-overdue-share.yaml judges (docs/apps/lux.md).
+#
+# `amount` and `days_overdue` are read as numbers. One fixed file, written again by the accounting system each
+# morning: each run replaces the rows, and the file's time is the time of its data. `expects` says when it is due: a
+# missed deadline opens a decision in the inbox.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: accounting
+  connector_type: csv-file
+  scopes: [finance]
+
+spec:
+  transport:
+    kind: local
+    path: accounting/open-items.csv
+  parser:
+    has_header: true
+  after_process: none
+  expects:
+    every: day
+    by: "07:00"
+    zone: Europe/Paris
+  mapping:
+    cell:
+      - parse-number: { column: amount, decimal-separator: "." }
+      - parse-number: { column: days_overdue, decimal-separator: "." }

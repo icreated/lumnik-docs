@@ -1,0 +1,24 @@
+# 89-compressor.yaml — one compressor: its register's limits, its latest telemetry, and the packet taken its
+# window before it.
+#
+# `previous` keeps, beside the latest packet, the one measured `window_minutes` before it or earlier: each column the
+# source maps, again, as `<column>_before`. The formulas say how the pressure rose and the flow fell.
+kind: Entity
+name: PlantCompressor
+match: [asset]
+scopes: [plant]
+columns:
+  pressure_bar: { unit: bar, observed_at: measured_at }
+  flow_m3h: { unit: "m3/h", observed_at: measured_at }
+  rise_bar: { unit: bar }
+  flow_drop: { unit: "m3/h" }
+sources:
+  - table: t_acme_plant_compressors
+    map: { asset: asset, window_minutes: window_minutes, rise_bar: rise_bar, flow_drop: flow_drop }
+  - table: t_acme_plant_telemetry
+    latest_by: measured_at
+    previous: "{window_minutes}m"
+    map: { asset: asset, pressure_bar: pressure_bar, flow_m3h: flow_m3h, measured_at: measured_at }
+formulas:
+  pressure_rise: { formula: "pressure_bar - pressure_bar_before", unit: bar }
+  flow_fall: { formula: "flow_m3h_before - flow_m3h", unit: "m3/h" }

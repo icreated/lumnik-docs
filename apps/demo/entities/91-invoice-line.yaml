@@ -1,0 +1,11 @@
+# 91-invoice-line.yaml — the desk's invoice lines, typed: what metrics/80-family-quarter.yaml compares quarter by quarter.
+#
+# Over the typed source (sources/97-invoice-lines.yaml). `zone: Europe/Paris`: a period's days are the business's.
+kind: Entity
+name: DeskInvoiceLine
+match: [ligne]
+scopes: [desk]
+zone: Europe/Paris
+sources:
+  - table: t_acme_desk_invoice_lines
+    map: { ligne: ligne, famille: famille, date_piece: date_piece, montant_ht: montant_ht, cout_ht: cout_ht }

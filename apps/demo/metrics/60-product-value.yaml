@@ -1,0 +1,20 @@
+# 60-product-value.yaml — the products' ordered value, computed after every run, for the processes that watch it.
+#
+# Over the typed orders (entities/56-order.yaml), one row per product code, its ABC class among the others.
+# `materialize: true`: the hub stores each new result, so a Process can be told when a product enters a class
+# (processes/50-product-enters-a.yaml) or crosses a value (processes/51-product-over-4500.yaml).
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: product_value
+spec:
+  scope: desk
+  title: Valeur commandée par produit (suivie)
+  source:
+    entity: DeskOrder
+  materialize: true
+  by: [code]
+  measures:
+    order_value: { sum: amount, unit: EUR }
+  across:
+    abc_class: { preset: abc, of: order_value }

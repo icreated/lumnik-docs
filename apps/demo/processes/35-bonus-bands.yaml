@@ -1,0 +1,23 @@
+# 35-bonus-bands.yaml — one decision when a salesperson enters a bonus band, for the band entered.
+#
+# Over the DeskSalesperson Entity (entities/96-salesperson.yaml). The bands are read highest first: a salesperson below
+# both who reaches palier-2 decides once, as palier-2. A descent stays silent (descent: silent).
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: bonus-commercial
+spec:
+  scope: desk
+  on: { event: data.row.changed, table: connector.v_desksalesperson }
+  bands:                         # highest first
+    - name: palier-2
+      when: [ca>=120000, taux_marge>=25, taux_avoirs<=3, taux_encaisse>=90]
+      message: "{commercial} entre au palier 2 (2 %) — CA {ca} €, encaissé {taux_encaisse} %"
+    - name: palier-1
+      when: [ca>=80000, taux_marge>=22, taux_avoirs<=5, taux_encaisse>=70]
+      message: "{commercial} entre au palier 1 (1 %) — CA {ca} €, encaissé {taux_encaisse} %"
+  default: { name: hors-palier, message: "{commercial} sort des paliers" }
+  descent: silent                # or decide
+  emit:
+    type: decision.bonus-commercial
+    key: commercial

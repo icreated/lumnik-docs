@@ -1,0 +1,24 @@
+# 84-fire-zones.yaml — the fire panel's zones: one line per zone, its site, the oldest heartbeat of its detectors and their
+# period.
+#
+# Lands connector.t_acme_fire_zones: `oldest_heartbeat` a timestamp (UTC), `heartbeat_minutes` a number. Read by
+# entities/78-fire-zone.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-fire-zones
+  connector_type: csv-file
+  scopes: [fire]
+
+spec:
+  transport:
+    kind: local
+    path: acme-fire/zones.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: oldest_heartbeat, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: heartbeat_minutes, decimal-separator: "." }

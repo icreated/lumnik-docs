@@ -1,0 +1,17 @@
+# 97-purchase-lead-time.yaml — the buyers' purchase lines with their lead time in days: what the chat averages.
+#
+# Over the typed source (sources/99-purchase-lines.yaml), as entities/94-purchase-line.yaml. `delai_livraison` is the
+# days from the order to the reception, in Paris: a reception time is read as its day there. An undelivered line has
+# none. See docs/entities.md#a-delay-in-days-durations.
+kind: Entity
+name: BuyLeadTime
+match: [ligne]
+scopes: [buy]
+zone: Europe/Paris
+sources:
+  - table: t_acme_buy_purchase_lines
+    map: { ligne: ligne, fournisseur: fournisseur, commande_le: commande_le, promis_le: promis_le, recu_le: recu_le }
+columns:
+  delai_livraison: { label: Délai de livraison, description: jours entre la commande et la réception }
+durations:
+  delai_livraison: { from: commande_le, to: recu_le }
