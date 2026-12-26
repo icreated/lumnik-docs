@@ -1,0 +1,15 @@
+# 84-meeting-stale-air.yaml — a meeting whose room's latest reading is above 1000 ppm: one decision per meeting, when it
+# enters. The CO₂ is DeskRoom's (entities/85-room.yaml), joined by entities/87-meeting.yaml: a new reading of the room
+# re-evaluates every meeting booked in it.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: meeting-stale-air
+spec:
+  scope: desk
+  on: { event: data.row.changed, table: connector.v_deskmeeting }
+  when: [ "co2_ppm>1000" ]
+  emit:
+    type: decision.meeting-stale-air
+    key: meeting
+    message: "{meeting} ({organiser}) in {room}: CO₂ {co2_ppm} ppm, measured {measured_at}"

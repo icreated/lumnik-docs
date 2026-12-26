@@ -1,0 +1,5217 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Defrost the enterprise — deploy the hub, connect a legacy source, ask your data.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.lumnik.io/units/">
+      
+      
+        <link rel="prev" href="../entities-types/">
+      
+      
+        <link rel="next" href="../entities-joins/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Units - lumnik</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Archivo:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Archivo";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/lumnik.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  <!-- Umami (cloud, EU) — cookieless, no personal data, so no consent banner is
+       needed. data-domains pins tracking to the production host: local
+       `make docs-serve` and preview builds never pollute the stats. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="9873b20a-dda6-4f45-8692-eff3bf16fbee"
+          data-domains="docs.lumnik.io"></script>
+
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#units" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="lumnik" class="md-header__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            lumnik
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Units
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="lumnik" class="md-nav__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    lumnik
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../parcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guided path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy lumnik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/other-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other first sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The WOW
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understand
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The two editions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik breathes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connectors
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connectors
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSV & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files (SFTP/S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/csv-quick-look/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One file, one command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JDBC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/jdbc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/jdbc/oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/rest/pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/rest/demo-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/graphql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/soap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kafka
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kafka/when-the-topic-misbehaves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When the topic misbehaves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kafka/demo-broker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repair the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/transformers-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/kotlin-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kotlin hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transparency/ingestion-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-hub-does-with-a-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the hub does with a unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-hub-converts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the hub converts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the hub converts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-measure-in-another-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A measure in another unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-units-the-hub-knows-that-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two units the hub knows, that differ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two units the hub knows, that differ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#change-a-columns-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change a column's unit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Change a column&#39;s unit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-column-joined-from-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A column joined from a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-process-watching-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Process watching a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-hub-warns-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the hub warns about
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the hub warns about">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-measure-in-a-unit-the-hub-does-not-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A measure in a unit the hub does not know
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-unit-read-from-each-row-and-held-to-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A unit read from each row, and held to none
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-sum-of-temperatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A sum of temperatures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-columns-of-units-the-hub-does-not-know-in-one-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two columns of units the hub does not know, in one condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-vital-read-in-a-unit-the-hub-cannot-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A vital read in a unit the hub cannot judge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-unit-written-for-a-column-joined-from-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A unit written for a column joined from a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-warnings-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the warnings show
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-tenant-reads-figures-kind-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a tenant reads figures — kind: Units
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How a tenant reads figures — kind: Units">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-system-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a system shows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-figures-are-shown-converted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where figures are shown converted
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where figures are shown converted">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-tenants-own-units-specunits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A tenant's own units — spec.units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-are-exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names are exact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-units-the-hub-knows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The units the hub knows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-currencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several currencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-out-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left out on purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities-metric-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join a metric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entities-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/search-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Declare an index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/querying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI & TUI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI & TUI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/lm-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/tui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The TUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integration-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask your data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ask your data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transparency/ask-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When Ask refuses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transparency/ask-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The rules, in detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models & providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apps (the ladder)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apps (the ladder)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Views — see
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — count
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-across/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — position among peers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-over-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a measure over time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a period that follows the calendar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/metrics-durations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a delay in days
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/lux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vitals and Lux — trust a figure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/processes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — react
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Periods — close
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows — declare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/proposal-dossier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal dossiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inbox — decide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/exports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — managed runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/pwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PWA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apps/demo-desk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo desk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs — the roads out
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../choosing-what-your-hub-offers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing what your hub offers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/role-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles & permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/identity-admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tenants, users & scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/rls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RLS & database roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/byo-idp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bring your own IdP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/scim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SCIM deprovisioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/offboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offboarding the integrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/echoed-credentials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credentials a source writes back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/outbound-addresses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where the hub connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/gdpr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GDPR & personal data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting, by symptom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnosing a failed run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading the logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/oncall-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On-call runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/dead-letters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event dead letters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/rate-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sizing & load tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/test-the-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test the API (Postman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/analyze-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze the database directly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-console-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connectors/jdbc/writing-a-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a JDBC provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../where-lumnik-stands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where lumnik stands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture — the why
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reversibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reversibility & exit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-hub-does-with-a-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the hub does with a unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-hub-converts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the hub converts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the hub converts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-measure-in-another-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A measure in another unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-units-the-hub-knows-that-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two units the hub knows, that differ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Two units the hub knows, that differ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#change-a-columns-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change a column's unit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Change a column&#39;s unit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-column-joined-from-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A column joined from a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-process-watching-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Process watching a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-hub-warns-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the hub warns about
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the hub warns about">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-measure-in-a-unit-the-hub-does-not-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A measure in a unit the hub does not know
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-unit-read-from-each-row-and-held-to-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A unit read from each row, and held to none
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-sum-of-temperatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A sum of temperatures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-columns-of-units-the-hub-does-not-know-in-one-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two columns of units the hub does not know, in one condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-vital-read-in-a-unit-the-hub-cannot-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A vital read in a unit the hub cannot judge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-unit-written-for-a-column-joined-from-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A unit written for a column joined from a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-warnings-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the warnings show
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-tenant-reads-figures-kind-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a tenant reads figures — kind: Units
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How a tenant reads figures — kind: Units">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-system-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a system shows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-figures-are-shown-converted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where figures are shown converted
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where figures are shown converted">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-tenants-own-units-specunits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A tenant's own units — spec.units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-are-exact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names are exact
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-units-the-hub-knows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The units the hub knows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-currencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several currencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#left-out-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Left out on purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="units">Units</h1>
+<blockquote>
+<p>A number means little without its unit. The hub knows a list of units. It recognises them,
+says when one looks mistyped or can be read two ways, and says when a unit contradicts what
+reads it. It converts where a manifest says a unit changes: an Entity, where each source says
+the unit it writes; a metric measure, which says the unit of its figure; an Export column, in
+the unit its receiver expects. A tenant's display shows figures in other units, and stores
+nothing.</p>
+</blockquote>
+<h2 id="what-the-hub-does-with-a-unit">What the hub does with a unit</h2>
+<p>These units are looked up in the list below when a manifest is applied:</p>
+<ul>
+<li>the <code>unit</code> of an Entity column;</li>
+<li>the <code>unit</code> of an Entity formula;</li>
+<li>the <code>unit</code> of a Metric measure;</li>
+<li>the <code>unit</code> of a <code>periods</code> formula.</li>
+</ul>
+<p>What happens next:</p>
+<ul>
+<li><strong>The unit is stored as written.</strong> <code>m3/h</code> stays <code>m3/h</code>.</li>
+<li><strong>Two units are compared by their meaning.</strong> <code>m3/h</code> and <code>m³/h</code> are one unit, so are <code>€</code> and
+  <code>EUR</code>, <code>u</code> and <code>pièces</code>, <code>jours</code> and <code>d</code>. A formula may add <code>m3/h</code> to <code>m³/h</code>. A near miss is
+  not its unit: <code>Kg</code> is not <code>kg</code>.</li>
+<li><strong>A near miss is warned about.</strong> For example <code>Kg</code> instead of <code>kg</code>, or <code>M3/h</code> instead of <code>m³/h</code>.
+  A space that does not show as one (a no-break one, two in a row, one at an edge) adds « (mind
+  the spaces) »: <code>kg</code> is <code>kg</code> but for its space.</li>
+<li><strong>A symbol that reads several ways is warned about, in any case.</strong> For example <code>gal</code>, <code>Gal</code> or
+  <code>GAL</code>: a US or a UK gallon. <code>Kb</code> and <code>KB</code> read as <code>kb</code>: a kilobyte or a kilobit.</li>
+<li><strong>Case tells milli from mega, so there the hub suggests nothing.</strong> It names the readings
+  instead: <code>mw</code> reads « MW or mW », <code>MG/L</code> « mg/L or Mg/L ». A suggestion would be 10⁶ to 10⁹
+  times off once followed. One letter gets no suggestion either: <code>T</code> is a tesla, <code>k</code> a
+  thousand.</li>
+<li><strong>A warning never refuses the manifest.</strong> The apply is done, and <code>lm</code> exits with 0.</li>
+<li><strong>A unit the hub does not know says nothing.</strong> For example <code>lots</code> or <code>pièces/semaine</code>. It is
+  legitimate: it is compared as written, and never converted.</li>
+<li><strong>A unit read from the row</strong> (<code>unit: "{column}"</code>) says nothing either. The column's name is
+  no unit, and the values it holds are not read at apply.</li>
+</ul>
+<p>Each warning is printed on its own <code>warning:</code> line, on stderr. It names the manifest's key, then
+what the hub read:</p>
+<div class="highlight"><pre><span></span><code>warning: spec.measures.weight.unit: unit "Kg" is not one the hub knows; did you mean "kg"? It is compared as written and will never be converted.
+</code></pre></div>
+<p>Fix the unit in the manifest and apply it again: the warning is gone.</p>
+<h2 id="what-the-hub-converts">What the hub converts</h2>
+<p>An Entity's source may say the unit it writes each column in. The Entity's view then converts
+that source's value into the column's unit, before it fuses the sources:</p>
+<ul>
+<li>One source weighs in <code>lb</code>, another in <code>kg</code>: the view holds <code>kg</code>, whichever source a row comes
+  from (<a href="../entities/#two-sources-two-units-units">Two sources, two units</a>).</li>
+<li>A sensor gives its unit in each row: the view reads that unit, row by row.</li>
+<li>A quantity typed with its unit in one cell, <code>12,5 kg</code>: split it at the door with
+  <a href="../connectors/transformers/#parse-quantity-a-number-and-its-unit-in-one-cell-125-kg"><code>parse-quantity</code></a>,
+  then the view reads the unit column row by row. No script.</li>
+<li>Everything that reads the view reads one unit per column: the fusion and <code>_conflicts</code>, a
+  reading before (<code>previous</code>), a formula, a metric, a process, the chat.</li>
+<li>The source table keeps what the source wrote. Only the view converts.</li>
+<li>The view does not round the converted value: <code>150 lb</code> is <code>68.0388555 kg</code>. A display rounds
+  it.</li>
+</ul>
+<h3 id="a-measure-in-another-unit">A measure in another unit</h3>
+<p>A Metric measure's <code>unit</code> is the unit of its figure. When its column holds another unit of the
+same kind, the hub converts the figure:</p>
+<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">measures</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tonnes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> sum</span><span class="p">:</span><span class="w"> </span><span class="nv">weight</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">t</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">     </span><span class="c1"># weight holds kg: 1500 + 500 kg is 2 t</span>
+<span class="w">    </span><span class="nt">warmth</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> avg</span><span class="p">:</span><span class="w"> </span><span class="nv">temp</span><span class="p p-Indicator">,</span><span class="nt"> unit</span><span class="p">:</span><span class="w"> </span><span class="nv">°F</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">      </span><span class="c1"># temp holds °C: 25 °C on average is 77 °F</span>
+</code></pre></div>
+<ul>
+<li><strong>The result is converted, not the column.</strong> The expression is computed in the column's unit,
+  then its result is converted. A number written in the expression is in the column's unit, as in
+  a <code>where</code> and a Process threshold.</li>
+<li><strong><code>sum</code>, <code>avg</code>, <code>min</code> and <code>max</code> convert,</strong> a temperature's offset included.</li>
+<li><strong>A <code>sum</code> of temperatures does not.</strong> <code>°C</code> and <code>°F</code> do not start at the same zero, so a sum in
+  one is no sum in the other.</li>
+<li><strong>A unit read from each row</strong> (<code>unit: "{column}"</code>) converts when a <code>where</code> holds it to one unit
+  the hub knows.</li>
+<li><strong>An expression with arithmetic</strong> (<code>weight * price</code>, <code>weight * 0.001</code>) holds no unit the hub
+  can read. The measure's unit is taken as written: that is how a formula converts by hand.</li>
+<li><strong>Its definition says so:</strong> <code>sum(weight) converted from kg to t</code>. That is what the chat cites,
+  and what a Process watching the metric compares: a figure a unit moved starts a new baseline.</li>
+</ul>
+<p>An Export may convert a column into the unit its receiver expects
+(<a href="../apps/exports/#in-its-receivers-unit">In its receiver's unit</a>). A Process and a Vital convert
+nothing: they read the unit of what they compare, and warn when theirs contradicts it.</p>
+<h2 id="two-units-the-hub-knows-that-differ">Two units the hub knows, that differ</h2>
+<p>A Process and a Vital compare numbers as they are. So when two units the hub knows differ — <code>t</code> and
+<code>kg</code>, <code>°F</code> and <code>°C</code>, <code>USD</code> and <code>EUR</code> — they would judge one unit under another's label. A metric
+measure converts, unless the two units do not convert into each other. The hub does not let any of
+them serve a figure under the wrong label:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Metric measure declares a known unit that its column's unit does not convert into: another kind, another currency, or a temperature under a <code>sum</code></td>
+<td>the metric is stored <strong>invalid</strong>, served by nothing, until they agree</td>
+</tr>
+<tr>
+<td>A Process condition compares two columns of known, different units</td>
+<td>the apply is <strong>refused</strong></td>
+</tr>
+<tr>
+<td>A Vital's <code>spec.unit</code> is a known unit its measure does not hold</td>
+<td>the apply is <strong>refused</strong>; a stored vital whose metric moved reads « the rule no longer fits »</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>Error: API error 400: when: 'temp_c&gt;{temp_f}' compares temp_c (°C) with temp_f (°F); the hub converts no condition: compare two columns of one unit
+</code></pre></div>
+<p>A metric that waits says why in its answer:</p>
+<div class="highlight"><pre><span></span><code>Applied metric "stock" (definition version 2), stored invalid: spec.measures.length.unit: the measure declares m, and its column weight holds kg — kg is a mass and m a length: one cannot become the other; the metric waits, invalid, until they agree
+</code></pre></div>
+<h3 id="change-a-columns-unit">Change a column's unit</h3>
+<p>A metric keeps the unit it declares. When its column moves from <code>kg</code> to <code>t</code>, a metric in <code>kg</code> stays
+valid: the hub now converts its figure from <code>t</code>. Nothing to apply again, and a Vital on it keeps
+its thresholds in <code>kg</code>.</p>
+<p>A metric whose two units do not convert into each other is not refused: it waits, invalid. That is
+how a column moves from <code>EUR</code> to <code>USD</code> without a figure in one currency ever served under the other.
+The two applies may come in either order:</p>
+<ul>
+<li><strong>The metric first.</strong> Apply it in <code>USD</code>. Its answer says <code>status: invalid</code> and why: « the measure
+  declares USD, and its column amount holds EUR — EUR and USD are two currencies ». Nothing serves
+  it. Then apply the Entity in <code>USD</code>: its apply compiles the metric, valid.</li>
+<li><strong>The Entity first.</strong> Apply it in <code>USD</code>. The metrics over it still in <code>EUR</code> turn invalid, with the
+  reason, whatever tenant owns them. Then apply each metric in <code>USD</code>: valid.</li>
+</ul>
+<p>Between the two applies, a Vital on that metric reads <code>unknown</code>: no figure is known.
+Once the metric is valid in <code>USD</code>, the Vital still reads <code>unknown</code> (<code>policy.invalid</code>): its
+thresholds were written in <code>EUR</code>. Apply it again with thresholds in <code>USD</code>.</p>
+<p>A metric an Entity joins waits the same way. Between the two applies, the Entity reads nothing from
+it, whichever comes first, and its own apply is refused with the metric's reason.</p>
+<p>A Process's thresholds carry no unit: <code>montant &gt; 100</code> was written in the unit <code>montant</code> held when
+the Process was applied. The hub records it then, for every column its conditions compare. A
+formula's <code>unit</code> counts as a column's.</p>
+<ul>
+<li><strong>An enabled Process of your tenant</strong> compares the column: the Entity's apply is refused, 409,
+  and names it. Disable it, apply the Entity, apply the Process again with its thresholds in the
+  new unit, then enable it.</li>
+<li><strong>A Process disabled before the change</strong> is refused at its enable, until it is applied again.</li>
+<li><strong>Another tenant's Process, on a shared Entity:</strong> the hub's apply disables it, and its tenant
+  reads why in <code>lm process list</code>.</li>
+<li><strong>Another name of the same unit</strong> (<code>lb</code> and <code>lbs</code>), or a unit given to a column that had none,
+  changes nothing. Changing that unit afterwards does.</li>
+<li><strong>Two columns compared with each other</strong> (<code>poids &gt; {poids_max}</code>) that move together, from kg to
+  t, change nothing: the Process holds no number in either unit.</li>
+<li><strong>A Process applied by an earlier version of the hub</strong> recorded nothing. The Entity's apply still
+  judges it if it is enabled; once disabled, its enable is not judged. Apply it again to record its
+  units.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Error: API error 409: entity PraLecture would change the unit of a column a row process compares: process pra-window compares montant: written against EUR, now USD — disable it, apply the entity, apply it again with its thresholds in the new unit, then enable it
+</code></pre></div>
+<p>An Export delivering or filtering on the column is suspended, whichever tenant's: nothing more
+reaches its receiver until the Export is applied again
+(<a href="../apps/exports/#when-a-unit-changes-under-it">When a unit changes under it</a>).</p>
+<h4 id="a-column-joined-from-a-metric">A column joined from a metric</h4>
+<p>A column an Entity joins from a metric (<code>joins:</code>) holds the unit of its measure. A Process
+comparing it records that unit. A condition comparing it with another column is judged by it.</p>
+<ul>
+<li><strong>The metric applied again with that measure in another unit</strong> is judged as an Entity's apply
+  is. An enabled Process of your tenant refuses it, 409, and is named. Disable it, apply the
+  metric, apply the Process again with its thresholds in the new unit, then enable it.</li>
+<li><strong>A disabled Process</strong> is refused at its enable, until it is applied again.</li>
+<li><strong>Another tenant's Process, on a shared metric:</strong> the hub's apply disables it, and its tenant
+  reads why in <code>lm process list</code>.</li>
+<li><strong>The Entity joining that column from another measure</strong> moves its unit too: the Entity's apply
+  is judged the same way.</li>
+<li><strong>A Process applied by an earlier version of the hub</strong> recorded no unit for a joined column. The
+  metric's apply judges it against the definition it replaces, and records that unit.</li>
+<li><strong>An Export delivering or filtering on the column</strong> is suspended by the metric's apply, whichever
+  tenant's, as by an Entity's.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Error: API error 409: metric pra_echu would change the unit of a column a row process compares: process pra-window compares echu: written against EUR, now USD — disable it, apply the metric, apply it again with its thresholds in the new unit, then enable it
+</code></pre></div>
+<h4 id="a-process-watching-a-metric">A Process watching a metric</h4>
+<p>A Process watching a metric compares a measure the same way. Its apply records the unit of each
+measure its conditions compare.</p>
+<ul>
+<li><strong>The metric applied again with that measure in another unit:</strong> the Process's next evaluation
+  suspends it, and <code>lm process list</code> says why. A period of that metric is not captured either: the
+  capture names the Process.</li>
+<li><strong>Apply the Process again with its thresholds in the new unit:</strong> it watches again at once, from a
+  new baseline. It never compares figures across the two units.</li>
+<li><strong>Nothing moves</strong> for another name of the same unit (<code>u</code> and <code>pcs</code>), for a unit given to a measure
+  that had none (it is recorded then), or for a Process applied by an earlier version of the hub,
+  which recorded nothing.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>spec.on.metric: watch2212 changed the unit of a column the Process compares: stock: written against u, now kg — apply the Process again with its thresholds in the new unit
+</code></pre></div>
+<h2 id="what-the-hub-warns-about">What the hub warns about</h2>
+<p>The hub reads the units it knows against what reads them, and warns about what it can see but not
+judge. A warning never refuses: the apply is done. Each warning names the manifest's key, says what
+the hub does, and the gesture that fixes it. The hub sees only the units that are declared: a
+column with no <code>unit</code> says nothing.</p>
+<h3 id="a-measure-in-a-unit-the-hub-does-not-know">A measure in a unit the hub does not know</h3>
+<p>A measure declares <code>u</code>, and its column holds <code>lots</code>: two names the hub cannot compare. The warning
+names both. Declare the measure in its column's unit if they are one thing.</p>
+<h3 id="a-unit-read-from-each-row-and-held-to-none">A unit read from each row, and held to none</h3>
+<p>The column's unit is <code>unit: "{column}"</code>: each row says its own. A <code>sum</code>, an <code>avg</code>, a <code>min</code> or a
+<code>max</code> over it then mixes the units:</p>
+<div class="highlight"><pre><span></span><code>warning: spec.measures.c.sum: chlore's unit is read from each row (chlore_unite), and a sum adds the numbers whatever their unit. Pin it with where: [chlore_unite=…], or add chlore_unite to by. Or let the Entity convert it: one unit in columns.chlore.unit, each source's in its units.
+</code></pre></div>
+<p>Hold the unit to one value with <code>where: [chlore_unite=mg/L]</code>, on the metric or on the measure.
+Or group by it, <code>by: [chlore_unite]</code>: each group then has one unit.</p>
+<p>A unit the hub knows that you hold it to is then the figure's unit, and the rules above judge it.
+With <code>where: [chlore_unite=g/L]</code> and <code>unit: mg/L</code>, the metric converts its figure from <code>g/L</code> to
+<code>mg/L</code>. A Process condition
+<code>free_chlorine_unit=g/L</code> beside <code>free_chlorine&lt;{chlorine_min}</code> (mg/L) is refused. A value the hub
+does not know, such as a code as your ERP writes it, only holds the unit to one value.</p>
+<p>A Process condition reads the column the same way:</p>
+<div class="highlight"><pre><span></span><code>warning: when: 'free_chlorine&lt;{chlorine_min}' compares free_chlorine as a number, whatever its unit, read from each row (free_chlorine_unit). Add the condition free_chlorine_unit=mg/L. Or let the Entity convert it: one unit in columns.free_chlorine.unit, each source's in its units.
+</code></pre></div>
+<p>The warning names the other side's unit when it declares one, here <code>chlorine_min</code> in <code>mg/L</code>. Add
+the condition to the same <code>when</code>. The Process then judges the readings in <code>mg/L</code> only. A reading
+in another unit is not judged by it.</p>
+<h3 id="a-sum-of-temperatures">A sum of temperatures</h3>
+<p><code>°C</code> and <code>°F</code> read a temperature, and <code>0 °C</code> is not « no temperature ». A <code>sum</code> of readings means
+nothing. <code>K</code> starts at absolute zero, so the hub says nothing of it:</p>
+<div class="highlight"><pre><span></span><code>warning: spec.measures.t.sum: °C has no « none » at its zero: a sum of readings means nothing. avg, min and max do.
+</code></pre></div>
+<p>Use <code>avg</code>, <code>min</code> or <code>max</code>.</p>
+<h3 id="two-columns-of-units-the-hub-does-not-know-in-one-condition">Two columns of units the hub does not know, in one condition</h3>
+<p>When one of them is no unit of the list, the warning says the numbers are compared as they are.
+Compare two columns of one unit.</p>
+<h3 id="a-vital-read-in-a-unit-the-hub-cannot-judge">A vital read in a unit the hub cannot judge</h3>
+<p>A Vital may say which unit its thresholds are written in, <code>unit:</code> in its <code>spec</code>. When that unit or
+the measure's is not one the hub knows, or the measure has none (a count), the warning says the
+thresholds are compared with the measure's number:</p>
+<div class="highlight"><pre><span></span><code>warning: spec.unit: the vital reads %, and the measure holds no unit. The thresholds are compared with the measure's number.
+</code></pre></div>
+<h3 id="a-unit-written-for-a-column-joined-from-a-metric">A unit written for a column joined from a metric</h3>
+<p>A joined column holds its measure's unit. A <code>unit</code> the Entity writes for it in <code>columns:</code> is not
+read, by a Process or by an Export. When it names another unit, or the measure has none, the
+Entity's apply says so:</p>
+<div class="highlight"><pre><span></span><code>warning: columns.echu.unit: USD, but echu is joined from measure echu of metric pra_echu, in EUR: the column holds EUR — remove the unit, or write EUR
+</code></pre></div>
+<h3 id="where-the-warnings-show">Where the warnings show</h3>
+<ul>
+<li><code>lm entity apply</code>, <code>lm metric apply</code>, <code>lm process apply</code> and <code>lm vital apply</code> print each one on
+  its own <code>warning:</code> line, on stderr. <code>lm</code> exits with 0.</li>
+<li>Under <code>-o json</code>, they are the answer's <code>warnings</code>.</li>
+</ul>
+<h2 id="how-a-tenant-reads-figures-kind-units">How a tenant reads figures — <code>kind: Units</code></h2>
+<p>A tenant says once how its people read figures: the locale numbers are written in, a unit system,
+and a unit for a dimension when it wants another one.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Units</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-office</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">display</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">locale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">en-US</span><span class="w">          </span><span class="c1"># 1,200.5 — fr-FR writes 1 200,5; en-us reads as en-US</span>
+<span class="w">    </span><span class="nt">system</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us</span><span class="w">             </span><span class="c1"># metric, us or uk; left out, every figure stays as stored</span>
+<span class="w">    </span><span class="nt">length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mi</span><span class="w">             </span><span class="c1"># a dimension, the unit it is shown in</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lb</span>
+</code></pre></div>
+<ul>
+<li><strong>The display is presentation only.</strong> Nothing stored, recomputed or compared reads it. Changing
+  it moves no threshold and no figure. A currency is never converted; a count and a ratio have no unit to pick.</li>
+<li><strong>One per tenant.</strong> Its name is a label: applying another name replaces it.</li>
+<li><strong><code>lm units apply -f</code> applies it, <code>lm units rm</code> deletes it.</strong> An integrator does, and on a hub
+  serving several tenants <code>lm_superadmin</code>, as for every manifest a tenant owns. Over HTTP:
+  <code>POST /api/units/apply</code> and <code>DELETE /api/units</code>.</li>
+<li><strong>Without one</strong>, a tenant reads the hub's shared one, applied from <code>hubadmin</code>, else the default:
+  numbers in <code>fr-FR</code>, every figure as stored.</li>
+<li><strong>Without a <code>system</code></strong>, every figure stays in the unit it is stored in. <code>metric</code> is not that: it is
+  a choice, which converts, as <code>us</code> and <code>uk</code> do. A display that changes only the locale changes no
+  unit.</li>
+<li>
+<p><strong>Refused at apply,</strong> <code>400</code>: a locale the hub does not write numbers for, a system other than the
+  three, a unit the hub does not know, and a unit of another dimension than the one it is named for:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spec.display.length: a unit of a mass, not of a length"</span><span class="p">}</span>
+</code></pre></div>
+</li>
+</ul>
+<p><code>lm units get</code> shows it, over <code>GET /api/units</code>. A user bound to a scope is refused. The PWA reads it
+for every user.</p>
+<div class="highlight"><pre><span></span><code>$ lm units get
+NAME       LOCALE  SYSTEM  UNITS               SOURCE  REVISION
+us-office  en-US   us      length=mi, mass=lb  own     2
+</code></pre></div>
+<p><code>SOURCE</code> says whose display it is: the tenant's <code>own</code>, the hub's <code>shared</code> one, or the <code>default</code>,
+which has no name and keeps every figure <code>as stored</code>. A display this hub no longer reads is passed
+over: the tenant reads the shared one, else the default.</p>
+<h3 id="what-a-system-shows">What a system shows</h3>
+<p>A <code>system</code> shows each unit in its counterpart of the same order of magnitude. A unit already in the
+system stays, and so does one with no counterpart. A dimension the display names wins: with
+<code>length: km</code>, every length is in km, whatever the system.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>us</code></td>
+<td>m→ft, km→mi, cm and mm→in, kg→lb, g→oz av, t→short ton, L→US gal, mL→US fl oz, °C and K→°F, km/h→mph, bar and kPa→psi, m²→ft², ha→acre</td>
+</tr>
+<tr>
+<td><code>uk</code></td>
+<td>as <code>us</code>, except L→UK gal and t→long ton; mL stays mL</td>
+</tr>
+<tr>
+<td><code>metric</code></td>
+<td>ft and yd→m, mi→km, in→cm, lb→kg, oz av→g, short and long ton→t, °F→°C, US and UK gal→L, US fl oz→mL, mph→km/h, psi→bar, ft²→m², acre→ha</td>
+</tr>
+</tbody>
+</table>
+<p>The hub computes a figure exactly, then rounds it once, to the significant digits of the stored
+value, at least 3 and at most 6: <code>12.5 kg</code> is <code>27.6 lb</code>, <code>2000 kg</code> is <code>4409 lb</code>, an average written
+with 17 digits keeps 6.</p>
+<p>A temperature in °C, °F or K moves only when it is a reading: a metric's average, minimum or
+maximum of one column. A gap between two readings, or a sum of them, stays as stored: 10 °C apart is
+18 °F apart, not 50 °F.</p>
+<h3 id="where-figures-are-shown-converted">Where figures are shown converted</h3>
+<p>A figure the display converts is shown in the unit shown. The figure as stored stays at hand.</p>
+<ul>
+<li><strong>The PWA</strong> shows it with the unit shown, and the value as stored, with its unit, in the tooltip:
+  a metric's groups, a search hit, a record, a view and one record of a view. It writes every
+  number and date in the display's <code>locale</code>, and in <code>fr-FR</code> without one. Its words stay French,
+  and each date keeps its own time zone.</li>
+<li><strong><code>lm</code></strong> prints it in the unit shown, and says so under the table: <code>lm metric get</code>,
+  <code>lm entity get</code> and <code>lm view</code> (a list or one record), and in the TUI the entities, the search
+  hits and the views. <code>-o json</code> and <code>-o yaml</code> keep the stored figures, beside the display's.</li>
+</ul>
+<p>Two warehouses' stock, stored in kg and °C, read under <code>system: us</code>:</p>
+<div class="highlight"><pre><span></span><code>$ lm metric get scenario_useu_stock_a
+Stock des deux entrepôts
+
+SKU    ON_HAND     WARMEST_ROOM  _DISPUTED
+P-100  4850.55 lb  -2.00000 °F   0
+P-200  3306.94 lb  -5.80 °F      0
+P-300  1984.16 lb  0.50 °F       0
+P-400              -4.00 °F      0
+
+  on_hand: lb (stored in kg)
+  warmest_room: °F (stored in °C)
+  figures in the tenant's display (lm units get); -o json keeps the stored ones
+  on_hand = sum(on_hand_weight), by sku
+  warmest_room = max(cold_room), by sku
+  data as of: 2026-12-16T21:38:15Z (held by scenario-useu-dallas-a/default)
+</code></pre></div>
+<p>A figure keeps the stored one's digits, 3 to 6: P-100's warmest room is stored as
+-18.8888888888888889 °C, so it reads <code>-2.00000 °F</code>. P-400's weight is unknown: one line read
+<code>300 Lb</code>, a unit the hub does not know, and no figure is guessed.</p>
+<p>What stays as stored, in the PWA and in <code>lm</code>:</p>
+<ul>
+<li>A currency, a unit the hub does not know, and a value that is not a number, such as <code>12,5</code>.</li>
+<li>A decision. Its value, threshold and margin were compared in the unit it holds, and its
+  explanation cites those figures.</li>
+<li>In °C, °F or K, anything but a reading. A reading is a metric's average, minimum or maximum of
+  one column, or a column the row holds: mapped by a source, looked up through a join, or kept as a
+  previous reading. A formula, a sum and a figure joined from a metric stay as stored.</li>
+<li>A periods entry's days, bounds and coverage, and where an Entity joins them: they are the
+  window's length and edges, not figures.</li>
+<li>Any value the display does not move keeps its stored unit. A unit read from each row is that
+  row's.</li>
+</ul>
+<h4 id="in-the-api">In the API</h4>
+<p>Each answer keeps its figures and units as stored. The display adds the figures it moves beside
+them, and adds nothing when it moves none:</p>
+<ul>
+<li><strong>A metric,</strong> <code>GET /api/metrics/{name}</code>: a <code>display</code> block, beside <code>rows</code> and <code>definition</code>. It
+  holds each column the display moves, with the unit shown, and the rows in the same order, each
+  with the figures of those columns only.</li>
+<li><strong>A search hit,</strong> <code>GET /api/search</code>: a <code>display</code> key, beside <code>fields</code> and the answer's
+  <code>fieldUnits</code>. The moved fields are under <code>values</code>, the unit each is shown in under <code>units</code>. A
+  unit read from each row is read from the hit's own fields.</li>
+<li><strong>An Entity's rows,</strong> <code>GET /api/entities/{name}</code>: a <code>_display</code> key per row, of the same shape. A
+  column joined from a metric moves in its measure's unit. No source may map a column to
+  <code>_display</code>.</li>
+<li><strong>A view,</strong> <code>POST /api/views/render</code>, over an Entity or a metric: each column says the unit it is
+  stored in, under <code>unit</code>, and each row gets a <code>_display</code> key, by the rules of the Entity's read or
+  of the metric's. A unit read from each row moves only when the view shows the column it is read
+  from.</li>
+<li><strong>One record of a view,</strong> <code>POST /api/views/detail</code>: each field says the unit it is stored in,
+  under <code>unit</code>, and gets a <code>display</code> key, <code>{value, unit}</code>, when the display moves it. For a unit
+  read from each row, the field says its row's: <code>g/L</code>, never <code>{chlore_unite}</code>.</li>
+</ul>
+<h2 id="a-tenants-own-units-specunits">A tenant's own units — <code>spec.units</code></h2>
+<p>A tenant that counts in a unit of its trade names it in its <code>kind: Units</code>, as a factor of a unit
+the hub knows:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Units</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cellar</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">units</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tonneau</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> is</span><span class="p">:</span><span class="w"> </span><span class="nv">900 L</span><span class="p p-Indicator">,</span><span class="nt"> aliases</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">tonneaux</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">barrique</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> is</span><span class="p">:</span><span class="w"> </span><span class="nv">225 L</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<ul>
+<li><strong>A factor of a unit the hub knows.</strong> <code>is</code> is a number, a space, then a unit of
+  <a href="#the-units-the-hub-knows">the list</a>. The new unit measures what that one measures: a <code>tonneau</code> is
+  a volume. A unit whose zero is shifted (<code>°C</code>, <code>°F</code>), a currency, and another unit of the manifest
+  are refused as a base.</li>
+<li><strong>Names of its own.</strong> A name or an alias the hub already reads is refused: a unit of the list, a
+  symbol that reads several ways, or one that differs from a unit only by its case. <code>L</code> stays the
+  litre. A name is a letter, then letters, digits and <code>. _ / -</code>, at most 32.</li>
+<li><strong>Its Entities read them.</strong> A source may say it writes <code>tonneau</code>, or give <code>tonneau</code> row by row; the
+  view converts it into the column's unit as it converts a unit of the list. A column may be held in
+  <code>tonneau</code> too. A row that wrote <code>tonneau</code> before the unit was named holds no value until the
+  <code>kind: Units</code> apply that names it. From then on, the row converts. The Entity is not applied
+  again.</li>
+<li><strong>The tenant's only.</strong> In another tenant's Entity, <code>tonneau</code> is a unit the hub does not know. An
+  Entity every tenant shares reads the list only, and the shared <code>kind: Units</code>, applied from
+  <code>hubadmin</code>, defines no units.</li>
+<li>
+<p><strong>Kept once applied.</strong> A unit is never redefined nor removed: an apply that leaves one out or
+  changes it is refused, <code>409</code>, and so is a delete of the manifest. A new name is always free. Data
+  written in <code>tonneau</code> keeps its meaning, even if a later version of the hub's list comes to read
+  the name.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spec.units.tonneau: a unit once applied keeps its name and definition; apply it again as it was"</span><span class="p">}</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong><code>spec.display</code> is optional</strong> when the manifest defines units.</p>
+</li>
+<li><strong>Read wherever the tenant writes a unit.</strong> Its metrics, vitals, processes and exports may name
+  <code>tonneau</code>. So may its <code>parse-quantity</code> hooks: <code>12 tonneaux</code> is 12 of its <code>tonneau</code>. Its display may
+  show volumes in it: <code>display: { volume: tonneau }</code>.</li>
+<li><strong>The chat does not convert into it either.</strong> A query that multiplies a figure in <code>tonneau</code> by 900
+  to give litres is refused, as one that turns kg into t is.</li>
+</ul>
+<h2 id="names-are-exact">Names are exact</h2>
+<ul>
+<li><strong>Case matters.</strong> <code>mm</code> is a millimetre and <code>Mm</code> is not in the list. Case is set aside only to
+  suggest a unit, never to accept one.</li>
+<li><strong>Each unit has one symbol and may have aliases.</strong> <code>m3/h</code> is an alias of <code>m³/h</code>, and <code>jours</code> is
+  an alias of <code>d</code>.</li>
+<li><strong>The aliases are French and English.</strong> That is the vocabulary shipped with the hub, not a
+  rule.</li>
+<li><strong><code>µ</code> and <code>μ</code> name one unit.</strong> The micro sign (U+00B5) and the Greek letter mu (U+03BC) look the
+  same: <code>µm</code> and <code>μm</code> are both the micrometre.</li>
+</ul>
+<h2 id="the-units-the-hub-knows">The units the hub knows</h2>
+<p><strong>Currencies:</strong> every ISO 4217 code is a unit, and <code>€</code> is <code>EUR</code>. Two currencies never convert
+into each other: see <a href="#several-currencies">Several currencies</a>.</p>
+<p><strong>Other units</strong>, then the symbols the hub warns about because they read several ways:</p>
+<!-- units:begin -->
+<table>
+<thead>
+<tr>
+<th>Measures</th>
+<th>Base</th>
+<th>Other units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>length</td>
+<td><code>m</code></td>
+<td><code>mm</code>, <code>cm</code>, <code>km</code>, <code>µm</code> (<code>um</code>, <code>μm</code>), <code>in</code>, <code>ft</code>, <code>yd</code>, <code>mi</code>, <code>nmi</code></td>
+</tr>
+<tr>
+<td>mass</td>
+<td><code>kg</code></td>
+<td><code>g</code>, <code>mg</code>, <code>µg</code> (<code>ug</code>, <code>μg</code>), <code>t</code> (<code>tonne</code>), <code>lb</code> (<code>lbs</code>), <code>oz av</code>, <code>short ton</code>, <code>long ton</code></td>
+</tr>
+<tr>
+<td>temperature</td>
+<td><code>K</code></td>
+<td><code>°C</code> (<code>degC</code>, <code>℃</code>, <code>ºC</code>), <code>°F</code> (<code>degF</code>, <code>℉</code>, <code>ºF</code>)</td>
+</tr>
+<tr>
+<td>volume</td>
+<td><code>m³</code> (<code>m3</code>)</td>
+<td><code>L</code> (<code>l</code>), <code>mL</code> (<code>ml</code>), <code>cL</code> (<code>cl</code>), <code>hL</code> (<code>hl</code>), <code>US gal</code>, <code>UK gal</code>, <code>US fl oz</code></td>
+</tr>
+<tr>
+<td>area</td>
+<td><code>m²</code> (<code>m2</code>)</td>
+<td><code>km²</code> (<code>km2</code>), <code>ha</code>, <code>ft²</code> (<code>ft2</code>), <code>acre</code></td>
+</tr>
+<tr>
+<td>pressure</td>
+<td><code>Pa</code></td>
+<td><code>hPa</code>, <code>kPa</code>, <code>MPa</code>, <code>bar</code>, <code>mbar</code>, <code>psi</code>, <code>atm</code></td>
+</tr>
+<tr>
+<td>duration</td>
+<td><code>s</code></td>
+<td><code>ms</code>, <code>min</code>, <code>h</code>, <code>d</code> (<code>day</code>, <code>days</code>, <code>j</code>, <code>jour</code>, <code>jours</code>), <code>wk</code> (<code>week</code>, <code>weeks</code>, <code>semaine</code>, <code>semaines</code>)</td>
+</tr>
+<tr>
+<td>flow</td>
+<td><code>m³/s</code> (<code>m3/s</code>)</td>
+<td><code>m³/h</code> (<code>m3/h</code>), <code>L/s</code>, <code>L/min</code>, <code>L/h</code></td>
+</tr>
+<tr>
+<td>concentration</td>
+<td><code>kg/m³</code> (<code>kg/m3</code>)</td>
+<td><code>g/L</code>, <code>mg/L</code> (<code>mg/l</code>), <code>µg/m³</code> (<code>ug/m3</code>, <code>μg/m³</code>)</td>
+</tr>
+<tr>
+<td>speed</td>
+<td><code>m/s</code></td>
+<td><code>km/h</code>, <code>mph</code>, <code>kn</code></td>
+</tr>
+<tr>
+<td>energy</td>
+<td><code>J</code></td>
+<td><code>cal</code>, <code>kcal</code>, <code>kJ</code>, <code>MJ</code>, <code>Wh</code>, <code>kWh</code>, <code>MWh</code></td>
+</tr>
+<tr>
+<td>power</td>
+<td><code>W</code></td>
+<td><code>kW</code>, <code>MW</code></td>
+</tr>
+<tr>
+<td>data</td>
+<td><code>B</code></td>
+<td><code>kB</code>, <code>MB</code>, <code>GB</code>, <code>TB</code>, <code>KiB</code>, <code>MiB</code>, <code>GiB</code>, <code>TiB</code></td>
+</tr>
+<tr>
+<td>ratio</td>
+<td><code>1</code></td>
+<td><code>%</code>, <code>‰</code>, <code>ppm</code>, <code>ppb</code></td>
+</tr>
+<tr>
+<td>count</td>
+<td><code>pcs</code> (<code>u</code>, <code>pièce</code>, <code>pièces</code>, <code>piece</code>, <code>pieces</code>)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Reads as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gal</code></td>
+<td>US gal or UK gal</td>
+</tr>
+<tr>
+<td><code>fl oz</code></td>
+<td>US fl oz or a UK fluid ounce</td>
+</tr>
+<tr>
+<td><code>oz</code></td>
+<td>oz av (mass) or US fl oz (volume)</td>
+</tr>
+<tr>
+<td><code>ton</code></td>
+<td>t (the metric tonne), a short ton or a long ton</td>
+</tr>
+<tr>
+<td><code>qt</code></td>
+<td>a US or a UK quart</td>
+</tr>
+<tr>
+<td><code>pt</code></td>
+<td>a US or a UK pint</td>
+</tr>
+<tr>
+<td><code>bbl</code></td>
+<td>an oil barrel, a US beer barrel or a UK barrel</td>
+</tr>
+<tr>
+<td><code>Cal</code></td>
+<td>a food kilocalorie or a calorie</td>
+</tr>
+<tr>
+<td><code>mb</code></td>
+<td>mbar (millibar) or MB (megabyte)</td>
+</tr>
+<tr>
+<td><code>kb</code></td>
+<td>kB (kilobyte) or a kilobit</td>
+</tr>
+<tr>
+<td><code>Mb</code></td>
+<td>MB (megabyte) or a megabit</td>
+</tr>
+<tr>
+<td><code>Gb</code></td>
+<td>GB (gigabyte) or a gigabit</td>
+</tr>
+<tr>
+<td><code>Tb</code></td>
+<td>TB (terabyte) or a terabit</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>USD, CAD, AUD or another ISO 4217 code</td>
+</tr>
+<tr>
+<td><code>£</code></td>
+<td>GBP, GIP, FKP or another ISO 4217 code</td>
+</tr>
+</tbody>
+</table>
+<!-- units:end -->
+
+<h2 id="several-currencies">Several currencies</h2>
+<p>The hub never converts one currency into another. A rate changes every day. Your bank or your
+bookkeeping converted each amount once, at that day's rate.</p>
+<ul>
+<li><strong>One figure per currency.</strong> When each row names its currency (<code>unit: "{currency}"</code>), sum it
+  per currency with <code>by: [currency]</code> on the metric. Or keep one currency: <code>where: [currency=EUR]</code>.</li>
+<li><strong>The amount your source already converted.</strong> A bank statement is in its account's currency. A
+  ledger books every amount in the company's currency. In a French ledger export (FEC), <code>Debit</code> and
+  <code>Credit</code> are in euros, and the original amount is in <code>Montantdevise</code> and <code>Idevise</code>. Read <code>Debit</code>
+  and <code>Credit</code>, and declare their currency: <code>debit: { unit: EUR }</code>.</li>
+<li><strong>A document stays in its own currency.</strong> An order or an invoice is in its transaction's
+  currency. A total across currencies comes from the ledger, not from the documents.</li>
+</ul>
+<p>An Entity's source, a metric's measure and an export's column that would turn one currency into
+another give the same remedy: « read the amount your source already converted, or keep each
+currency apart ».</p>
+<h2 id="left-out-on-purpose">Left out on purpose</h2>
+<ul>
+<li><strong>month and year:</strong> their length depends on the calendar, so neither is a number of days.</li>
+<li><strong>lots, cartons and pallets:</strong> how much they hold depends on the product.</li>
+<li><strong>ppm and mg/L:</strong> they are two different things, a ratio and a concentration. The hub never
+  turns one into the other, even though they match for water.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "toc.follow", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

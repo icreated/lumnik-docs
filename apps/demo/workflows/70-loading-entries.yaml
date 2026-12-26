@@ -1,0 +1,30 @@
+# 70-loading-entries.yaml — a loading's lifecycle, and the moment it is ready to leave.
+#
+# `ready-to-ship` is an entry: a loading that goes from outside [READY, SHIPPED] to inside it is one
+# workflow.entered.loading.ready-to-ship event. READY then SHIPPED is one entry, not two.
+#
+# Expect: 200, one entry ready-to-ship, its epoch starting (a silent baseline).
+apiVersion: apps.lumnik.io/v1
+kind: Workflow
+metadata:
+  name: loading
+spec:
+  scope: logistics
+  provenance: declared
+  on:
+    table: connector.t_acme_desk_loadings
+    column: status
+    key: loading_no
+  states:
+    - code: PREPARING
+      initial: true
+    - code: READY
+      aliases: [Prêt]
+    - code: SHIPPED
+      terminal: true
+  transitions:
+    - { from: [PREPARING], to: READY }
+    - { from: [READY], to: SHIPPED }
+  entries:
+    - name: ready-to-ship
+      states: [READY, SHIPPED]

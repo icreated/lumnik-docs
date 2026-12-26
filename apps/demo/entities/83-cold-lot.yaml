@@ -1,0 +1,23 @@
+# 83-cold-lot.yaml — one lot of the cold store, and the minutes its room spent above its product's maximum while it
+# was inside.
+#
+# `spans` reads the room's readings from the lot's `loaded_at` to its `unloaded_at`: each reading holds until the next
+# one, at most 15 minutes. `exposed_minutes` counts the time a reading above `max_c` held — a lot already gone
+# included, a lot put in afterwards not.
+kind: Entity
+name: ColdLot
+match: [lot]
+scopes: [cold]
+sources:
+  - table: t_acme_cold_lots
+    map: { lot: lot, asset: asset, product: product, loaded_at: loaded_at, unloaded_at: unloaded_at, max_c: max_c,
+           tolerance_minutes: tolerance_minutes }
+spans:
+  exposed:
+    readings: t_acme_cold_room_temp
+    on: { asset: room }
+    at: measured_at
+    at_most: 15m
+    from: loaded_at
+    to: unloaded_at
+    when: "temperature_c>{max_c}"

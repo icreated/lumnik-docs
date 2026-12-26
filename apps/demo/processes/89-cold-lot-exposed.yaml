@@ -1,0 +1,14 @@
+# 89-cold-lot-exposed.yaml — a lot owed a quality review: its room spent longer above its product's maximum, while it
+# was inside, than the product tolerates.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: cold-lot-exposed
+spec:
+  scope: cold
+  on: { event: data.row.changed, table: connector.v_coldlot }
+  when: [ "exposed_minutes>{tolerance_minutes}" ]
+  emit:
+    type: decision.cold-lot-exposed
+    key: lot
+    message: "{lot} ({product}): {exposed_minutes} min above {max_c} °C, from the reading of {exposed_from} to the one of {exposed_to}"

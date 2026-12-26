@@ -1,0 +1,24 @@
+# 89-compressor-telemetry.yaml — the compressors' telemetry: one packet every five minutes, pressure and flow.
+#
+# Lands connector.t_acme_plant_telemetry: `measured_at` a timestamp (UTC), `pressure_bar` and `flow_m3h` numbers.
+# Read by entities/89-compressor.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-plant-telemetry
+  connector_type: csv-file
+  scopes: [plant]
+
+spec:
+  transport:
+    kind: local
+    path: acme-plant/telemetry.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: measured_at, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: pressure_bar, decimal-separator: "." }
+      - parse-number: { column: flow_m3h, decimal-separator: "." }

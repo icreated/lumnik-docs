@@ -1,0 +1,23 @@
+# 95-bonus-from-palier-1.yaml — palier-2 decides only for a salesperson who climbs from palier-1.
+#
+# Over the DeskSalesperson Entity (entities/96-salesperson.yaml), with the bands of 35-bonus-bands.yaml. `from` says
+# whether reaching a band decides: a salesperson who jumps from hors-palier straight to palier-2 takes the band, silently.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: bonus-palier-1-to-2
+spec:
+  scope: desk
+  on: { event: data.row.changed, table: connector.v_desksalesperson }
+  bands:                         # highest first
+    - name: palier-2
+      from: [palier-1]           # decides only for a salesperson who comes from palier-1
+      when: [ca>=120000, taux_marge>=25, taux_avoirs<=3, taux_encaisse>=90]
+      message: "{commercial} monte du palier 1 au palier 2 — CA {ca} €"
+    - name: palier-1
+      when: [ca>=80000, taux_marge>=22, taux_avoirs<=5, taux_encaisse>=70]
+      message: "{commercial} entre au palier 1 — CA {ca} €"
+  default: { name: hors-palier }
+  emit:
+    type: decision.bonus-palier-1-to-2
+    key: commercial

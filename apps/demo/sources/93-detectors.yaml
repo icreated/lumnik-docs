@@ -1,0 +1,24 @@
+# 93-detectors.yaml — the warehouse's fire detectors: each one's last heartbeat, and how often it must beat.
+#
+# Lands connector.t_acme_desk_detectors: `last_seen` a timestamp (UTC), `heartbeat_minutes` a number. The fire
+# panel stays the authority on alarms; this file only says when each detector last spoke. Watched by
+# processes/80-detector-silent.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-detectors
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/detectors.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: last_seen, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: heartbeat_minutes, decimal-separator: "." }

@@ -1,0 +1,19 @@
+# 96-parcels.yaml — the parcels the same warehouse ERP exports every morning, one file.
+#
+# Lands connector.t_acme_desk_parcels: one row per parcel, with the loading it travels in. The carrier export reads
+# it through the Parcel entity (docs/apps/demo/entities/90-parcel.yaml).
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-parcels
+  connector_type: csv-file
+  scopes: [logistics]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/parcels.csv       # in your tenant's folder of the hub's local root — see the demo page
+  parser:
+    has_header: true
+  after_process: none

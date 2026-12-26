@@ -1,0 +1,8 @@
+# 79-fire-detector.yaml — one detector of the fire panel: its zone, when it was last heard, its period.
+kind: Entity
+name: FireDetector
+match: [detector]
+scopes: [fire]
+sources:
+  - table: t_acme_fire_detectors
+    map: { detector: detector, zone: zone, last_heartbeat_at: last_heartbeat_at, heartbeat_minutes: heartbeat_minutes }

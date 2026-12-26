@@ -1,0 +1,18 @@
+# 85-refused-duration-in-by.yaml — refused: a duration as a key of `by`.
+#
+# A duration is a number of days per row, read by measures and filters. A key reads a column of the entity.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: lines_by_delay
+spec:
+  scope: buy
+  title: Lignes par délai promis
+  materialize: true
+  source:
+    entity: BuyPurchaseLine
+  by: [delai_promis]
+  durations:
+    delai_promis: { from: commande_le, to: promis_le, open: empty }
+  measures:
+    lignes: { count: rows }

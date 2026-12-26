@@ -1,0 +1,23 @@
+# 16-open-share-over-80.yaml — when most of what a customer ordered is still in progress, say so (#2300).
+#
+# It watches CustomerOpenShare (entities/16-customer-open-share.yaml), whose part_en_cours is a formula over two joined
+# metrics: open_by_customer and ordered_by_customer. A new result of either re-evaluates the customers whose figure
+# changed.
+#
+# Expect: nothing on apply (P-1000 is already at 100 %, the starting point); when an order is delivered and comes back
+# in progress, one decision, which keeps the formula, its definition and both results it read.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: part-en-cours-au-dela-de-80
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_customeropenshare
+  when:
+    - part_en_cours>=80
+  emit:
+    type: decision.part-en-cours-au-dela-de-80
+    message: "Client {code} ({name}) : {part_en_cours} % de ses commandes encore en cours"
+    key: code

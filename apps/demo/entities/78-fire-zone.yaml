@@ -1,0 +1,9 @@
+# 78-fire-zone.yaml — one zone of the fire panel: its site, its label, the oldest heartbeat of its detectors, their period.
+kind: Entity
+name: FireZone
+match: [zone]
+scopes: [fire]
+sources:
+  - table: t_acme_fire_zones
+    map: { zone: zone, site: site, label: label, oldest_heartbeat: oldest_heartbeat,
+           heartbeat_minutes: heartbeat_minutes }

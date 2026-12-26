@@ -1,0 +1,21 @@
+# 92-meetings.yaml — the meetings booked in the meeting rooms: one line per meeting, as the booking tool exports them.
+#
+# Lands connector.t_acme_desk_meetings: `starts_at` a timestamp (UTC). Read by entities/87-meeting.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-meetings
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/meetings.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: starts_at, formats: ["yyyy-MM-dd HH:mm:ss"] }

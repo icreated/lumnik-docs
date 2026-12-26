@@ -1,0 +1,16 @@
+# 87-meeting.yaml — one booked meeting, beside its room's latest CO₂ reading.
+#
+# The join reads ANOTHER Entity's view, DeskRoom's (entities/85-room.yaml), by its match key `room`: a new reading of the
+# room re-evaluates the meetings booked in it, for a process watching this Entity (processes/84-meeting-stale-air.yaml).
+kind: Entity
+name: DeskMeeting
+match: [meeting]
+scopes: [desk]
+sources:
+  - table: t_acme_desk_meetings
+    map: { meeting: meeting, room: room, organiser: organiser, starts_at: starts_at }
+joins:
+  - table: v_deskroom
+    from: room
+    to: room
+    map: { co2_ppm: co2_ppm, measured_at: measured_at }

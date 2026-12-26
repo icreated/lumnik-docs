@@ -1,0 +1,23 @@
+# 85-fire-detectors.yaml — the fire panel's detectors: one line per detector, its zone and when it was last heard.
+#
+# Lands connector.t_acme_fire_detectors: `last_heartbeat_at` a timestamp (UTC, empty for a detector never heard),
+# `heartbeat_minutes` its period. Read by entities/79-fire-detector.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-fire-detectors
+  connector_type: csv-file
+  scopes: [fire]
+
+spec:
+  transport:
+    kind: local
+    path: acme-fire/detectors.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: last_heartbeat_at, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: heartbeat_minutes, decimal-separator: "." }

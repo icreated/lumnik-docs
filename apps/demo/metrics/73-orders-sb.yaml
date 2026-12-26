@@ -1,0 +1,21 @@
+# 73-orders-sb.yaml — how each product's demand comes: smooth, erratic, intermittent or lumpy (Syntetos–Boylan).
+#
+# Over the typed orders (entities/56-order.yaml), as 71-orders-xyz.yaml. `preset: sb` reads the entry's series twice:
+# how often the product sells (adi: the weeks of its series over the weeks it sold) and how much what it sells varies
+# (cv2: the squared spread over the mean of the weeks it sold). The entry's name names its columns: `sb` is the class,
+# `sb_adi` and `sb_cv2` the two numbers it is read from, then the series' statistics and proofs.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: demand_sb
+spec:
+  scope: desk
+  title: Intermittence de la demande par produit
+  materialize: true
+  source:
+    entity: DeskOrder
+  by: [code]
+  measures:
+    order_value: { sum: amount, unit: EUR }
+  over_time:
+    sb: { preset: sb, of: order_value, period: { week: ordered_on }, horizon: 20 }

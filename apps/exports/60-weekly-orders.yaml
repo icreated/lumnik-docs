@@ -1,0 +1,26 @@
+# 60-weekly-orders.yaml — the newest result of a metric, to a partner's SFTP, sent by hand.
+#
+# The metric is docs/apps/demo/metrics/30-orders-by-week.yaml, materialised. Each file is named by the result it holds:
+# ${generation} is that result's id. A result whose file would have the same bytes as the last file delivered here is
+# not sent again.
+# The password's secret serves the Export's scope: lm secret scope PARTNER_SFTP_PASSWORD desk
+apiVersion: apps.lumnik.io/v1
+kind: Export
+metadata:
+  name: weekly-orders
+spec:
+  scope: desk
+  source:
+    metric: orders_by_week
+  columns: [week, weekly_amount, weekly_orders]
+  order: [week]
+  format: { kind: csv }
+  mode: snapshot
+  destination:
+    kind: sftp
+    host: sftp.partner.example
+    port: 22
+    user: lumnik
+    path: /inbound/orders-by-week-${generation}.csv
+    password_env: PARTNER_SFTP_PASSWORD
+    host_key_fingerprint: "SHA256:M0Is0aG8ubOr0cLpQs6QcDwVSxMkvmlfuW4K9Q6CJuc"

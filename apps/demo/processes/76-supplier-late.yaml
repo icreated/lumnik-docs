@@ -1,0 +1,18 @@
+# 76-supplier-late.yaml — tell the buyers when more than half of a supplier's season lines are over 7 days late.
+#
+# Watches metrics/83-supplier-promises.yaml. `taux_retard` reads `retard`, which counts a line still open to the day
+# the sources attest: a supplier can cross the rule with no new line, when the coverage crosses a day.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: supplier-late
+spec:
+  scope: buy
+  on:
+    event: metric.published
+    metric: supplier_promises
+  when:
+    - taux_retard>50
+  emit:
+    type: decision.supplier-late
+    message: "{fournisseur} : {taux_retard} % des lignes à plus de 7 jours de retard"

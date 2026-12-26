@@ -1,0 +1,21 @@
+# 70-quarter-decline.yaml — tell the desk when a family's quarter to date falls 10 % behind the quarter before.
+#
+# Watches metrics/80-family-quarter.yaml. `roll: rearm`: at each new quarter every family starts outside again, so a
+# family still in decline decides once more, in the new quarter. `trimestre_days>=20` keeps the rule false on a
+# quarter's first days, when a few invoices weigh too much.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: quarter-decline
+spec:
+  scope: desk
+  on:
+    event: metric.published
+    metric: family_quarter
+  when:
+    - trimestre_croissance_ca<-10
+    - trimestre_days>=20
+  roll: rearm
+  emit:
+    type: decision.quarter-decline
+    message: "{famille} : trimestre à date {trimestre_croissance_ca} % — {trimestre_ca_current} € contre {trimestre_ca_previous} €"

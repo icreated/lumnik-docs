@@ -1,0 +1,18 @@
+# 84-refused-open-coverage-live.yaml — refused: `open: coverage` on a metric that is not materialised.
+#
+# An open line is counted to the sources' coverage, which is read when a result is built. A live metric has no build.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: supplier_promises_live
+spec:
+  scope: buy
+  title: Promesses fournisseurs, en direct
+  source:
+    entity: BuyPurchaseLine
+  by: [fournisseur]
+  durations:
+    retard: { from: promis_le, to: recu_le, open: coverage }
+  measures:
+    lignes: { count: retard }
+    en_retard: { count: rows, where: [retard>7] }
