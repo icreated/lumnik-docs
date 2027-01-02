@@ -1,0 +1,13 @@
+# 92-fire-site-dark.yaml — a site gone dark: no detector of it heard within its time. Its gateway is to check.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: fire-site-dark
+spec:
+  scope: fire
+  on: { event: data.row.changed, table: connector.v_firesite }
+  when: [ "newest_heartbeat<now-{dark_minutes}m" ]
+  emit:
+    type: decision.fire-site-dark
+    key: site
+    message: "Site {site} ({label}): no detector heard since {newest_heartbeat} — gateway {gateway} to check"

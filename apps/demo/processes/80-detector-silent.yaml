@@ -1,0 +1,20 @@
+# 80-detector-silent.yaml — tell the safety officer when a detector misses its heartbeat.
+#
+# Reads the clock: a detector whose last heartbeat is older than its own period enters, with no new file, as time
+# passes. One decision when it goes silent, nothing while it stays so, re-armed once it beats again. A silent detector
+# does not mean « no fire »: its zone's coverage is no longer attested.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: detector-silent
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.t_acme_desk_detectors
+  when:
+    - "last_seen<now-{heartbeat_minutes}m"
+  emit:
+    type: decision.detector-silent
+    key: detector
+    message: "Détecteur {detector} (zone {zone}) muet depuis {last_seen} — couverture de la zone non attestée"

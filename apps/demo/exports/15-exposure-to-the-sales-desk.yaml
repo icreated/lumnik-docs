@@ -1,0 +1,25 @@
+# 15-exposure-to-the-sales-desk.yaml — what each customer still has on order, to the sales desk's folder (#2288).
+#
+# It reads CustomerExposure (entities/15-customer-exposure.yaml), whose open_amount and open_orders are joined from the
+# metric open_by_customer. Each run records which result of the metric its rows were read from: `lm export status`
+# prints it as a Read line.
+apiVersion: apps.lumnik.io/v1
+kind: Export
+metadata:
+  name: exposure-to-the-sales-desk
+spec:
+  scope: desk
+  source:
+    entity: CustomerExposure
+  columns: [code, name, credit_limit, open_amount, open_orders]
+  order: [code]
+  format: { kind: csv }
+  mode: snapshot
+  destination:
+    kind: sftp
+    host: 127.0.0.1
+    port: 2288
+    user: desk
+    path: /out/exposure.csv
+    password_env: SALES_DESK_SFTP
+    host_key_fingerprint: "SHA256:FINGERPRINT_READ_AT_REPLAY"

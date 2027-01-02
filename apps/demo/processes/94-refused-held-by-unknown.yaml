@@ -1,0 +1,11 @@
+# 94-refused-held-by-unknown.yaml — refused: the parent a Process is held by must be applied first.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: fire-zone-held-by-panel
+spec:
+  scope: fire
+  on: { event: data.row.changed, table: connector.v_firezone }
+  held_by: { process: fire-panel-down, key: site }
+  when: [ "oldest_heartbeat<now-{heartbeat_minutes}m" ]
+  emit: { type: decision.fire-zone-held-by-panel, key: zone, message: "Zone {zone}: coverage not attested" }

@@ -1,0 +1,11 @@
+# 85-refused-meeting-by-reading.yaml — refused: entities/88-meeting-by-reading-time.yaml joins DeskRoom by the time of
+# its reading, not by its match key `room`.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: meeting-by-reading
+spec:
+  scope: desk
+  on: { event: data.row.changed, table: connector.v_deskmeetingbyreading }
+  when: [ "co2_ppm>1000" ]
+  emit: { type: decision.meeting-by-reading, key: meeting, message: "{meeting}: CO₂ {co2_ppm} ppm" }

@@ -1,0 +1,15 @@
+# 93-fire-zone-held.yaml — a zone whose coverage is not attested, held by its site: while the site is dark, the fault
+# is the gateway's, and the zone owes nothing of its own. Once the site is heard again, a zone still silent decides.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: fire-zone-held
+spec:
+  scope: fire
+  on: { event: data.row.changed, table: connector.v_firezone }
+  held_by: { process: fire-site-dark, key: site }
+  when: [ "oldest_heartbeat<now-{heartbeat_minutes}m" ]
+  emit:
+    type: decision.fire-zone-held
+    key: zone
+    message: "Zone {zone} ({label}, site {site}): coverage not attested — oldest heartbeat {oldest_heartbeat}"

@@ -1,0 +1,32 @@
+# 50-carrier-parcels.yaml — the parcels of a loading, to its carrier's SFTP, when the loading is ready to ship.
+#
+# The loading Workflow declares the entry (docs/apps/demo/workflows/70-loading-entries.yaml); this Export subscribes
+# to it. One file per entry: ${doc_key} is the loading number, encoded into one safe segment, ${entry_seq} counts the
+# entries of that loading. The filter reads that loading's parcels only.
+apiVersion: apps.lumnik.io/v1
+kind: Export
+metadata:
+  name: carrier-parcels
+spec:
+  scope: logistics
+  on:
+    event: workflow.entered
+    workflow: loading
+    entry: ready-to-ship
+  source:
+    entity: Parcel
+  columns: [parcel_no, loading_no, weight_kg, consignee]
+  filter:
+    - column: loading_no
+      equals: ${doc_key}
+  order: [parcel_no]
+  format: { kind: csv }
+  mode: snapshot
+  destination:
+    kind: sftp
+    host: sftp.carrier.example
+    port: 22
+    user: lumnik
+    path: /inbound/loading-${doc_key}-${entry_seq}.csv
+    password_env: CARRIER_SFTP_PASSWORD   # lm secret scope CARRIER_SFTP_PASSWORD logistics
+    host_key_fingerprint: "SHA256:M0Is0aG8ubOr0cLpQs6QcDwVSxMkvmlfuW4K9Q6CJuc"

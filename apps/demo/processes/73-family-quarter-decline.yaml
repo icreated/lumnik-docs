@@ -1,0 +1,22 @@
+# 73-family-quarter-decline.yaml — tell the family's team when its quarter to date falls 10 % behind (#2304).
+#
+# Watches the rows of entities/92-family-quarter.yaml: the rule of 70-quarter-decline.yaml, on columns the Entity
+# joins from the quarter's window, with the team from the family list. `roll: rearm`: at each new quarter every
+# family starts outside again.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: family-quarter-decline
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_deskfamilyquarter
+  when:
+    - trimestre_croissance_ca<-10
+    - trimestre_days>=20
+  roll: rearm
+  emit:
+    type: decision.family-quarter-decline
+    message: "{famille} (pôle {pole}) : trimestre à date {trimestre_croissance_ca} %, {ecart_ca} € d'écart"
+    key: famille

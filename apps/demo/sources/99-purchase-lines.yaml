@@ -1,0 +1,25 @@
+# 99-purchase-lines.yaml — the ERP's purchase lines, typed at the door: what metrics/83-supplier-promises.yaml measures.
+#
+# Lands connector.t_acme_buy_purchase_lines: `commande_le` and `promis_le` dates, `recu_le` a timestamp the warehouse
+# scanner writes in UTC. An empty `recu_le` is a line still open. One fixed file, exported again by the ERP: each run
+# replaces the rows, and the file's time is what the run attests.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-buy-purchase-lines
+  connector_type: csv-file
+  scopes: [buy]
+
+spec:
+  transport:
+    kind: local
+    path: acme-buy/acme-purchase-lines.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: commande_le, formats: ["yyyy-MM-dd"] }
+      - parse-date: { column: promis_le, formats: ["yyyy-MM-dd"] }
+      - parse-date: { column: recu_le, formats: ["yyyy-MM-dd HH:mm"], zone: UTC }

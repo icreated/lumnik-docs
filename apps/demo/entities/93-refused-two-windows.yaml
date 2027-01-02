@@ -1,0 +1,21 @@
+# 93-refused-two-windows.yaml — refused: a formula over two windows (#2304).
+#
+# The last complete month (metrics/81-family-months.yaml) as a share of the quarter to date
+# (metrics/80-family-quarter.yaml). Each window is cut at its own bounds: a figure computed across both would hold
+# neither. A formula reads one window at most.
+kind: Entity
+name: DeskFamilyMonthShare
+match: [famille]
+scopes: [desk]
+sources:
+  - table: t_acme_desk_families
+    map: { famille: famille, pole: pole }
+joins:
+  - metric: family_quarter
+    on: { famille: famille }
+    map: { trimestre_ca_current: trimestre_ca_current }
+  - metric: family_months
+    on: { famille: famille }
+    map: { mois_ca_current: mois_ca_current }
+formulas:
+  part_du_mois: { formula: "round(mois_ca_current / trimestre_ca_current * 100, 1)", unit: "%" }

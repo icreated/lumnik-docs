@@ -1,0 +1,22 @@
+# 11-erp-typed.yaml — the same customer export as 10-erp.yaml, its credit limit typed at the door (#2300).
+#
+# Lands connector.t_acme_desk_erp_typed: `credit_limit` a number, so a formula of an Entity can read it. 10-erp.yaml
+# is left as it is: other demo pieces read its table, where the credit limit is text.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-erp-typed
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/acme-erp.csv      # the same file as 10-erp.yaml
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-number: { column: credit_limit, decimal-separator: "." }

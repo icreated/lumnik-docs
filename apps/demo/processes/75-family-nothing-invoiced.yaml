@@ -1,0 +1,21 @@
+# 75-family-nothing-invoiced.yaml — tell the family's team when nothing is invoiced after 20 days of a quarter (#2304).
+#
+# Watches entities/92-family-quarter.yaml. Pneumatique has no invoice line: family_quarter has no group for it, and
+# its row reads 0 once the quarter has a complete day. `roll: rearm`: each quarter with nothing is news.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: family-nothing-invoiced
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_deskfamilyquarter
+  when:
+    - trimestre_ca_current=0
+    - trimestre_days>=20
+  roll: rearm
+  emit:
+    type: decision.family-nothing-invoiced
+    message: "{famille} (pôle {pole}) : rien facturé depuis le {trimestre_current_start}, {trimestre_days} jours complets"
+    key: famille

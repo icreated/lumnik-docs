@@ -1,0 +1,16 @@
+# What each customer ordered, every order whatever its status (#2300): the denominator of a share an Entity composes.
+# See docs/entities-metric-joins.md.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: ordered_by_customer
+spec:
+  scope: desk
+  title: Commandé par client
+  description: Ce que chaque client a commandé, toutes commandes confondues.
+  source:
+    entity: DeskOrder
+  materialize: true            # an Entity joins a stored result only
+  by: [code]                   # the join meets it on this key
+  measures:
+    ordered_amount: { sum: amount, unit: EUR }

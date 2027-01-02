@@ -1,0 +1,10 @@
+# 99-open-item.yaml — the open receivables, one per invoice: what metrics/86-overdue-share.yaml measures.
+#
+# Over the accounting export (sources/93-accounting-open-items.yaml): `amount` and `days_overdue` are numbers.
+kind: Entity
+name: OpenItem
+match: [invoice_no]
+scopes: [finance]
+sources:
+  - table: t_accounting
+    map: { invoice_no: invoice_no, customer_code: customer_code, amount: amount, days_overdue: days_overdue }

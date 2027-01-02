@@ -1,0 +1,25 @@
+# 92-salespeople.yaml — each salesperson's figures for the quarter, as the ERP exports them every evening.
+#
+# Lands connector.t_acme_desk_salespeople: turnover (`ca`) in euros, then the margin, credit-note and collected rates
+# in percent. One file, overwritten by each export: a run reads it again whenever it has changed.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-salespeople
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/acme-salespeople.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-number: { column: ca, decimal-separator: "." }
+      - parse-number: { column: taux_marge, decimal-separator: "." }
+      - parse-number: { column: taux_avoirs, decimal-separator: "." }
+      - parse-number: { column: taux_encaisse, decimal-separator: "." }

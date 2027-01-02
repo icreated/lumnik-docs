@@ -1,0 +1,11 @@
+# 87-refused-hold-seconds.yaml — refused: a hold counts minutes, hours or days, never seconds.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: room-held-seconds
+spec:
+  scope: desk
+  on: { event: data.row.changed, table: connector.v_deskroom }
+  hold: 45s
+  when: [ "co2_ppm>1000" ]
+  emit: { type: decision.room-held-seconds, key: room, message: "{room}" }

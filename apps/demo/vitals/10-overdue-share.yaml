@@ -1,0 +1,13 @@
+# 10-overdue-share.yaml — a declared rule over metrics/86-overdue-share.yaml: watch past 5 %, critical past 10 %
+# (docs/apps/lux.md).
+apiVersion: apps.lumnik.io/v1
+kind: Vital
+metadata:
+  name: overdue-share
+spec:
+  metric: overdue_share
+  measure: share
+  owner: Credit management
+  above:
+    watch: 5
+    critical: 10

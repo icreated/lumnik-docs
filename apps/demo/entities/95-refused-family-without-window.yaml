@@ -1,0 +1,12 @@
+# 95-refused-family-without-window.yaml — 92-family-quarter.yaml without its join: refused while a process reads it.
+#
+# family-quarter-decline (processes/73-family-quarter-decline.yaml) declares roll: rearm and reads the quarter's window.
+# Applying the Entity without the window would leave that roll with no window to follow: the apply is refused, 409,
+# and nothing is applied. See docs/entities-metric-joins.md#refusals-of-a-window.
+kind: Entity
+name: DeskFamilyQuarter
+match: [famille]
+scopes: [desk]
+sources:
+  - table: t_acme_desk_families
+    map: { famille: famille, pole: pole }

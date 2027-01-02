@@ -1,0 +1,23 @@
+# 72-orders-abc-xyz.yaml — each product's two letters on one row: how much it weighs (ABC) and how regular its demand is (XYZ).
+#
+# Over the typed orders (entities/56-order.yaml). `across` gives the ABC class of the ordered value among the
+# products (as 60-product-value.yaml); `over_time` gives the XYZ class of the same value week by week (as
+# 71-orders-xyz.yaml). The demo orders carry no quantity: here XYZ follows the value. A file of sales lines with a
+# quantity would follow `sum: qty` instead.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: product_abc_xyz
+spec:
+  scope: desk
+  title: ABC × XYZ par produit
+  materialize: true
+  source:
+    entity: DeskOrder
+  by: [code]
+  measures:
+    order_value: { sum: amount, unit: EUR }
+  across:
+    abc_class: { preset: abc, of: order_value }
+  over_time:
+    xyz: { preset: xyz, of: order_value, period: { week: ordered_on }, horizon: 20 }

@@ -1,0 +1,9 @@
+# 96-salesperson.yaml — one row per salesperson, over sources/92-salespeople.yaml.
+kind: Entity
+name: DeskSalesperson
+match: [commercial]
+scopes: [desk]
+sources:
+  - table: t_acme_desk_salespeople
+    map: { commercial: commercial, ca: ca, taux_marge: taux_marge, taux_avoirs: taux_avoirs,
+           taux_encaisse: taux_encaisse }

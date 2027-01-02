@@ -1,0 +1,5176 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Defrost the enterprise — deploy the hub, connect a legacy source, ask your data.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.lumnik.io/apps/processes-bands/">
+      
+      
+        <link rel="prev" href="../processes/">
+      
+      
+        <link rel="next" href="../processes-metrics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Processes — a table of bands - lumnik</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Archivo:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Archivo";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/lumnik.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  <!-- Umami (cloud, EU) — cookieless, no personal data, so no consent banner is
+       needed. data-domains pins tracking to the production host: local
+       `make docs-serve` and preview builds never pollute the stats. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="9873b20a-dda6-4f45-8692-eff3bf16fbee"
+          data-domains="docs.lumnik.io"></script>
+
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#processes-a-table-of-bands" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="lumnik" class="md-header__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            lumnik
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Processes — a table of bands
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="lumnik" class="md-nav__button md-logo" aria-label="lumnik" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    lumnik
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guided path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy lumnik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploy-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/other-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other first sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The WOW
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understand
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The two editions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../respiration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How lumnik breathes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connectors
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connectors
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSV & files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV & files (SFTP/S3)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/csv-quick-look/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One file, one command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/expected-delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A file that did not come
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JDBC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/rest/demo-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/graphql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/soap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SOAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kafka
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/when-the-topic-misbehaves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When the topic misbehaves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kafka/demo-broker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo broker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repair the data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/transformers-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/kotlin-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kotlin hooks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ingestion-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates and numbers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../units/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../units-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Units — when a unit changes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-metric-joins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join a metric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-readings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-delays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Delays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-distance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entities-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/search-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Declare an index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../search/querying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI & TUI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI & TUI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/lm-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/tui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The TUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration-as-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration as code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask your data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ask your data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ask-honesty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    When Ask refuses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transparency/ask-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The rules, in detail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/scopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models & providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apps (the ladder)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apps (the ladder)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Views — see
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics-across/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — share, rank, ABC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics-over-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — regularity over time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics-periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — this period against the last
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics-durations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics — a delay in days
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vitals and Lux — trust a figure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lux-repairs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lux — the figure is not confirmed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — react
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — a table of bands
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — a table of bands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-table-of-bands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A bonus with levels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A bonus with levels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-band-a-row-is-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which band a row is in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What decides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What decides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A descent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#only-from-some-bands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only from some bands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-re-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A re-apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-row-deleted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A row deleted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-table-on-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A table on a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processes-metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — watch a metric
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processes-time/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processes-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processes — groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Periods — close
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows — declare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows-entries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows — entries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal-dossier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal dossiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inbox — decide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — managed runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exports-on-entry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — when a document enters a state
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exports-metric/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — a metric's result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exports-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exports — the open decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PWA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-desk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo desk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../outputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outputs — the roads out
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../choosing-what-your-hub-offers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing what your hub offers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users, roles, scopes — start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/role-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles & permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/identity-admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tenants, users & scopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/rls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RLS & database roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/byo-idp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bring your own IdP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/scim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SCIM deprovisioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/offboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offboarding the integrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/echoed-credentials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credentials a source writes back
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/outbound-addresses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where the hub connects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/gdpr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GDPR & personal data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting, by symptom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/diagnose-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnosing a failed run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading the logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/oncall-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    On-call runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/dead-letters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event dead letters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/rate-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/sizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sizing & load tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/test-the-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test the API (Postman)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/analyze-the-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analyze the database directly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../admin-console-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connectors/jdbc/writing-a-provider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a JDBC provider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Background
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../where-lumnik-stands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Where lumnik stands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture — the why
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reversibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reversibility & exit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-table-of-bands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A bonus with levels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A bonus with levels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-band-a-row-is-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which band a row is in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What decides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What decides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A descent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#only-from-some-bands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Only from some bands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-re-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A re-apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-row-deleted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A row deleted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-table-on-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A table on a metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="processes-a-table-of-bands">Processes — a table of bands</h1>
+<blockquote>
+<p>Decide once for the level reached, not once per level: a bonus tier, a stock alert that rises, a customer's exposure.</p>
+</blockquote>
+<p>Start with <a href="../processes/">Processes</a>: this page puts bands in place of one condition. Every screen reads the
+<a href="../demo-desk/#landing-the-sources">demo desk</a>.</p>
+<p><strong>After each run, wait for its decisions</strong> before you read the inbox: <code>lm run get ID --wait-evaluated</code>
+(<a href="../processes/#wait-for-a-runs-decisions">why</a>). The screens leave it out.</p>
+<h2 id="a-table-of-bands">A bonus with levels</h2>
+<p>A bonus has levels. A salesperson below every level can jump straight to the top one. Two
+processes, one per level, would then decide twice. A <strong>table of bands</strong> decides once, for the band
+entered, and says where the subject came from.</p>
+<p>Over the desk's salespeople (each one's quarter: turnover <code>ca</code>, then the margin, credit-note and
+collected rates in percent):</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 35-bonus-bands.yaml — one decision when a salesperson enters a bonus band, for the band entered.</span>
+<span class="c1">#</span>
+<span class="c1"># Over the DeskSalesperson Entity (entities/96-salesperson.yaml). The bands are read highest first: a salesperson below</span>
+<span class="c1"># both who reaches palier-2 decides once, as palier-2. A descent stays silent (descent: silent).</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bonus-commercial</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> event</span><span class="p">:</span><span class="w"> </span><span class="nv">data.row.changed</span><span class="p p-Indicator">,</span><span class="nt"> table</span><span class="p">:</span><span class="w"> </span><span class="nv">connector.v_desksalesperson</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">bands</span><span class="p">:</span><span class="w">                         </span><span class="c1"># highest first</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">palier-2</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ca&gt;=120000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_marge&gt;=25</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_avoirs&lt;=3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_encaisse&gt;=90</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">entre</span><span class="nv"> </span><span class="s">au</span><span class="nv"> </span><span class="s">palier</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">(2</span><span class="nv"> </span><span class="s">%)</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">CA</span><span class="nv"> </span><span class="s">{ca}</span><span class="nv"> </span><span class="s">€,</span><span class="nv"> </span><span class="s">encaissé</span><span class="nv"> </span><span class="s">{taux_encaisse}</span><span class="nv"> </span><span class="s">%"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">palier-1</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ca&gt;=80000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_marge&gt;=22</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_avoirs&lt;=5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_encaisse&gt;=70</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">entre</span><span class="nv"> </span><span class="s">au</span><span class="nv"> </span><span class="s">palier</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">(1</span><span class="nv"> </span><span class="s">%)</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">CA</span><span class="nv"> </span><span class="s">{ca}</span><span class="nv"> </span><span class="s">€,</span><span class="nv"> </span><span class="s">encaissé</span><span class="nv"> </span><span class="s">{taux_encaisse}</span><span class="nv"> </span><span class="s">%"</span>
+<span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">hors-palier</span><span class="p p-Indicator">,</span><span class="nt"> message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">sort</span><span class="nv"> </span><span class="s">des</span><span class="nv"> </span><span class="s">paliers"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">descent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">silent</span><span class="w">                </span><span class="c1"># or decide</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.bonus-commercial</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">commercial</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec.bands[]</code></td>
+<td>in place of <code>spec.when</code></td>
+<td>the bands, <strong>highest first</strong>. <code>bands</code> and <code>when</code> are exclusive</td>
+</tr>
+<tr>
+<td><code>spec.bands[].name</code></td>
+<td>yes</td>
+<td>lower-case letters, digits, <code>-</code> and <code>_</code>, at most 63: a <a href="../periods/">period close</a>'s tier rule. Unique in the table. A name made of digits only is quoted: <code>name: "2024"</code></td>
+</tr>
+<tr>
+<td><code>spec.bands[].when</code></td>
+<td>yes (≥ 1)</td>
+<td>the band's lines, ANDed, in the <a href="../views/#filter-grammar">same grammar</a> as <code>spec.when</code>, <a href="../processes/#compare-two-columns-of-the-same-row"><code>{column}</code></a> included</td>
+</tr>
+<tr>
+<td><code>spec.bands[].message</code></td>
+<td>yes</td>
+<td>the band's sentence, <code>{col}</code>-templated</td>
+</tr>
+<tr>
+<td><code>spec.bands[].fields</code></td>
+<td>no</td>
+<td>what the payload's <code>fields</code> carries besides the message's columns, as <code>spec.emit.fields</code></td>
+</tr>
+<tr>
+<td><code>spec.bands[].from</code></td>
+<td>no</td>
+<td>a list of band names, the default's allowed: the band decides only when the row comes from one of them. Absent, it decides from any band: <a href="#only-from-some-bands">Only from some bands</a></td>
+</tr>
+<tr>
+<td><code>spec.default.name</code></td>
+<td>yes</td>
+<td>the band of a subject in no band. None of the bands may carry it</td>
+</tr>
+<tr>
+<td><code>spec.default.message</code>, <code>spec.default.fields</code></td>
+<td>no; <code>message</code> is required with <code>descent: decide</code></td>
+<td>the sentence and the fields of a descent into no band</td>
+</tr>
+<tr>
+<td><code>spec.descent</code></td>
+<td>no</td>
+<td><code>silent</code> (the default) or <code>decide</code>: <a href="#a-descent">A descent</a></td>
+</tr>
+<tr>
+<td><code>spec.emit.type</code>, <code>spec.emit.key</code></td>
+<td>as for one condition</td>
+<td>shared by the whole table. <code>spec.emit.message</code> and <code>spec.emit.fields</code> are refused: each band carries its own</td>
+</tr>
+</tbody>
+</table>
+<p><code>roll</code> works for the whole table, as for one condition. A table also works on a metric:
+<a href="#a-table-on-a-metric">A table on a metric</a>.</p>
+<h3 id="which-band-a-row-is-in">Which band a row is in</h3>
+<p>A line can hold, fail, or say nothing: its value is empty, or cannot be compared. So a band is:</p>
+<table>
+<thead>
+<tr>
+<th>Shown</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code></td>
+<td>every line holds</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td>a line fails</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>no line fails, one says nothing</td>
+</tr>
+</tbody>
+</table>
+<p>The bands are read in the order written. The row is in the first band that is <code>in</code>, <strong>unless a <code>?</code>
+came before it</strong>:</p>
+<div class="highlight"><pre><span></span><code>palier-3 ?   palier-2 in   palier-1 in   → unknown, not palier-2
+</code></pre></div>
+<p>Nothing proves that the row is out of <code>palier-3</code>. So its band is unknown: a missing figure never
+becomes a band. A row is in no band only when every band is <code>out</code>.</p>
+<h3 id="what-decides">What decides</h3>
+<p>No band counts as the lowest.</p>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>Now</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anything</td>
+<td>unknown</td>
+<td>nothing; the row keeps its band</td>
+</tr>
+<tr>
+<td>never known</td>
+<td>a band, or no band</td>
+<td>silent: this is where the row starts</td>
+</tr>
+<tr>
+<td>a band, or no band</td>
+<td>a higher band with no <code>from</code>, or whose <code>from</code> names the band left</td>
+<td><strong>decides</strong>: the band reached, from the one before</td>
+</tr>
+<tr>
+<td>a band, or no band</td>
+<td>a higher band whose <code>from</code> does not name the band left</td>
+<td>silent: the row takes the band all the same</td>
+</tr>
+<tr>
+<td>a band</td>
+<td>the same band</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>a band</td>
+<td>a lower band</td>
+<td>the row takes the lower band. It decides only under <code>descent: decide</code>, and only when the band reached has no <code>from</code> or its <code>from</code> names the band left</td>
+</tr>
+<tr>
+<td>a band</td>
+<td>no band</td>
+<td>the row takes no band. It decides only under <code>descent: decide</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A jump decides once.</strong> From <code>hors-palier</code> straight to <code>palier-2</code>: one decision, as <code>palier-2</code>.</li>
+<li><strong>A silent descent re-arms a rise.</strong> <code>palier-2</code>, then <code>palier-1</code>, then <code>palier-2</code> again: the
+  second <code>palier-2</code> decides again.</li>
+<li><strong>The starting point is silent.</strong> At an apply, or at <code>lm process enable</code>, every row is read once,
+  as for <a href="../processes/#decided-on-entry">one condition</a>.</li>
+</ul>
+<h4 id="a-descent">A descent</h4>
+<p><code>descent: silent</code>, the default, keeps a descent quiet: the row takes its lower band, and nothing
+lands in the inbox. <code>descent: decide</code> decides on a descent too. The decision speaks with the band
+reached's message, or with <code>default.message</code> on a descent into no band. So <code>default.message</code> is
+then required.</p>
+<h4 id="only-from-some-bands">Only from some bands</h4>
+<p>A band can decide only for a row that comes from certain bands. The sales manager asks "who
+climbed from palier 1 to palier 2", not "who is in palier 2":</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 95-bonus-from-palier-1.yaml — palier-2 decides only for a salesperson who climbs from palier-1.</span>
+<span class="c1">#</span>
+<span class="c1"># Over the DeskSalesperson Entity (entities/96-salesperson.yaml), with the bands of 35-bonus-bands.yaml. `from` says</span>
+<span class="c1"># whether reaching a band decides: a salesperson who jumps from hors-palier straight to palier-2 takes the band, silently.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bonus-palier-1-to-2</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> event</span><span class="p">:</span><span class="w"> </span><span class="nv">data.row.changed</span><span class="p p-Indicator">,</span><span class="nt"> table</span><span class="p">:</span><span class="w"> </span><span class="nv">connector.v_desksalesperson</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">bands</span><span class="p">:</span><span class="w">                         </span><span class="c1"># highest first</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">palier-2</span>
+<span class="w">      </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">palier-1</span><span class="p p-Indicator">]</span><span class="w">           </span><span class="c1"># decides only for a salesperson who comes from palier-1</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ca&gt;=120000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_marge&gt;=25</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_avoirs&lt;=3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_encaisse&gt;=90</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">monte</span><span class="nv"> </span><span class="s">du</span><span class="nv"> </span><span class="s">palier</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">au</span><span class="nv"> </span><span class="s">palier</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">CA</span><span class="nv"> </span><span class="s">{ca}</span><span class="nv"> </span><span class="s">€"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">palier-1</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ca&gt;=80000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_marge&gt;=22</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_avoirs&lt;=5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_encaisse&gt;=70</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">entre</span><span class="nv"> </span><span class="s">au</span><span class="nv"> </span><span class="s">palier</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">CA</span><span class="nv"> </span><span class="s">{ca}</span><span class="nv"> </span><span class="s">€"</span>
+<span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">hors-palier</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.bonus-palier-1-to-2</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">commercial</span>
+</code></pre></div>
+<p>Over the salespeople of <a href="#the-decision">the decision below</a>, applied on the first evening's export.
+The second evening (<code>acme-salespeople-day2.csv</code>), V-01 jumps from <code>hors-palier</code> straight to
+<code>palier-2</code>, and V-03 slips to <code>palier-1</code>. Then the first evening's file again: V-03 climbs back to
+<code>palier-2</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>lm<span class="w"> </span>process<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>docs/apps/demo/processes/95-bonus-from-palier-1.yaml
+<span class="go">Applied process "bonus-palier-1-to-2" → table connector.v_desksalesperson, emits decision.bonus-palier-1-to-2</span>
+<span class="go">warning: managed index on connector.t_acme_desk_salespeople is pending; Entity Process reads may be slower until it is ready</span>
+<span class="gp">$ </span>lm<span class="w"> </span>connector<span class="w"> </span>run<span class="w"> </span>acme-desk-salespeople
+<span class="go">run scheduled: 3a3f7cec-87da-4862-acad-7dc986131b0f</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>--process<span class="w"> </span>bonus-palier-1-to-2
+<span class="go">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+<span class="gp">$ </span>lm<span class="w"> </span>entity<span class="w"> </span>get<span class="w"> </span>DeskSalesperson
+<span class="go">COMMERCIAL  CA      TAUX_MARGE  TAUX_AVOIRS  TAUX_ENCAISSE  _CONFLICTS</span>
+<span class="go">V-01        130000  30          2            95             {}</span>
+<span class="go">V-02        90000   23          4            75             {}</span>
+<span class="go">V-03        95000   24          4            80             {}</span>
+<span class="go">V-04                24          3            80             {}</span>
+<span class="gp">$ </span>lm<span class="w"> </span>connector<span class="w"> </span>run<span class="w"> </span>acme-desk-salespeople
+<span class="go">run scheduled: 6409042f-2306-4965-80b5-7ce14fd5333d</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>--process<span class="w"> </span>bonus-palier-1-to-2
+<span class="go">ID  WHEN      PROCESS              MESSAGE                                           ENTITY_KEY</span>
+<span class="go">21  just now  bonus-palier-1-to-2  V-03 monte du palier 1 au palier 2 — CA 130000 €  V-03</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>get<span class="w"> </span><span class="m">21</span>
+<span class="go">DECISION   21 · bonus-palier-1-to-2 · 2026-12-13 12:45 · open</span>
+<span class="go">MESSAGE    V-03 monte du palier 1 au palier 2 — CA 130000 €</span>
+<span class="go">BAND       palier-2 · rise from palier-1</span>
+<span class="go">           ca&gt;=120000: holds (ca 130000)</span>
+<span class="go">           taux_marge&gt;=25: holds (taux_marge 30)</span>
+<span class="go">           taux_avoirs&lt;=3: holds (taux_avoirs 2)</span>
+<span class="go">           taux_encaisse&gt;=90: holds (taux_encaisse 95)</span>
+<span class="go">KEY        V-03</span>
+<span class="go">READ       ca: 130000</span>
+<span class="go">           taux_marge: 30</span>
+<span class="go">           taux_avoirs: 2</span>
+<span class="go">           taux_encaisse: 95</span>
+<span class="go">           commercial: V-03</span>
+<span class="go">DATA AS OF 2026-12-13 12:45 (held by acme-desk-salespeople/default)</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>get<span class="w"> </span><span class="m">21</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.band.from
+<span class="go">"palier-1"</span>
+</code></pre></div>
+<p>V-01 reached <code>palier-2</code> from <code>hors-palier</code>: silent. V-03 came from <code>palier-1</code>: it decides. V-03's
+slip and V-01's fall back to <code>hors-palier</code> are descents, silent.</p>
+<ul>
+<li><strong><code>when</code> still sets the band.</strong> <code>from</code> only says whether reaching it decides.</li>
+<li><strong>A move from elsewhere is silent, but the row takes the band.</strong> V-01 is in <code>palier-2</code> all the
+  same. If it falls to <code>palier-1</code> and comes back to <code>palier-2</code>, that move decides.</li>
+<li><strong>A jump is one move, from the band left.</strong> From <code>a</code> straight to <code>c</code>, <code>c</code>'s <code>from</code> is read
+  against <code>a</code>, never against a band in between.</li>
+<li><strong>The default's name is allowed:</strong> <code>from: [hors-palier]</code> decides only for a salesperson who was
+  in no band.</li>
+<li><strong>Under <code>descent: decide</code>,</strong> <code>from</code> filters a descent into its band the same way. The default
+  takes no <code>from</code>: a descent into no band decides as <code>descent</code> says.</li>
+<li><strong>Under <code>descent: silent</code>,</strong> a <code>from</code> that names only bands above is refused: every move into the
+  band would be a descent, and a silent one.</li>
+<li><strong>The starting point is silent,</strong> as without <code>from</code>.</li>
+</ul>
+<p>The decision says where the row came from: <code>rise from palier-1</code> in <code>BAND</code>, <code>band.from</code> in <code>-o json</code>.</p>
+<h3 id="a-re-apply">A re-apply</h3>
+<ul>
+<li><strong>A change to the bands' lines, their order or their names</strong> is a new, silent starting point.</li>
+<li><strong>A change to a message, <code>fields</code>, <code>from</code>, <code>type</code>, <code>key</code>, the default or <code>descent</code></strong> keeps what
+  was seen.</li>
+</ul>
+<h3 id="a-row-deleted">A row deleted</h3>
+<p>A row removed from the source is forgotten silently, after at most ten minutes, <strong>whatever
+<code>descent</code> says</strong>. No value is left to prove a descent. If the row comes back into a band, that is a
+rise from the default: it decides.</p>
+<h3 id="the-decision">The decision</h3>
+<p>The decision's message and fields are the band reached's, or the default's on a descent into no
+band. The decision carries its band, and <code>lm inbox get</code> shows it.</p>
+<p>Land the salespeople and their Entity, then apply the table. The export of the first evening puts
+V-01 under both bands, V-02 in <code>palier-1</code>, V-03 in <code>palier-2</code>, and leaves V-04's turnover empty:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.selfhost.yml<span class="w"> </span>cp<span class="w"> </span>docs/apps/demo/data/acme-salespeople.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>hub:/tmp/drop/1/acme-desk/acme-salespeople.csv
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>lm<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>docs/apps/demo/sources/92-salespeople.yaml
+<span class="go">Applied connector "acme-desk-salespeople" — 1 endpoint</span>
+<span class="gp">$ </span>lm<span class="w"> </span>connector<span class="w"> </span>run<span class="w"> </span>acme-desk-salespeople
+<span class="go">run scheduled: a4d36a07-4d82-4ef3-ad6b-4b2d1f63ce00</span>
+</code></pre></div>
+<p>Once the run reads <code>Completed</code> in <code>lm run list</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>lm<span class="w"> </span>entity<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>docs/apps/demo/entities/96-salesperson.yaml
+<span class="go">Applied entity "DeskSalesperson" → connector."v_desksalesperson"</span>
+<span class="gp">$ </span>lm<span class="w"> </span>process<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>docs/apps/demo/processes/35-bonus-bands.yaml
+<span class="go">Applied process "bonus-commercial" → table connector.v_desksalesperson, emits decision.bonus-commercial</span>
+<span class="go">warning: managed index on connector.t_acme_desk_salespeople is pending; Entity Process reads may be slower until it is ready</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>--process<span class="w"> </span>bonus-commercial
+<span class="go">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+</code></pre></div>
+<p>The apply is the starting point: nothing decides. The index warning clears by itself once the index
+is ready (<a href="../processes/#watch-an-entity">Watch an Entity</a>). The next evening, V-01 reaches <code>palier-2</code> and V-03
+slips to <code>palier-1</code>. Copy <code>acme-salespeople-day2.csv</code> over the same file and run the connector:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>lm<span class="w"> </span>connector<span class="w"> </span>run<span class="w"> </span>acme-desk-salespeople
+<span class="go">run scheduled: 4a6da8cc-6c95-4f99-950d-5d96efbcf816</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>--process<span class="w"> </span>bonus-commercial
+<span class="go">ID  WHEN      PROCESS           MESSAGE                                                    ENTITY_KEY</span>
+<span class="go">7   just now  bonus-commercial  V-01 entre au palier 2 (2 %) — CA 130000 €, encaissé 95 %  V-01</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>get<span class="w"> </span><span class="m">7</span>
+<span class="go">DECISION   7 · bonus-commercial · 2026-12-10 22:50 · open</span>
+<span class="go">MESSAGE    V-01 entre au palier 2 (2 %) — CA 130000 €, encaissé 95 %</span>
+<span class="go">BAND       palier-2 · rise from hors-palier</span>
+<span class="go">           ca&gt;=120000: holds (ca 130000)</span>
+<span class="go">           taux_marge&gt;=25: holds (taux_marge 30)</span>
+<span class="go">           taux_avoirs&lt;=3: holds (taux_avoirs 2)</span>
+<span class="go">           taux_encaisse&gt;=90: holds (taux_encaisse 95)</span>
+<span class="go">KEY        V-01</span>
+</code></pre></div>
+<p>V-01 jumped from <code>hors-palier</code> straight to <code>palier-2</code>: one decision, as <code>palier-2</code>. V-03's descent is
+silent under <code>descent: silent</code>.</p>
+<p><code>BAND</code> is the band reached, the move (<code>rise</code> or <code>descent</code>), and the band it came from. Under it,
+each line of the band reached, with the values it read. A descent also shows the band left, its
+lines read again: <code>LEFT</code>.</p>
+<p>Apply the table again with <code>descent: decide</code> (a change to <code>descent</code> keeps what was seen), then
+copy the third evening's export, <code>acme-salespeople-day3.csv</code>, and the fourth, <code>acme-salespeople-day4.csv</code>,
+running the connector after each. V-01 slips to <code>palier-1</code>, then out of both bands:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 36-bonus-bands-descent.yaml — the same table, applied again with `descent: decide`: a descent decides too.</span>
+<span class="c1">#</span>
+<span class="c1"># Over the DeskSalesperson Entity (entities/96-salesperson.yaml). The bands are read highest first: a salesperson below</span>
+<span class="c1"># both who reaches palier-2 decides once, as palier-2. A descent decides, with the band reached's message, or the default's.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bonus-commercial</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> event</span><span class="p">:</span><span class="w"> </span><span class="nv">data.row.changed</span><span class="p p-Indicator">,</span><span class="nt"> table</span><span class="p">:</span><span class="w"> </span><span class="nv">connector.v_desksalesperson</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">bands</span><span class="p">:</span><span class="w">                         </span><span class="c1"># highest first</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">palier-2</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ca&gt;=120000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_marge&gt;=25</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_avoirs&lt;=3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_encaisse&gt;=90</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">entre</span><span class="nv"> </span><span class="s">au</span><span class="nv"> </span><span class="s">palier</span><span class="nv"> </span><span class="s">2</span><span class="nv"> </span><span class="s">(2</span><span class="nv"> </span><span class="s">%)</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">CA</span><span class="nv"> </span><span class="s">{ca}</span><span class="nv"> </span><span class="s">€,</span><span class="nv"> </span><span class="s">encaissé</span><span class="nv"> </span><span class="s">{taux_encaisse}</span><span class="nv"> </span><span class="s">%"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">palier-1</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ca&gt;=80000</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_marge&gt;=22</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_avoirs&lt;=5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">taux_encaisse&gt;=70</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">entre</span><span class="nv"> </span><span class="s">au</span><span class="nv"> </span><span class="s">palier</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">(1</span><span class="nv"> </span><span class="s">%)</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">CA</span><span class="nv"> </span><span class="s">{ca}</span><span class="nv"> </span><span class="s">€,</span><span class="nv"> </span><span class="s">encaissé</span><span class="nv"> </span><span class="s">{taux_encaisse}</span><span class="nv"> </span><span class="s">%"</span>
+<span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">hors-palier</span><span class="p p-Indicator">,</span><span class="nt"> message</span><span class="p">:</span><span class="w"> </span><span class="s">"{commercial}</span><span class="nv"> </span><span class="s">sort</span><span class="nv"> </span><span class="s">des</span><span class="nv"> </span><span class="s">paliers"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">descent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decide</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.bonus-commercial</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">commercial</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>lm<span class="w"> </span>process<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>docs/apps/demo/processes/36-bonus-bands-descent.yaml
+<span class="go">Applied process "bonus-commercial" → table connector.v_desksalesperson, emits decision.bonus-commercial</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>--process<span class="w"> </span>bonus-commercial
+<span class="go">ID  WHEN      PROCESS           MESSAGE                                                    ENTITY_KEY</span>
+<span class="go">15  just now  bonus-commercial  V-01 sort des paliers                                      V-01</span>
+<span class="go">11  just now  bonus-commercial  V-01 entre au palier 1 (1 %) — CA 90000 €, encaissé 75 %   V-01</span>
+<span class="go">7   just now  bonus-commercial  V-01 entre au palier 2 (2 %) — CA 130000 €, encaissé 95 %  V-01</span>
+<span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>get<span class="w"> </span><span class="m">11</span>
+<span class="go">DECISION   11 · bonus-commercial · 2026-12-10 22:50 · open</span>
+<span class="go">MESSAGE    V-01 entre au palier 1 (1 %) — CA 90000 €, encaissé 75 %</span>
+<span class="go">BAND       palier-1 · descent from palier-2</span>
+<span class="go">           ca&gt;=80000: holds (ca 90000)</span>
+<span class="go">           taux_marge&gt;=22: holds (taux_marge 23)</span>
+<span class="go">           taux_avoirs&lt;=5: holds (taux_avoirs 4)</span>
+<span class="go">           taux_encaisse&gt;=70: holds (taux_encaisse 75)</span>
+<span class="go">LEFT       palier-2</span>
+<span class="go">           ca&gt;=120000: fails (ca 90000)</span>
+<span class="go">           taux_marge&gt;=25: fails (taux_marge 23)</span>
+<span class="go">           taux_avoirs&lt;=3: fails (taux_avoirs 4)</span>
+<span class="go">           taux_encaisse&gt;=90: fails (taux_encaisse 75)</span>
+<span class="go">KEY        V-01</span>
+</code></pre></div>
+<p>A descent into no band has no line of its own. It speaks with the default's message. <code>BANDS</code> lists
+each band, in the table's order: the salesperson is known in no band, so it is <code>out</code> of each:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>lm<span class="w"> </span>inbox<span class="w"> </span>get<span class="w"> </span><span class="m">15</span>
+<span class="go">DECISION   15 · bonus-commercial · 2026-12-10 22:51 · open</span>
+<span class="go">MESSAGE    V-01 sort des paliers</span>
+<span class="go">BAND       hors-palier · descent from palier-1</span>
+<span class="go">LEFT       palier-1</span>
+<span class="go">           ca&gt;=80000: fails (ca 50000)</span>
+<span class="go">           taux_marge&gt;=22: fails (taux_marge 10)</span>
+<span class="go">           taux_avoirs&lt;=5: fails (taux_avoirs 10)</span>
+<span class="go">           taux_encaisse&gt;=70: fails (taux_encaisse 10)</span>
+<span class="go">BANDS      palier-2 out · palier-1 out</span>
+<span class="go">KEY        V-01</span>
+</code></pre></div>
+<p>The payload carries the same, under <code>band</code>: <a href="../processes-metrics/#what-a-decision-cites">What a decision cites</a>. The
+business app shows it first in the decision's detail, under « Palier ». A period closes on the
+table's bands with <a href="../periods/#close-by-a-table-of-bands"><code>lm period close --process</code></a>.</p>
+<h3 id="a-table-on-a-metric">A table on a metric</h3>
+<p>A process on a metric can declare <code>bands</code>, <code>default</code> and <code>descent</code> in place of <code>spec.when</code>. The
+metric's group is the subject, so there is no <code>emit.key</code>: it is refused here. Every band's lines,
+message and fields name columns of the metric. A column it lacks is refused under its own path,
+for example <code>spec.bands[0].when</code>.</p>
+<p>The table works as on rows. Each new result of the metric puts each group in a band, and the
+decision names the band reached under <code>band</code>. A group missing from a result is forgotten at once,
+silently (a row goes after ten minutes).</p>
+<p>One thing differs: the <strong>« since »</strong>. When a group rises from no band, the evidence says since
+which result its lines did not hold, as for one condition. A move between two bands, and any
+descent, cite none: the hub cannot prove it, so it says nothing. <code>band.from</code> names where the group
+came from.</p>
+<p>Over <a href="../processes-metrics/#watch-a-metric">the products' ordered value</a>, with <code>descent: decide</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 52-product-value-bands.yaml — a table of bands on a metric: one decision when a product changes band, either way.</span>
+<span class="c1">#</span>
+<span class="c1"># Over metrics/60-product-value.yaml: each product's ordered value. The bands are read highest first; the metric's</span>
+<span class="c1"># group (the product) is the subject, so there is no emit.key. descent: decide: a product that falls into a lower band,</span>
+<span class="c1"># or out of every band, decides too, with that band's sentence or the default's.</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps.lumnik.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Process</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product-value-bands</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">desk</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">metric.published</span>
+<span class="w">    </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">product_value</span>
+<span class="w">  </span><span class="nt">bands</span><span class="p">:</span><span class="w">                         </span><span class="c1"># highest first</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gros</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">order_value&gt;=3000</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{code}</span><span class="nv"> </span><span class="s">passe</span><span class="nv"> </span><span class="s">parmi</span><span class="nv"> </span><span class="s">les</span><span class="nv"> </span><span class="s">gros</span><span class="nv"> </span><span class="s">produits</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">{order_value}</span><span class="nv"> </span><span class="s">€</span><span class="nv"> </span><span class="s">commandés"</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">moyen</span>
+<span class="w">      </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">order_value&gt;=1000</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="s">"{code}</span><span class="nv"> </span><span class="s">passe</span><span class="nv"> </span><span class="s">parmi</span><span class="nv"> </span><span class="s">les</span><span class="nv"> </span><span class="s">produits</span><span class="nv"> </span><span class="s">moyens</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">{order_value}</span><span class="nv"> </span><span class="s">€</span><span class="nv"> </span><span class="s">commandés"</span>
+<span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">petit</span><span class="p p-Indicator">,</span><span class="nt"> message</span><span class="p">:</span><span class="w"> </span><span class="s">"{code}</span><span class="nv"> </span><span class="s">redescend</span><span class="nv"> </span><span class="s">parmi</span><span class="nv"> </span><span class="s">les</span><span class="nv"> </span><span class="s">petits</span><span class="nv"> </span><span class="s">produits</span><span class="nv"> </span><span class="s">—</span><span class="nv"> </span><span class="s">{order_value}</span><span class="nv"> </span><span class="s">€</span><span class="nv"> </span><span class="s">commandés"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">descent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decide</span>
+<span class="w">  </span><span class="nt">emit</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision.product-value-bands</span>
+</code></pre></div>
+<p>Applied on the orders of <a href="../processes/#decided-on-entry">day 2</a>, every product starts where it is, silently.
+The export of day 3 brings P-1003's order of 5 000 €, a rise from <code>petit</code> straight to <code>gros</code>; the
+export of day 2 again, without it, a descent:</p>
+<div class="highlight"><pre><span></span><code>$ lm process apply -f docs/apps/demo/processes/52-product-value-bands.yaml
+Applied process "product-value-bands" → metric product_value, emits decision.product-value-bands
+$ lm inbox --process product-value-bands
+ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY
+$ lm connector run acme-desk-orders-typed
+run scheduled: ac86254f-bf61-4226-8e58-24c6929e3f6c
+$ lm inbox --process product-value-bands
+ID   WHEN      PROCESS              MESSAGE                                                  ENTITY_KEY
+344  just now  product-value-bands  P-1003 passe parmi les gros produits — 5090 € commandés  {"code":"P-1003"}
+$ lm inbox get 344
+DECISION   344 · product-value-bands · 2026-12-11 19:15 · open
+MESSAGE    P-1003 passe parmi les gros produits — 5090 € commandés
+BAND       gros · rise from petit
+           order_value&gt;=3000: holds (order_value 5090)
+METRIC     Valeur commandée par produit (suivie) · result 115 · as of 2026-12-11 19:15 (held by acme-desk-orders-typed/default)
+SUBJECT    code P-1003
+WHY        order_value &gt;= 3000: 5090 EUR, 2090 inside  (sum(amount), by code)
+SINCE      not met at result 107
+ENDS WHEN  order_value &lt; 3000
+DISPUTED   0
+$ lm connector run acme-desk-orders-typed
+run scheduled: c6e3acf0-e253-4854-857a-c63660515475
+$ lm inbox --process product-value-bands
+ID   WHEN      PROCESS              MESSAGE                                                      ENTITY_KEY
+355  just now  product-value-bands  P-1003 redescend parmi les petits produits — 90 € commandés  {"code":"P-1003"}
+344  just now  product-value-bands  P-1003 passe parmi les gros produits — 5090 € commandés      {"code":"P-1003"}
+$ lm inbox get 355
+DECISION   355 · product-value-bands · 2026-12-11 19:15 · open
+MESSAGE    P-1003 redescend parmi les petits produits — 90 € commandés
+BAND       petit · descent from gros
+LEFT       gros
+           order_value&gt;=3000: fails (order_value 90)
+BANDS      gros out · moyen out
+METRIC     Valeur commandée par produit (suivie) · result 123 · as of 2026-12-11 19:15 (held by acme-desk-orders-typed/default)
+SUBJECT    code P-1003
+DISPUTED   0
+</code></pre></div>
+<p>The rise cites since when its line did not hold (<code>SINCE not met at result 107</code>). The descent cites
+none, and shows the band left and every band, as on rows.</p>
+<p>With <a href="../metrics-periods/#rearm-or-continue"><code>roll: rearm</code></a>, a new period starts every group in no
+band. A group in a band at the period's first result rises from the default: <code>band.from</code> is the
+default, and its « since » is the period that started. No descent is decided at the roll, even
+under <code>descent: decide</code>.</p>
+<p>A descent keeps its whole proof: the payload's <code>band</code> and the evidence's <code>values</code>. <code>lm inbox get</code>
+and the app show it, and the model can explain it: <a href="../processes-metrics/#a-descents-explanation">A descent's explanation</a>.
+A rise is explained as an entry.</p>
+<p>Rename a band or the default, reorder the bands, or change a band's lines, and the watch starts
+again from the next result, silently: no decision for the change. A change to a message, <code>fields</code>
+or <code>descent</code> keeps what was seen.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../periods/#close-by-a-table-of-bands">Periods</a> — close a period with the bands of one table</li>
+<li><a href="../processes-metrics/">Watch a metric</a> — what a decision on a metric cites, and its detail</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.tracking", "navigation.top", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

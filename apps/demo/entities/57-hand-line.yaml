@@ -1,0 +1,8 @@
+# 57-hand-line.yaml — one row per sales line of docs/apps/metrics.md: matched on the line, so no line replaces another.
+kind: Entity
+name: HandLine
+match: [line]
+scopes: [desk]
+sources:
+  - table: t_hand_lines
+    map: { line: line, product: product, amount: amount }

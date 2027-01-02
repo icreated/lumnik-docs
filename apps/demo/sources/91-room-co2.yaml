@@ -1,0 +1,23 @@
+# 91-room-co2.yaml — the meeting rooms' CO₂ readings: one line per reading, as the sensors' gateway exports them.
+#
+# Lands connector.t_acme_desk_room_co2: `measured_at` a timestamp (UTC), `co2_ppm` a number. Several lines per room,
+# in the order they reached the gateway, not the order they were measured. Read by entities/85-room.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-desk-room-co2
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/room-co2.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-date: { column: measured_at, formats: ["yyyy-MM-dd HH:mm:ss"] }
+      - parse-number: { column: co2_ppm, decimal-separator: "." }

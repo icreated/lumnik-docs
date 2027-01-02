@@ -1,0 +1,17 @@
+# 91-refused-members-field.yaml — refused: a member's field must be a column of the members' view.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: fire-zone-battery
+spec:
+  scope: fire
+  on: { event: data.row.changed, table: connector.v_firezone }
+  when: [ "oldest_heartbeat<now-{heartbeat_minutes}m" ]
+  emit:
+    type: decision.fire-zone-battery
+    key: zone
+    message: "Zone {zone}: coverage not attested"
+    members:
+      entity: FireDetector
+      on: { zone: zone }
+      fields: [detector, battery]

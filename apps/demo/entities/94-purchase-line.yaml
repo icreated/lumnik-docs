@@ -1,0 +1,12 @@
+# 94-purchase-line.yaml — the buyers' purchase lines, typed: what metrics/83-supplier-promises.yaml measures.
+#
+# Over the typed source (sources/99-purchase-lines.yaml). `zone: Europe/Paris`: a reception time is read as its day
+# in Paris, the business's day.
+kind: Entity
+name: BuyPurchaseLine
+match: [ligne]
+scopes: [buy]
+zone: Europe/Paris
+sources:
+  - table: t_acme_buy_purchase_lines
+    map: { ligne: ligne, fournisseur: fournisseur, commande_le: commande_le, promis_le: promis_le, recu_le: recu_le }

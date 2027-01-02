@@ -1,0 +1,21 @@
+# 90-fire-zone-not-attested.yaml — a zone whose coverage is no longer attested: one of its detectors was not heard
+# within its period. The decision names each silent detector, oldest first: the technician goes to a detector.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: fire-zone-not-attested
+spec:
+  scope: fire
+  on: { event: data.row.changed, table: connector.v_firezone }
+  when: [ "oldest_heartbeat<now-{heartbeat_minutes}m" ]
+  emit:
+    type: decision.fire-zone-not-attested
+    key: zone
+    message: "Zone {zone} ({label}): coverage not attested"
+    members:
+      entity: FireDetector
+      on: { zone: zone }
+      when: [ "last_heartbeat_at<now-{heartbeat_minutes}m" ]
+      fields: [detector, last_heartbeat_at]
+      order: last_heartbeat_at
+      limit: 20

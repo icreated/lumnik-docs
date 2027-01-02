@@ -1,0 +1,18 @@
+# 50-product-enters-a.yaml — tell the desk when a product enters class A.
+#
+# Watches the stored results of metrics/60-product-value.yaml. A product already in A when the process is applied is
+# the baseline: it decides nothing. One that enters A later decides once, and again only after it has left A.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: product-enters-a
+spec:
+  scope: desk
+  on:
+    event: metric.published
+    metric: product_value
+  when:
+    - abc_class=A
+  emit:
+    type: decision.product-enters-a
+    message: "{code} passe en classe A — {order_value} €"

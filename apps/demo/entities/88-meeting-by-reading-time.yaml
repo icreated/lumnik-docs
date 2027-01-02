@@ -1,0 +1,15 @@
+# 88-meeting-by-reading-time.yaml — the same meetings, joined to DeskRoom by the time of its reading rather than by the
+# room. It applies; a process on it is refused (processes/85-refused-meeting-by-reading.yaml): a new reading of a room
+# would not say which meetings it reaches.
+kind: Entity
+name: DeskMeetingByReading
+match: [meeting]
+scopes: [desk]
+sources:
+  - table: t_acme_desk_meetings
+    map: { meeting: meeting, room: room, starts_at: starts_at }
+joins:
+  - table: v_deskroom
+    from: starts_at
+    to: measured_at
+    map: { co2_ppm: co2_ppm }

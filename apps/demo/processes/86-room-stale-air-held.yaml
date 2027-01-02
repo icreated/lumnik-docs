@@ -1,0 +1,16 @@
+# 86-room-stale-air-held.yaml — a meeting room whose CO₂ stays above 1000 ppm for 2 minutes: one decision, once it has
+# held. A reading above, then one below within the 2 minutes, owes nothing. The rooms are DeskRoom's
+# (entities/85-room.yaml). 2 minutes keeps the demo short; an operator writes 30m, or a column: "{hold_minutes}m".
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: room-stale-air-held
+spec:
+  scope: desk
+  on: { event: data.row.changed, table: connector.v_deskroom }
+  hold: 2m
+  when: [ "co2_ppm>1000" ]
+  emit:
+    type: decision.room-stale-air-held
+    key: room
+    message: "{room}: CO₂ above 1000 ppm since {held_since} — {co2_ppm} ppm, measured {measured_at}"

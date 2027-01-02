@@ -1,0 +1,24 @@
+# 71-refused-entry-alias.yaml — an entry names states by their code; `Prêt` is an alias of READY.
+#
+# Expect: 400, spec.entries[0].states names 'Prêt', an alias of READY — name the code.
+apiVersion: apps.lumnik.io/v1
+kind: Workflow
+metadata:
+  name: loading
+spec:
+  scope: logistics
+  provenance: declared
+  on:
+    table: connector.t_acme_desk_loadings
+    column: status
+    key: loading_no
+  states:
+    - code: PREPARING
+      initial: true
+    - code: READY
+      aliases: [Prêt]
+    - code: SHIPPED
+      terminal: true
+  entries:
+    - name: ready-to-ship
+      states: [Prêt, SHIPPED]

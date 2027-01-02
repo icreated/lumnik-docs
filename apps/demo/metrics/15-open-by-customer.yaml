@@ -1,0 +1,18 @@
+# A materialised metric an Entity joins (#2288): what each customer still has on order. See docs/entities-metric-joins.md.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: open_by_customer
+spec:
+  scope: desk
+  title: En cours par client
+  description: Ce que chaque client a encore en commande.
+  source:
+    entity: DeskOrder
+  where:
+    - status~cours
+  materialize: true            # an Entity joins a stored result only
+  by: [code]                   # the join meets it on this key
+  measures:
+    open_amount: { sum: amount, unit: EUR }
+    open_orders: { count: rows }

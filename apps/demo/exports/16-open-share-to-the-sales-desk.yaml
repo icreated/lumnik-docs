@@ -1,0 +1,24 @@
+# 16-open-share-to-the-sales-desk.yaml — each customer's share still in progress, to the sales desk's folder (#2300).
+#
+# It reads CustomerOpenShare (entities/16-customer-open-share.yaml), whose part_en_cours is a formula over two joined
+# metrics. Each run records the result of every metric the formula read: `lm export status` prints a Read line for each.
+apiVersion: apps.lumnik.io/v1
+kind: Export
+metadata:
+  name: open-share-to-the-sales-desk
+spec:
+  scope: desk
+  source:
+    entity: CustomerOpenShare
+  columns: [code, name, part_en_cours]
+  order: [code]
+  format: { kind: csv }
+  mode: snapshot
+  destination:
+    kind: sftp
+    host: 127.0.0.1
+    port: 2288
+    user: desk
+    path: /out/open-share.csv
+    password_env: SALES_DESK_SFTP
+    host_key_fingerprint: "SHA256:FINGERPRINT_READ_AT_REPLAY"

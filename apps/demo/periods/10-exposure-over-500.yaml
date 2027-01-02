@@ -1,0 +1,20 @@
+# 10-exposure-over-500.yaml — a second band on what a customer still has on order (#2302).
+#
+# With processes/15-exposure-over-1500.yaml it makes two tiers for `lm period close`: above 1 500 €, then above
+# 500 €, every other customer in the default tier. The close evaluates both conditions on each customer's row at the
+# cut; the decisions this Process emits on its own are not what the close reads.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: encours-au-dela-de-500
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_customerexposure
+  when:
+    - open_amount>500
+  emit:
+    type: decision.encours-au-dela-de-500
+    message: "Client {code} ({name}) : {open_amount} € encore en commande"
+    key: code

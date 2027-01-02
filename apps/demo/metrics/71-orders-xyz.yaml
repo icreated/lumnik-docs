@@ -1,0 +1,21 @@
+# 71-orders-xyz.yaml — how regular each product's demand is: X, Y or Z, with the numbers that class it.
+#
+# Over the typed orders (entities/56-order.yaml), as 70-orders-over-time.yaml. `preset: xyz` reads the entry's series:
+# its cv (the spread over the mean) gives X under 0.5, Y under 1, Z from 1. The entry's name names its columns: `xyz`
+# is the class, `xyz_cv` its cv, then the series' statistics and proofs.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: demand_xyz
+spec:
+  scope: desk
+  title: Régularité de la demande par produit
+  materialize: true
+  source:
+    entity: DeskOrder
+  by: [code]
+  measures:
+    order_value: { sum: amount, unit: EUR }
+  over_time:
+    xyz: { preset: xyz, of: order_value, period: { week: ordered_on }, horizon: 20 }
+    xyz_daily: { preset: xyz, of: order_value, period: { day: ordered_on }, horizon: 104 }

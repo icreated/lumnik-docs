@@ -1,0 +1,20 @@
+# 86-overdue-share.yaml — the share of open receivables more than 30 days past due: one row, the number
+# vitals/10-overdue-share.yaml judges (docs/apps/lux.md).
+#
+# Over the open items (entities/99-open-item.yaml). No `by`: the whole tenant is one row. `materialize: true`: a vital
+# reads a stored result, and Lux says which one.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: overdue_share
+spec:
+  scope: finance
+  title: Overdue share
+  description: The share of open receivables more than 30 days past due.
+  materialize: true
+  source:
+    entity: OpenItem
+  measures:
+    open_amount: { sum: amount, unit: EUR }
+    overdue_amount: { sum: amount, unit: EUR, where: [days_overdue>30] }
+    share: { formula: "round(overdue_amount / open_amount * 100, 1)", unit: "%" }

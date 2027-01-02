@@ -1,0 +1,6 @@
+lot,asset,product,loaded_at,unloaded_at,max_c,tolerance_minutes
+L-101,CR-1,yoghurts,2026-12-09 09:00:00,,6,15
+L-102,CR-1,minced meat,2026-12-09 09:58:00,2026-12-09 10:18:00,4,0
+L-103,CR-1,apples,2026-12-09 09:00:00,,12,120
+L-104,CR-1,minced meat,2026-12-09 10:48:00,,4,0
+L-105,CR-1,minced meat,2026-12-09 09:40:00,2026-12-09 10:05:00,4,0

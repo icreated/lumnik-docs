@@ -1,0 +1,20 @@
+# 83-basin-not-attested.yaml — tell the pool technician when a basin's free chlorine is too old to judge.
+#
+# Reads the clock: a reading measured more than 12 hours ago (the Entity's valid_for, entities/99-basin.yaml) enters,
+# with no new file, as time passes. While it does, basin-low-chlorine reads the value as unknown: the basin keeps where
+# it was, and its next fresh reading is judged from there.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: basin-not-attested
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_deskbasin
+  when:
+    - "measured_at<now-12h"
+  emit:
+    type: decision.basin-not-attested
+    key: basin
+    message: "Bassin {basin} : chlore libre non attesté — dernière mesure {measured_at}"

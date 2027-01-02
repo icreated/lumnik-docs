@@ -1,0 +1,19 @@
+# 16-dispute-rate.yaml — the share of the desk's orders in dispute, counted over the same orders.
+#
+# Over the typed orders (entities/56-order.yaml). `en_litige` keeps its own `where`: the rate divides
+# it by `commandes`, which counts every order. A denominator of 0 gives an empty rate, never 0.
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata:
+  name: dispute_rate
+spec:
+  scope: desk
+  title: Taux de litige
+  description: La part des commandes du desk en litige.
+  source:
+    entity: DeskOrder
+  measures:
+    commandes: { count: rows }
+    en_litige: { count: rows, where: [status~litige] }
+    montant_en_litige: { sum: amount, unit: EUR, where: [status~litige] }
+    taux_litige: { formula: "round(en_litige / commandes * 100, 1)", unit: "%" }

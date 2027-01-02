@@ -1,0 +1,19 @@
+# 32-hand-lines.yaml — the six sales lines of the first screen of docs/apps/metrics.md.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: hand-lines
+  connector_type: csv-file
+  scopes: [desk]
+
+spec:
+  transport:
+    kind: local
+    path: acme-desk/hand-lines.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-number: { column: amount, decimal-separator: "." }

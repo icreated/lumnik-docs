@@ -1,0 +1,23 @@
+# 15-exposure-over-1500.yaml — when what a customer still has on order passes 1 500 €, say so (#2288).
+#
+# It watches CustomerExposure (entities/15-customer-exposure.yaml), the ERP's customer joined to the metric
+# open_by_customer (metrics/15-open-by-customer.yaml). An order's run does not change the customer's row: the
+# metric's new result does. Each publication re-evaluates the customers whose figure changed, and only those.
+#
+# Expect: nothing on apply (P-1000 is already above, the starting point); when it drops below and comes back
+# above, one decision, which keeps the result it read.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: encours-au-dela-de-1500
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_customerexposure
+  when:
+    - open_amount>1500
+  emit:
+    type: decision.encours-au-dela-de-1500
+    message: "Client {code} ({name}) : {open_amount} € encore en commande"
+    key: code

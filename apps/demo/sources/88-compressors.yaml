@@ -1,0 +1,24 @@
+# 88-compressors.yaml — the maintenance register: one line per compressor, with the limits of its own rule.
+#
+# Lands connector.t_acme_plant_compressors: `window_minutes` the window its change is judged over, `rise_bar` and
+# `flow_drop` how far the pressure may rise and the flow fall over it. Read by entities/89-compressor.yaml.
+
+apiVersion: connectors.lumnik.io/v1
+kind: Connector
+metadata:
+  name: acme-plant-compressors
+  connector_type: csv-file
+  scopes: [plant]
+
+spec:
+  transport:
+    kind: local
+    path: acme-plant/compressors.csv
+  parser:
+    has_header: true
+  after_process: none
+  mapping:
+    cell:
+      - parse-number: { column: window_minutes, decimal-separator: "." }
+      - parse-number: { column: rise_bar, decimal-separator: "." }
+      - parse-number: { column: flow_drop, decimal-separator: "." }

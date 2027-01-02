@@ -1,0 +1,10 @@
+# 84-refused-previous-without-latest-by.yaml — refused: the reading before is counted back from the latest, and a
+# source without `latest_by` has no latest.
+kind: Entity
+name: PlantCompressorUnordered
+match: [asset]
+scopes: [plant]
+sources:
+  - table: t_acme_plant_telemetry
+    previous: 10m
+    map: { asset: asset, pressure_bar: pressure_bar, measured_at: measured_at }

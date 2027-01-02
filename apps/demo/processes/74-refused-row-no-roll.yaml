@@ -1,0 +1,20 @@
+# 74-refused-row-no-roll.yaml — refused: it reads a joined window and does not say what a new period does (#2304).
+#
+# 73-family-quarter-decline.yaml without `roll:`. A column joined from a periods entry is a window, as on the metric:
+# rearm or continue is a business choice, with no default.
+apiVersion: apps.lumnik.io/v1
+kind: Process
+metadata:
+  name: family-quarter-decline-no-roll
+spec:
+  scope: desk
+  on:
+    event: data.row.changed
+    table: connector.v_deskfamilyquarter
+  when:
+    - trimestre_croissance_ca<-10
+    - trimestre_days>=20
+  emit:
+    type: decision.family-quarter-decline-no-roll
+    message: "{famille} : trimestre à date {trimestre_croissance_ca} %"
+    key: famille

@@ -1,0 +1,16 @@
+# 05-by-hand.yaml — six sales lines, one figure at a time, to do again by hand (docs/apps/metrics.md).
+apiVersion: apps.lumnik.io/v1
+kind: Metric
+metadata: { name: by_hand }
+spec:
+  scope: desk
+  title: Sales by product
+  source: { entity: HandLine }        # 1. the rows
+  by: [product]                       # 2. one result row per product
+  measures:                           # 3. the figures
+    lines:    { count: rows }
+    priced:   { count: amount }
+    sales:    { sum: amount, unit: EUR }
+    average:  { avg: amount, unit: EUR }
+    big:      { count: rows, where: [amount>=50] }
+    big_rate: { formula: "round(big / priced * 100, 1)", unit: "%" }
